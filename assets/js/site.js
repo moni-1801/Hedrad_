@@ -3,6 +3,17 @@ const menu = document.querySelector('.menu'), nav = document.getElementById('nav
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
 
+// Solutions dropdown
+document.querySelectorAll('.nav-dd').forEach(dd => {
+  const btn = dd.querySelector('.dd-toggle');
+  if (!btn) return;
+  const setOpen = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!dd.classList.contains('open')); });
+  dd.addEventListener('click', e => { if (e.target.closest('.dd-menu a')) setOpen(false); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+});
+
 // Forms open the visitor's email app. Replace with a form backend once one is chosen.
 document.querySelectorAll('.mailform').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();

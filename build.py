@@ -54,12 +54,26 @@ def btn(text, href, kind="solid"):
 
 
 def logo(cls=""):
-    return f'<a class="brand {cls}" href="index.html"><span class="wordmark" role="img" aria-label="Hedrad"></span><em>Inspired by nature. Engineered for purpose.</em></a>'
+    return f'<a class="brand {cls}" href="index.html"><span class="wordmark" role="img" aria-label="Hedrad"></span><em>Heralding an era of conscious construction</em></a>'
 
 
 def header(active):
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{k}.html"{cur if k == active else ""}>{v}</a>' for k, v in NAV)
+    sol_menu = [
+        ("buildings", "Buildings &amp; Spaces"),
+        ("interiors", "Interiors"),
+        ("airpad", "Products"),
+        ("packaging", "Other Applications"),
+    ]
+    dd = "".join(f'<a href="solutions.html#{i}" role="menuitem">{t}</a>' for i, t in sol_menu)
+    parts = []
+    for k, v in NAV:
+        a = f'<a href="{k}.html"{cur if k == active else ""}>{v}</a>'
+        if k == "solutions":
+            parts.append(f'<div class="nav-dd"><div class="nav-dd-row">{a}<button type="button" class="dd-toggle" aria-expanded="false" aria-controls="solutions-menu" aria-label="Toggle Solutions submenu">&#9662;</button></div><div class="dd-menu" id="solutions-menu" role="menu">{dd}</div></div>')
+        else:
+            parts.append(a)
+    links = "".join(parts)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">{logo()}
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -125,18 +139,53 @@ def panel_svg(dark=False):
 # ---------------------------------------------------------------- Home
 def home():
     tiles = [
-        ("buildings", "Buildings & Spaces", "Extensions, cabins, versatile spaces and other built applications."),
-        ("interiors", "Interiors & Furniture", "Partitions, linings, furnishings and custom interior elements."),
-        ("packaging", "Industrial Packaging", "Protective, lightweight and customisable packaging solutions using a paper honeycomb core."),
-        ("airpad", "Airpad & Education", "A portable, foldable lap writing board for learning anywhere: at home, in class or on the go."),
+        ("buildings", "tile-buildings", "Buildings & Spaces", "Building-related applications, spaces and building solutions, including extensions, cabins and workspaces."),
+        ("interiors", "tile-interiors", "Interiors", "Partitions, acoustic partitions, false ceilings, doors, linings, fixtures and custom furniture."),
+        ("airpad", "tile-airpad", "Products", "Stools, pods, acoustic sound absorption panels and Airpad."),
+        ("packaging", "tile-packaging", "Other Applications", "Packaging, CSR, school programmes and special applications."),
     ]
-    cards = "".join(f'<a class="card" href="solutions.html#{i}">{art("tile-" + i, t)}<h3>{t} <span aria-hidden="true">&rarr;</span></h3><p>{d}</p></a>' for i, t, d in tiles)
+    cards = "".join(f'<a class="card" href="solutions.html#{i}">{art(img_name, t)}<h3>{t} <span aria-hidden="true">&rarr;</span></h3><p>{d}</p></a>' for i, img_name, t, d in tiles)
     values = [("leaf", "Lightweight by design", "A honeycomb structure that delivers strength with less material, making it a practical choice across applications."),
               ("layers", "Designed for assembly", "Panel components that can be prepared, joined and finished efficiently for building, interior and product use."),
               ("cubes", "Configured for your application", "A flexible panel platform with selectable outer layers and detailing to suit buildings, interiors, packaging or portable products.")]
     vals = "".join(f'<div class="value">{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in values)
     apps = [("cabin", "A-frame cabin"), ("terrace", "Terrace extension"), ("office", "Office space")]
     ap = "".join(f'<a class="card" href="projects.html">{art("app-" + p, t + " concept")}<h3>{t}</h3><p><i>Illustrative concept</i></p></a>' for p, t in apps)
+    sectors = [
+        ("m-sol-airpad", "img-left", "Education & Schools", "Modular panel solutions for learning and campus infrastructure.",
+         ["School classrooms", "School infrastructure", "Hygiene and sanitation blocks", "Drinking water stations"]),
+        ("m-sol-building", "", "Healthcare", "Panel-based spaces for clinical and patient-care infrastructure.",
+         ["Healthcare facilities", "AI health screening centres", "Hospital laboratories", "Patient rooms and healthcare infrastructure"]),
+        ("real-devanahalli-cold", "", "Defence & Security", "Lightweight modular structures for field and security requirements.",
+         ["Defence shelters", "Forward operating bases", "Storage depots", "Security cabins", "Field infirmaries"]),
+        ("m-pro-office", "", "Commercial & Corporate Spaces", "Adaptable panel-based spaces for workplace and commercial use.",
+         ["Corporate offices", "Project offices", "Marketing offices", "Commercial buildings"]),
+        ("real-agumbe-cabins", "", "Residential & Housing", "Panel-based building solutions across residential housing needs.",
+         ["Low-cost housing", "Affordable housing", "Model apartments", "Residential buildings"]),
+        ("m-pro-terrace", "", "Architecture & Construction", "A flexible panel platform supporting design and building teams.",
+         ["Architects and designers", "Builders and developers", "Design and build firms", "Building applications"]),
+        ("real-sakleshpur-bathroom", "", "Government, NGOs & Social Infrastructure", "Scalable infrastructure for public, relief and CSR initiatives.",
+         ["Central and State Government housing", "Disaster relief infrastructure", "NGO housing initiatives", "CSR-supported school and sanitation projects"]),
+    ]
+    sectors_css = """<style>
+.sectors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sectors .sector-card{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:stretch;background:#fffbf3;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px #5a461a12}
+.sectors .sector-card:last-child{grid-column:1/-1;grid-template-columns:168px minmax(0,1fr)}
+.sectors .sector-img{position:relative;min-height:96px;background:var(--sand)}
+.sectors .sector-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sectors .sector-img .img-left{object-position:20% center}
+.sectors .sector-body{padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.sectors .sector-body h3{font-size:1.02rem;line-height:1.2;margin:0}
+.sectors .sector-body p{font-size:.84rem;line-height:1.35;color:var(--muted);margin:0}
+.sectors .sector-tags{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.sectors .sector-tags li{font-size:.76rem;line-height:1.25;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:3px;padding:2px 7px}
+@media (max-width:860px){.sectors-grid{grid-template-columns:1fr}.sectors .sector-card:last-child{grid-column:auto;grid-template-columns:136px minmax(0,1fr)}}
+@media (max-width:520px){.sectors .sector-card,.sectors .sector-card:last-child{grid-template-columns:96px minmax(0,1fr)}.sectors .sector-body{padding:9px 11px}}
+</style>"""
+    sec_cards = "".join(
+        f'<article class="sector-card"><div class="sector-img">{img(p, t, cls)}</div><div class="sector-body"><h3>{t}</h3><p>{d}</p><ul class="sector-tags">{"".join(f"<li>{x}</li>" for x in xs)}</ul></div></article>'
+        for p, cls, t, d, xs in sectors
+    )
     steps = [("Understand your brief", "Tell us about your application, space, context and goals."),
              ("Assess suitability", "We review the requirements and recommend an appropriate panel approach."),
              ("Configure the solution", "Define the panel configuration, outer layers and key details for your use case."),
@@ -169,6 +218,7 @@ def home():
 {btn("Understand EcoWasp", "technology.html", "cream")}</div>{labeled("band-panel", "Cut panel showing outer layers, honeycomb core and joinery", "band-art",
 [(3.3, 19.5, "Outer layers"), (3.3, 53.5, "Core"), (3.3, 84, "Joinery")])}</div></section>
 <section><div class="wrap"><h2 class="rule">Explore the applications.</h2><div class="cards three">{ap}</div></div></section>
+<section class="sectors tint" id="sectors">{sectors_css}<div class="wrap"><h2 class="rule">Sectors we serve.</h2><div class="sectors-grid">{sec_cards}</div></div></section>
 <section><div class="wrap"><h2 class="rule">From your requirement to a considered solution.</h2><ol class="steps">{st}</ol></div></section>
 <section class="faq"><div class="wrap"><h2 class="rule">Questions worth asking.</h2>{faq(main_q)}
 <details class="more"><summary>More questions</summary><div>{faq(more_q)}</div></details></div></section>
