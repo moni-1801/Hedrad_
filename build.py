@@ -82,7 +82,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">{logo()}
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">{links}<a class="btn btn-solid" href="#enquire">Discuss Your Project</a></nav>
+<nav id="nav" aria-label="Main">{links}<a class="btn btn-solid" href="enquire.html#enquire">Discuss Your Project</a></nav>
 </div></header>'''
 
 
@@ -431,17 +431,19 @@ def projects():
 
 # ---------------------------------------------------------------- About
 def about():
-    ethos = [("Enterprise capacity development", "To support livelihood promotion programmes aligned to our values."),
-             ("Human potential development", "To support the uplifting of human potential and build confidence."),
-             ("Resource recyclability", "To minimise waste and reuse materials in every way possible while reducing our carbon footprint."),
-             ("Innovation", "To look at every solution from many perspectives to find the best way."),
-             ("Environment friendly", "To keep environmental friendliness at the centre of every function."),
-             ("Nature science", "To respect solutions that help people coexist with all beings and nature.")]
-    et = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in ethos)
-    return f'''<section class="hero sol-hero"><div class="hero-text">{crumbs("About")}<h1 class="rule">Ideas that grow<br>from nature.</h1>
+    ethos = [("cubes", "Enterprise capacity development", "To support livelihood promotion programmes aligned to our values."),
+             ("cap", "Human potential development", "To support the uplifting of human potential and build confidence."),
+             ("layers", "Resource recyclability", "To minimise waste and reuse materials in every way possible while reducing our carbon footprint."),
+             ("sliders", "Innovation", "To look at every solution from many perspectives to find the best way."),
+             ("leaf", "Environment friendly", "To keep environmental friendliness at the centre of every function."),
+             ("grid", "Nature science", "To respect solutions that help people coexist with all beings and nature.")]
+    et = "".join(f"<div>{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>" for i, t, d in ethos)
+    values = [("layers", "Modern"), ("sliders", "Innovation"), ("leaf", "Sustainability"), ("grid", "Integrity")]
+    value_band = "".join(f'<li><span class="about-value-icon">{icon(i)}</span><span>{t}</span></li>' for i, t in values)
+    return f'''<section class="hero sol-hero about-hero"><div class="hero-text">{crumbs("About")}<h1 class="rule">Ideas that grow<br>from nature.</h1>
 <p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd.</p></div>
 <div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
-<nav class="wrap quick" aria-label="On this page"><a href="#story">Our Approach</a><a href="#ethos">Ethos</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#csr">CSR</a></nav>
+<section class="about-values-band"><div class="wrap"><ul class="about-value-list" aria-label="Hedrad values">{value_band}</ul></div></section>
 <section id="story"><div class="wrap split"><div><h2 class="rule">Innovation gene.</h2>
 <p>At the heart of Hedrad is a penchant for blossoming ideas: concepts that can grow to scale and touch people in various ways. We believe in keeping a balance of man, material and nature, which is why bio-mimicry and the laws of nature are intertwined in what we make.</p>
 <p>That has led us to try ideas in different countries. Working with people from all walks of life, the team has consistently created solutions for different situations with real scope to scale.</p>
@@ -473,6 +475,7 @@ PAGES = {
     "technology": ("Technology | Hedrad", "How Hedrad's Kraft paper honeycomb panels are made, specified and tested.", technology, True),
     "projects": ("Projects | Hedrad", "Cabins, terrace homes, offices and cold storage built with Hedrad panels.", projects, True),
     "about": ("About | Hedrad", "Hedrad's approach, team, partners and CSR work.", about, True),
+    "enquire": ("Discuss Your Project | Hedrad", "Tell Hedrad about your project requirements.", requirement_form, True),
 }
 
 for key, (title, desc, fn, dark) in PAGES.items():
