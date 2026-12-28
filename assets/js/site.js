@@ -55,3 +55,11 @@ filters.forEach(b => b.addEventListener('click', () => {
   filters.forEach(x => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('[data-cat]').forEach(c => { c.hidden = b.dataset.filter !== 'all' && c.dataset.cat !== b.dataset.filter; });
 }));
+
+// Keep FAQ answers exclusive while leaving the "More questions" disclosure independent.
+document.querySelectorAll('.faq').forEach(section => {
+  const questions = section.querySelectorAll('details:not(.more)');
+  questions.forEach(question => question.addEventListener('toggle', () => {
+    if (question.open) questions.forEach(other => { if (other !== question) other.open = false; });
+  }));
+});

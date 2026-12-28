@@ -23,6 +23,17 @@ ICONS = {
     "doc": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
     "grid": '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
     "sliders": '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    "drop": '<path d="M12 3S6.5 9.5 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.5 12 3 12 3Z"/>',
+    "flame": '<path d="M12 22a7 7 0 0 0 7-7c0-3.5-2.5-6-4-7-.2 2-1.2 3-2 3.5C13 7 11 4 8.5 2 9 6 6 9 5 12a7 7 0 0 0 7 10Z"/><path d="M12 22a3 3 0 0 0 3-3c0-1.5-1-2.5-2-3-.2 1-1 1.5-1.5 2C11 17 10.5 16 10 15a4 4 0 0 0-1 4 3 3 0 0 0 3 3Z"/>',
+    "bug": '<path d="M12 8a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0v-5a4 4 0 0 0-4-4z"/><path d="m9 8-2-3m8 3 2-3M5 11h3m8 0h3M5 16h3m8 0h3M12 8V5"/>',
+    "rodent": '<path d="M5 15a7 7 0 0 1 14 0v3H5z"/><circle cx="7.5" cy="10.5" r="2.5"/><circle cx="16.5" cy="10.5" r="2.5"/><circle cx="14" cy="14" r=".6"/><path d="M5 17c-2 0-3 1-3 3"/>',
+    "wind": '<path d="M3 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h8a3 3 0 1 1-3 3"/>',
+    "quake": '<path d="M5 21V5h14v16M3 21h18M9 9h2m2 0h2M9 13h2m2 0h2M9 21v-4h3l2-4 2 2"/>',
+    "shield-flame": '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M12 16a2.5 2.5 0 0 0 2.5-2.5c0-1.3-.9-2.2-1.5-2.7-.1.8-.5 1.2-1 1.5-.1-1.5-.8-2.5-1.7-3.3.2 1.7-1 2.7-1 4.5A2.5 2.5 0 0 0 12 16Z"/>',
+    "shield-check": '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/>',
+    "weather": '<path d="M7 17h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 10a3.5 3.5 0 0 0 1 7Z"/><path d="m9 20-1 2m6-2-1 2m6-2-1 2"/>',
+    "flask": '<path d="M9 3h6m-5 0v7l-5.5 8.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 10V3"/><path d="M8 16h8"/>',
+    "chain": '<path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/><path d="m8 16 8-8"/>',
 }
 
 
@@ -59,7 +70,7 @@ def btn(text, href, kind="solid"):
 
 
 def logo(cls=""):
-    return f'<a class="brand {cls}" href="index.html"><span class="wordmark" role="img" aria-label="Hedrad"></span><em>Heralding an era of conscious construction</em></a>'
+    return f'<a class="brand {cls}" href="index.html"><img class="brand-logo" src="assets/img/hedrad-logo.png" alt="Hedrad Infinite Possibilities"></a>'
 
 
 def header(active):
@@ -332,6 +343,28 @@ def technology():
 </div></article>'''
         for category, title, description, format, file in technical_reports
     )
+    testing_items = [
+        ("drop", "Water", "Rain-simulation testing is referenced; configuration-specific results should be confirmed."),
+        ("flame", "Fire", "Fire behaviour is described for a demonstration build; this is not a certified rating."),
+        ("bug", "Termite", "Resistance to termite damage; supporting test evidence and applicability to be confirmed."),
+        ("rodent", "Rodent", "Resistance to rodent damage; supporting test evidence and applicability to be confirmed."),
+        ("wind", "High Wind Speed", "Structural performance under high wind conditions; applicable test data to be confirmed."),
+        ("quake", "Earthquake", "Structural response and joint strength under seismic conditions; supporting data to be confirmed."),
+        ("shield-flame", "Fire Resistance", "Applicable fire-resistance ratings, if documented; no rating is implied here."),
+        ("shield-check", "Safety", "Material safety and specified hazardous-substance documentation; status to be confirmed."),
+        ("flask", "Chemical Stability", "Compatibility with specified dilute chemicals and cleaning agents; confirm for intended use."),
+        ("chain", "Durability", "Temperature tolerance and long-term performance; configuration-specific evidence to be confirmed."),
+        ("weather", "Weather Resistance", "Environmental exposure performance; configuration-specific test details to be confirmed."),
+    ]
+    testing_rows = []
+    for row_index, row_items in enumerate((testing_items[:4], testing_items[4:7], testing_items[7:])):
+        row_class = "testing-row testing-row-centered" if row_index == 1 else "testing-row"
+        cards = "".join(
+            f'<article class="testing-item"><span class="testing-item-icon">{icon(icon_name)}</span><div><h3>{title}</h3><p>{description}</p></div></article>'
+            for icon_name, title, description in row_items
+        )
+        testing_rows.append(f'<div class="{row_class}">{cards}</div>')
+    testing_rows = "".join(testing_rows)
     return f'''<section class="page-head"><div class="wrap">{crumbs("Technology")}<h1 class="rule">The strength is in the structure.</h1>
 <p>A Kraft paper honeycomb core, bonded to selected outer layers and assembled for the application.</p></div></section>
 <section><div class="wrap split tech">{labeled("tech-panel", "Exploded panel: cement board skins around a Kraft paper honeycomb core", "",
@@ -365,7 +398,10 @@ def technology():
 <p>Panels have also been through rain simulation, nail and screw driving, roof and wall load checks, laboratory sound tests, thermal tests and a third-party life cycle assessment. Results depend on the exact panel configuration. <a href="#request">Request the details for yours.</a></p>
 <div class="videos">
 <figure><video controls preload="none" poster="assets/img/fire-poster.jpg" src="assets/video/fire-demo.mp4"></video><figcaption><b>Hedrad demonstration:</b> a panel cut open after exposure to flame. Not a laboratory test or rating.</figcaption></figure>
-<figure><video controls preload="none" poster="assets/img/strength-poster.jpg" src="assets/video/strength-demo.mp4"></video><figcaption><b>Hedrad demonstration:</b> swinging-weight impact on a panel. Not a laboratory test or rating.</figcaption></figure></div></div>
+<figure><video controls preload="none" poster="assets/img/strength-poster.jpg" src="assets/video/strength-demo.mp4"></video><figcaption><b>Hedrad demonstration:</b> swinging-weight impact on a panel. Not a laboratory test or rating.</figcaption></figure></div>
+<section class="testing-section" aria-labelledby="product-testing-title"><h2 class="h3" id="product-testing-title">Product Testing &amp; Resistance</h2>
+<p class="testing-intro">Testing scope and findings depend on panel build-up. Items without a published result are areas for confirmation, not claims of certification or performance.</p>
+<div class="testing-grid" aria-label="Product testing characteristics">{testing_rows}</div></section></div>
 
 <div class="tabpanel" id="downloads" role="tabpanel" aria-labelledby="t-downloads">
 <h2 class="h3">Brochures</h2>
