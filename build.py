@@ -44,6 +44,11 @@ def real(name, alt):
     return img("real-" + name, alt)
 
 
+def video_placeholder(image_name, alt, title, description):
+    return f'''<figure class="video-placeholder"><div class="video-placeholder-media">{img(image_name, alt)}<span class="video-play" aria-hidden="true"></span><span class="video-coming">Video coming soon</span></div>
+<figcaption><h3>{title}</h3><p>{description}</p></figcaption></figure>'''
+
+
 def labeled(name, alt, cls, labels, eager=False):
     sp = "".join(f'<span style="left:{x}%;top:{y}%">{t}</span>' for x, y, t in labels)
     return f'<div class="labeled {name} {cls}">{art(name, alt, eager=eager)}{sp}</div>'
@@ -139,30 +144,40 @@ def panel_svg(dark=False):
 # ---------------------------------------------------------------- Home
 def home():
     tiles = [
-        ("buildings", "tile-buildings", "Buildings & Spaces", "Building-related applications, spaces and building solutions, including extensions, cabins and workspaces."),
-        ("interiors", "tile-interiors", "Interiors", "Partitions, acoustic partitions, false ceilings, doors, linings, fixtures and custom furniture."),
-        ("airpad", "tile-airpad", "Products", "Stools, pods, acoustic sound absorption panels and Airpad."),
-        ("packaging", "tile-packaging", "Other Applications", "Packaging, CSR, school programmes and special applications."),
+        ("buildings", "real-agumbe-cabins", "Buildings & Spaces", "Building-related applications, spaces and building solutions, including extensions, cabins and workspaces."),
+        ("interiors", "real-domlur-office-upright", "Interiors", "Partitions, acoustic partitions, false ceilings, doors, linings, fixtures and custom furniture."),
+        ("airpad", "airpad-light", "Products", "Stools, pods, acoustic sound absorption panels and Airpad."),
+        ("packaging", "real-packaging-boxes", "Other Applications", "Packaging, CSR, school programmes and special applications."),
     ]
-    cards = "".join(f'<a class="card" href="solutions.html#{i}">{art(img_name, t)}<h3>{t} <span aria-hidden="true">&rarr;</span></h3><p>{d}</p></a>' for i, img_name, t, d in tiles)
+    cards = "".join(f'<a class="card" href="solutions.html#{i}">{img(img_name, t)}<h3>{t} <span aria-hidden="true">&rarr;</span></h3><p>{d}</p></a>' for i, img_name, t, d in tiles)
     values = [("leaf", "Lightweight by design", "A honeycomb structure that delivers strength with less material, making it a practical choice across applications."),
               ("layers", "Designed for assembly", "Panel components that can be prepared, joined and finished efficiently for building, interior and product use."),
               ("cubes", "Configured for your application", "A flexible panel platform with selectable outer layers and detailing to suit buildings, interiors, packaging or portable products.")]
     vals = "".join(f'<div class="value">{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in values)
-    apps = [("cabin", "A-frame cabin"), ("terrace", "Terrace extension"), ("office", "Office space")]
-    ap = "".join(f'<a class="card" href="projects.html">{art("app-" + p, t + " concept")}<h3>{t}</h3><p><i>Illustrative concept</i></p></a>' for p, t in apps)
+    apps = [
+        ("real-sakleshpur-aframe", "A-frame cabin", "A-frame cabin built by Hedrad in Sakleshpur"),
+        ("real-cooke-town", "Terrace extension", "Terrace house built by Hedrad in Cooke Town"),
+        ("real-domlur-office-upright", "Office space", "Panel installation at Domlur office"),
+    ]
+    ap = "".join(f'<a class="card" href="projects.html">{img(image, alt)}<h3>{title}</h3><p><i>Illustrative concept</i></p></a>' for image, title, alt in apps)
+    home_videos = [
+        ("real-agumbe-cabins", "A-frame cabins in Agumbe", "A future video tour of the cabins and their setting."),
+        ("real-cooke-town", "Cooke Town terrace house", "A future look at this terrace home and its finished spaces."),
+        ("real-domlur-office", "Domlur office space", "A future tour of this compact office built with Hedrad panels."),
+    ]
+    video_cards = "".join(video_placeholder(image, title, title, description) for image, title, description in home_videos)
     sectors = [
-        ("m-sol-airpad", "img-left", "Education & Schools", "Modular panel solutions for learning and campus infrastructure.",
+        ("airpad-lap", "img-left", "Education & Schools", "Modular panel solutions for learning and campus infrastructure.",
          ["School classrooms", "School infrastructure", "Hygiene and sanitation blocks", "Drinking water stations"]),
-        ("m-sol-building", "", "Healthcare", "Panel-based spaces for clinical and patient-care infrastructure.",
+        ("real-rt-nagar", "", "Healthcare", "Panel-based spaces for clinical and patient-care infrastructure.",
          ["Healthcare facilities", "AI health screening centres", "Hospital laboratories", "Patient rooms and healthcare infrastructure"]),
         ("real-devanahalli-cold", "", "Defence & Security", "Lightweight modular structures for field and security requirements.",
          ["Defence shelters", "Forward operating bases", "Storage depots", "Security cabins", "Field infirmaries"]),
-        ("m-pro-office", "", "Commercial & Corporate Spaces", "Adaptable panel-based spaces for workplace and commercial use.",
+        ("real-domlur-office-upright", "", "Commercial & Corporate Spaces", "Adaptable panel-based spaces for workplace and commercial use.",
          ["Corporate offices", "Project offices", "Marketing offices", "Commercial buildings"]),
         ("real-agumbe-cabins", "", "Residential & Housing", "Panel-based building solutions across residential housing needs.",
          ["Low-cost housing", "Affordable housing", "Model apartments", "Residential buildings"]),
-        ("m-pro-terrace", "", "Architecture & Construction", "A flexible panel platform supporting design and building teams.",
+        ("real-sakleshpur-aframe", "", "Architecture & Construction", "A flexible panel platform supporting design and building teams.",
          ["Architects and designers", "Builders and developers", "Design and build firms", "Building applications"]),
         ("real-sakleshpur-bathroom", "", "Government, NGOs & Social Infrastructure", "Scalable infrastructure for public, relief and CSR initiatives.",
          ["Central and State Government housing", "Disaster relief infrastructure", "NGO housing initiatives", "CSR-supported school and sanitation projects"]),
@@ -210,7 +225,7 @@ def home():
     return f'''<section class="hero home-hero"><div class="hero-text"><h1>Build with a<br>lighter footprint.</h1>
 <p>Honeycomb composite panels for buildings, interiors, packaging and everyday ideas.</p>
 <div>{btn("Explore Solutions", "solutions.html")}{btn("View Projects", "projects.html", "line")}</div></div>
-<div class="hero-art">{art("hero", "A-frame cabin among palms, concept visual", eager=True)}</div></section>
+<div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
 <section><div class="wrap"><h2 class="rule">What would you like to create?</h2><div class="cards four">{cards}</div></div></section>
 <section><div class="wrap"><h2 class="rule">A different way to build and create.</h2><div class="values">{vals}</div></div></section>
 <section class="core">{art("band-leaf", "", "leaf")}<div class="wrap"><div><h2>Paper at the core.<br>Possibility all around.</h2>
@@ -220,20 +235,24 @@ def home():
 <section><div class="wrap"><h2 class="rule">Explore the applications.</h2><div class="cards three">{ap}</div></div></section>
 <section class="sectors tint" id="sectors">{sectors_css}<div class="wrap"><h2 class="rule">Sectors we serve.</h2><div class="sectors-grid">{sec_cards}</div></div></section>
 <section><div class="wrap"><h2 class="rule">From your requirement to a considered solution.</h2><ol class="steps">{st}</ol></div></section>
+<section class="video-feature"><div class="wrap"><h2 class="rule">Beyond the Design. See It in Action.</h2>
+<p>Get a closer look at Hedrad projects and the people, process and ideas behind them.</p>
+<div class="cards three video-gallery">{video_cards}</div>
+<a class="btn btn-solid" href="projects.html">Explore more project videos <span aria-hidden="true">&rarr;</span></a></div></section>
 <section class="faq"><div class="wrap"><h2 class="rule">Questions worth asking.</h2>{faq(main_q)}
 <details class="more"><summary>More questions</summary><div>{faq(more_q)}</div></details></div></section>
 {cta_band("Tell us what you have in mind.", "Share your application, location and requirements.")}'''
 
 
 # ---------------------------------------------------------------- Solutions
-def solution(n, sid, name, title, tags, pic, alt, extra, cta, href="#enquire", thumbs=False):
+def solution(n, sid, name, title, tags, images, extra, cta, href="#enquire"):
     tg = "".join(f"<li>{t}</li>" for t in tags)
     action = btn(cta, href)
-    if thumbs:
-        action = f'<div class="thumbs">{art("sol-thumb1", "Cabin concept")}{art("sol-thumb2", "Cabin interior concept")}{action}</div>'
-    return f'''<article class="solution" id="{sid}">{art("sol-" + pic, alt, "shot")}
-<div><p class="kicker rule"><b>{n}</b> {name}</p><h2>{title}</h2><ul class="tags">{tg}</ul>{action}
-<details class="more"><summary>More about this</summary><div>{extra}</div></details></div></article>'''
+    gallery = "".join(img(image, image_alt, "solution-gallery-main" if i == 0 else "solution-gallery-image") for i, (image, image_alt) in enumerate(images))
+    side = "solution-image-left" if int(n) % 2 else "solution-image-right"
+    return f'''<article class="solution {side}" id="{sid}"><div class="solution-gallery n{len(images)}">{gallery}</div>
+<div class="solution-content"><p class="kicker rule"><b>{n}</b> {name}</p><h2>{title}</h2><ul class="tags">{tg}</ul>{action}
+<div class="solution-more">{extra}</div></div></article>'''
 
 
 def solutions():
@@ -242,27 +261,32 @@ def solutions():
              ("Separators", "Material management and transportation across industries and products.", "Holds items in place; light, sturdy, quick to use and easy to store."),
              ("Edge protectors", "Window frames, metal or wood furniture and electronics shipments.", "Edge protection, dent prevention, scratch proofing and product support."),
              ("Pallets and pallet boxes", "Load-bearing requirements, including transport of heavy machines.", "Carries up to 1 tonne; replaces plywood, wood and nails; fumigation-free, light and easy to dispose of.")]
-    pk = "".join(f"<details><summary>{t}</summary><div><p><b>Industry:</b> {i}</p><p><b>Benefit:</b> {b}</p></div></details>" for t, i, b in packs)
+    pk = "".join(f'<section class="solution-pack"><h3>{t}</h3><p><b>Industry:</b> {i}</p><p><b>Benefit:</b> {b}</p></section>' for t, i, b in packs)
     body = (
         solution("01", "buildings", "Buildings & Spaces", "Explore panel-based spaces shaped around your site and intended use.",
                  ["Terrace extensions", "Homes & cabins", "Workspaces", "Special applications"],
-                 "building", "Terrace pavilion concept",
-                 "<p>Add a room on your terrace or build from the ground up. Our architect works through your ideas with you and our engineers take it from there. Panels are typically 8 &times; 4 ft and 50&ndash;300 mm thick, custom-made to the design, for outdoor and indoor walls, partitions, floors and roofs.</p><div class='photos'>" + real("cooke-town", "Terrace house built by Hedrad in Cooke Town") + real("agumbe-cabins", "Cabins built by Hedrad in Agumbe") + "</div>",
-                 "Discuss a Building Project", thumbs=True)
+                 [("real-agumbe-cabins", "Cabins built by Hedrad in Agumbe"),
+                  ("real-sakleshpur-aframe", "A-frame cabin built by Hedrad in Sakleshpur"),
+                  ("real-cooke-town", "Terrace house built by Hedrad in Cooke Town")],
+                 "<p>Add a room on your terrace or build from the ground up. Our architect works through your ideas with you and our engineers take it from there. Panels are typically 8 &times; 4 ft and 50&ndash;300 mm thick, custom-made to the design, for outdoor and indoor walls, partitions, floors and roofs.</p>",
+                 "Discuss a Building Project")
         + solution("02", "interiors", "Interiors & Furniture", "Panel configurations for functional, thoughtfully finished interiors.",
                    ["Partitions", "Doors", "Furniture components", "Custom surfaces"],
-                   "interiors", "Office interior with slatted partition, concept",
-                   "<p>Honeycomb panels offer moisture, chemical and impact resistance along with vibration dampening, for better performance in doors, platforms, fixtures and custom furniture. We make to your design, or design ergonomic and creative utility products with you.</p><div class='photos'>" + img("panel-finishes", "Hedrad panel finishes") + img("honeycomb", "Honeycomb core") + "</div>",
+                   [("real-domlur-office-upright", "Panel installation at Domlur office"),
+                    ("panel-finishes", "Hedrad panel finishes"), ("honeycomb", "Honeycomb core")],
+                   "<p>Honeycomb panels offer moisture, chemical and impact resistance along with vibration dampening, for better performance in doors, platforms, fixtures and custom furniture. We make to your design, or design ergonomic and creative utility products with you.</p>",
                    "Discuss an Interior Application")
         + solution("03", "packaging", "Industrial Packaging", "Protective formats designed around the product, handling and transport requirement.",
                    ["Protective inserts", "Separators", "Edge protection", "Pallets & boxes"],
-                   "packaging", "Motor crated with honeycomb inserts, concept",
-                   f'<p>Kraft paper honeycomb gives a high strength-to-weight ratio and predictable crushing strength, while adding very little to shipped weight.</p><div class="acc">{pk}</div><div class="photos">{img("packaging", "Hedrad packaging render")}{img("packaging-forms", "Honeycomb crate forms")}</div>',
+                   [("real-packaging-boxes", "Honeycomb packaging boxes"),
+                    ("honeycomb", "Honeycomb paper core for packaging")],
+                   f'<p>Kraft paper honeycomb gives a high strength-to-weight ratio and predictable crushing strength, while adding very little to shipped weight.</p><div class="solution-pack-list">{pk}</div>',
                    "Discuss Packaging Requirements")
         + solution("04", "airpad", "Airpad & Education", "Portable writing support for learning wherever it happens.",
                    ["School programmes", "Institutional orders", '<a href="about.html#csr">CSR initiatives</a>'],
-                   "airpad", "Children writing on lap boards, concept",
-                   "<p>The Hedrad Airpad is a foldable writing board and table support weighing about 400 grams. It fits in a school or laptop bag. Around 10,000 have been distributed through company CSR programmes.</p><div class='photos'>" + img("airpad-lap", "Using a laptop on the Airpad") + img("airpad-top", "The Airpad seen from above") + "</div>",
+                   [("airpad-lap", "Using a laptop on the Airpad"),
+                    ("airpad-light", "Holding the lightweight Airpad"), ("airpad-top", "The Airpad seen from above")],
+                   "<p>The Hedrad Airpad is a foldable writing board and table support weighing about 400 grams. It fits in a school or laptop bag. Around 10,000 have been distributed through company CSR programmes.</p>",
                    "Enquire About Airpad", f"mailto:{EMAIL}?subject=Airpad%20enquiry")
     )
     qs = "".join(f"<div>{icon(i)}<p>{q}</p></div>" for i, q in [("layers", "What is the application?"), ("pin", "Where will it be used?"), ("sliders", "What matters most?"), ("box", "What is the project scope?")])
@@ -283,15 +307,31 @@ def technology():
            ("Outer layers", "Selected outer layers, such as cement board, bonded to the core for the intended application."),
            ("Panel joinery", "Panels can be joined and detailed to suit different building, interior and product needs.")]
     hw = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in how)
-    lists = [("Skin materials", ["Cement fibre board", "Paper", "Plywood and wood", "MDF", "High pressure laminate", "Stainless steel", "Aluminium composite", "Glass", "Fibreglass", "Gypsum", "Custom materials"]),
-             ("Adhesives", ["Toughened epoxy", "Modified hot-melt film", "Hot melt", "PVA", "Starch", "Rubberised", "Custom adhesives"]),
-             ("Skin finishes", ["Clear epoxy primer", "Mill finish", "Bond or paint ready", "Decorative", "Powder coat", "Custom finishes"]),
-             ("Sandwich types", ["Cement board", "Mill finish", "Aluminium", "Laminate", "Customised"])]
-    mats = "".join(f'<div><h4>{t}</h4><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for t, xs in lists)
+    lists = [("Skin Materials", ["Cement fibre board", "Paper", "Plywood and wood", "MDF", "High pressure laminate", "Stainless steel", "Aluminium composite", "Glass", "Fibreglass", "Gypsum", "Custom materials"], "panel-finishes", "layers", "material options"),
+             ("Adhesives", ["Toughened epoxy", "Modified hot-melt film", "Hot melt", "PVA", "Starch", "Rubberised", "Custom adhesives"], "joinery", "box", "bonding options"),
+             ("Skin Finishes", ["Clear epoxy primer", "Mill finish", "Bond or paint ready", "Decorative", "Powder coat", "Custom finishes"], "panel-layers", "sliders", "finish options"),
+             ("Sandwich Types", ["Cement board", "Mill finish", "Aluminium", "Laminate", "Customised"], "m-band-panel", "cubes", "panel configurations")]
+    mats = "".join(
+        f'<article class="mat-card"><div class="mat-card-art"><img src="assets/img/{image}.jpg" alt="" loading="lazy"><span class="mat-card-icon">{icon(icon_name)}</span></div><div class="mat-card-body"><h4><span class="mat-card-number">{i:02}.</span> {title}</h4><p class="mat-card-count">{len(items)} {count_label}</p><div class="mat-card-divider"></div><ul>{"".join(f"<li>{item}</li>" for item in items)}</ul></div></article>'
+        for i, (title, items, image, icon_name, count_label) in enumerate(lists, 1)
+    )
     board = [("6", "23.22", "29.02"), ("8", "30.95", "38.69"), ("10", "38.69", "48.36"), ("12", "46.43", "58.03"), ("16", "61.90", "77.38"), ("20", "77.38", "96.73"), ("30", "116.06", "145.08"), ("40", "154.75", "193.44")]
     rows = "".join(f"<tr><td>{a} mm</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in board)
     topics = "".join(f'<label class="check"><input type="checkbox" name="Documents" value="{t}">{t}</label>' for t in
                      ["Fire behaviour", "Sound insulation", "Sound absorption", "Thermal behaviour", "Structural tests", "Life cycle assessment"])
+    technical_reports = [
+        ("Acoustic Testing", "Acoustic comfort conducted at newly built chamber using HEDRAD Sandwich board panel",
+         "Describes sound-level measurements across an MDF-faced partition in a chamber built with Hedrad sandwich board panels.",
+         "PDF &middot; 2 pages", "assets/docs/hedrad-acoustic-report.pdf"),
+    ]
+    report_cards = "".join(
+        f'''<article class="technical-report-card"><div class="technical-report-icon">{icon("doc")}</div><div class="technical-report-content">
+<span class="technical-report-category">{category}</span><h3>{title}</h3><p>{description}</p>
+<span class="technical-report-format">{format}</span>
+<div class="technical-report-actions"><a class="resource-action" href="{file}" download>Download PDF <span aria-hidden="true">&darr;</span></a><a class="technical-report-view" href="{file}" target="_blank" rel="noopener">View PDF</a></div>
+</div></article>'''
+        for category, title, description, format, file in technical_reports
+    )
     return f'''<section class="page-head"><div class="wrap">{crumbs("Technology")}<h1 class="rule">The strength is in the structure.</h1>
 <p>A Kraft paper honeycomb core, bonded to selected outer layers and assembled for the application.</p></div></section>
 <section><div class="wrap split tech">{labeled("tech-panel", "Exploded panel: cement board skins around a Kraft paper honeycomb core", "",
@@ -328,13 +368,20 @@ def technology():
 <figure><video controls preload="none" poster="assets/img/strength-poster.jpg" src="assets/video/strength-demo.mp4"></video><figcaption><b>Hedrad demonstration:</b> swinging-weight impact on a panel. Not a laboratory test or rating.</figcaption></figure></div></div>
 
 <div class="tabpanel" id="downloads" role="tabpanel" aria-labelledby="t-downloads">
-<h2 class="h3">Brochures and documents.</h2>
-<ul class="downloads">
-<li>{icon("doc")}<span>EcoWasp Terrace Homes flyer (PDF, 4 MB)</span><a href="assets/docs/hedrad-terrace-homes-flyer.pdf" download>Download</a></li>
-<li>{icon("doc")}<span>Airpad brochure</span><em>Coming soon</em></li>
-<li>{icon("doc")}<span>Interiors &amp; furniture brochure</span><em>Coming soon</em></li>
-<li>{icon("doc")}<span>Industrial packaging brochure</span><em>Coming soon</em></li>
-<li>{icon("doc")}<span>Test reports and life cycle assessment</span><a href="#request">Request</a></li></ul></div>
+<h2 class="h3">Brochures</h2>
+<div class="resource-grid" aria-label="Brochures">
+<article class="resource-card"><img class="resource-cover" src="assets/img/flyer-cover.jpg" alt="EcoWasp Terrace Homes brochure cover"><div class="resource-content"><span class="resource-category">Homes &amp; construction</span><h3>EcoWasp Terrace Homes</h3><a class="resource-action" href="assets/docs/hedrad-terrace-homes-flyer.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a></div></article>
+<article class="resource-card"><img class="resource-cover" src="assets/img/airpad-light.jpg" alt="Airpad product"><div class="resource-content"><span class="resource-category">Education &amp; products</span><h3>Airpad brochure</h3><span class="resource-status">Coming Soon</span></div></article>
+<article class="resource-card"><img class="resource-cover" src="assets/img/panel-finishes.jpg" alt="Hedrad panel finishes"><div class="resource-content"><span class="resource-category">Interiors &amp; furniture</span><h3>Interiors &amp; furniture brochure</h3><span class="resource-status">Coming Soon</span></div></article>
+<article class="resource-card"><img class="resource-cover" src="assets/img/packaging.jpg" alt="Hedrad honeycomb packaging"><div class="resource-content"><span class="resource-category">Protective packaging</span><h3>Industrial packaging brochure</h3><span class="resource-status">Coming Soon</span></div></article>
+</div>
+<h2 class="h3 resource-heading">Technical Test Reports &amp; Compliance</h2>
+<p class="technical-report-intro">Explore Hedrad's material testing, performance and technical documentation. <a href="#request">Request technical information</a>.</p>
+<div class="technical-report-grid" aria-label="Technical test reports and compliance">{report_cards}</div></div>
+</div></section>
+<section class="tech-video-section"><div class="wrap"><h2 class="rule">Installation &amp; Product Testing Demonstrations</h2>
+<p>Future videos will show how Hedrad panels are installed and demonstrate product testing.</p>
+<div class="cards tech-video-grid">{video_placeholder("sakleshpur-build", "Hedrad panel installation, placeholder image", "Panel installation", "A future walkthrough of panel preparation, assembly and on-site installation.")}{video_placeholder("panel-layers", "Hedrad honeycomb panel layers, placeholder image", "Product testing", "Future demonstrations of product tests and how panels perform in practice.")}</div>
 </div></section>
 <section class="enquire" id="request"><div class="wrap"><form class="mailform stack" data-subject="Technical information request">
 <h2 class="rule">Request Technical Information</h2>
@@ -348,8 +395,12 @@ def technology():
 
 # ---------------------------------------------------------------- Projects
 def projects():
-    concepts = [("pro-cabin", "A-frame cabin", "homes"), ("pro-terrace", "Terrace extension", "extensions"), ("pro-office", "Office space", "work")]
-    top = "".join(f'<figure class="card" data-cat="{c}">{art(p, t + " concept", eager=True)}<h2>{t}</h2><p><i>Illustrative project imagery</i></p></figure>' for p, t, c in concepts)
+    concepts = [
+        ("real-sakleshpur-aframe", "A-frame cabin", "homes", "A-frame cabin built by Hedrad in Sakleshpur"),
+        ("real-cooke-town", "Terrace extension", "extensions", "Terrace house built by Hedrad in Cooke Town"),
+        ("real-domlur-office-upright", "Office space", "work", "Panel installation at Domlur office"),
+    ]
+    top = "".join(f'<figure class="card" data-cat="{c}">{img(image, alt, eager=True)}<h2>{t}</h2><p><i>Illustrative project imagery</i></p></figure>' for image, t, c, alt in concepts)
     items = [("agumbe-cabins", "A-frame cabins", "Agumbe", "homes", ""),
              ("sakleshpur-aframe", "A-frame cabin", "Sakleshpur", "homes", "Built in 2021 in 15 days"),
              ("cooke-town", "Terrace house", "Cooke Town, Bengaluru", "extensions", ""),
@@ -360,10 +411,20 @@ def projects():
     cards = "".join(f'<figure class="card" data-cat="{c}">{real(p, t + " in " + w)}<h2>{t}</h2><p><i>{w}</i>{" &middot; " + n if n else ""}</p></figure>' for p, t, w, c, n in items)
     fl = "".join(f'<button data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{v}</button>' for k, v in
                  [("all", "All"), ("homes", "Homes & Cabins"), ("extensions", "Extensions"), ("work", "Workspaces"), ("special", "Special Applications")])
+    videos = [
+        ("real-agumbe-cabins", "Agumbe A-frame cabins", "A future video tour of the cabins and their setting."),
+        ("real-sakleshpur-aframe", "Sakleshpur A-frame cabin", "See this cabin project in a future project walkthrough."),
+        ("real-cooke-town", "Cooke Town terrace house", "A future look at this terrace home and its finished spaces."),
+        ("real-rt-nagar", "RT Nagar terrace home", "A future project feature showing this terrace home."),
+        ("real-domlur-office", "Domlur office space", "A future tour of this compact office built with Hedrad panels."),
+        ("real-devanahalli-cold", "Devanahalli cold storage", "A future look at this cold storage application."),
+    ]
+    video_cards = "".join(video_placeholder(image, title, title, description) for image, title, description in videos)
     return f'''<section class="page-head"><div class="wrap">{crumbs("Projects")}<h1 class="rule">See the possibilities in practice.</h1></div></section>
 <section><div class="wrap"><div class="filters">{fl}</div><div class="cards three">{top}</div></div></section>
-<section><div class="wrap"><h2 class="rule">Built by Hedrad.</h2><div class="cards four">{cards}</div>
-<p class="note">Project videos are coming soon. Meanwhile, see our <a href="technology.html#performance">panel demonstrations</a>.</p></div></section>
+<section><div class="wrap"><h2 class="rule">Built by Hedrad.</h2><div class="cards four">{cards}</div></div></section>
+<section class="project-video-section"><div class="wrap"><h2 class="rule">Projects in Motion</h2>
+<div class="cards three video-gallery">{video_cards}</div></div></section>
 <section class="band-cta" id="enquire"><div class="wrap"><h2 class="rule">From requirement to finished space.</h2><p>We work with your brief to explore the right panel, detail and application for your project.</p>
 <div>{btn("Discuss a similar project", "solutions.html#enquire")}</div></div></section>'''
 
@@ -379,7 +440,7 @@ def about():
     et = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in ethos)
     return f'''<section class="hero sol-hero"><div class="hero-text">{crumbs("About")}<h1 class="rule">Ideas that grow<br>from nature.</h1>
 <p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd.</p></div>
-<div class="hero-art">{art("hero", "A-frame cabin among palms, concept visual", eager=True)}</div></section>
+<div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
 <nav class="wrap quick" aria-label="On this page"><a href="#story">Our Approach</a><a href="#ethos">Ethos</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#csr">CSR</a></nav>
 <section id="story"><div class="wrap split"><div><h2 class="rule">Innovation gene.</h2>
 <p>At the heart of Hedrad is a penchant for blossoming ideas: concepts that can grow to scale and touch people in various ways. We believe in keeping a balance of man, material and nature, which is why bio-mimicry and the laws of nature are intertwined in what we make.</p>
