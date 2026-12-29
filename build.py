@@ -102,7 +102,7 @@ def footer(dark=True):
     return f'''<footer class="foot{' dark' if dark else ''}"><div class="wrap">
 {logo()}
 <div class="col"><h2>Solutions</h2>{sol}</div>
-<div class="col"><h2>Company</h2><a href="about.html">About</a><a href="technology.html">Technology</a><a href="projects.html">Projects</a><a href="about.html#partners">Partners</a><a href="about.html#csr">CSR</a></div>
+<div class="col"><h2>Company</h2><a href="about.html">About</a><a href="technology.html">Technology</a><a href="projects.html">Projects</a><a href="https://hedrad.in/partners.html">Partners</a><a href="about.html#csr">CSR</a></div>
 <div class="col"><h2>Contact</h2><a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a><p>{icon("pin")}{ADDRESS}</p></div>
 <p class="legal">&copy; Structural Integrated Panels Pvt Ltd &bull; Made in India &bull; Concept imagery is illustrative; built work is shown under Projects.</p>
 </div></footer>'''
@@ -241,11 +241,10 @@ def home():
 <section class="home-values-section"><div class="wrap"><h2 class="rule">A different way to build and create.</h2><div class="values">{vals}</div></div></section>
 <section class="core">{art("band-leaf", "", "leaf")}<div class="wrap"><div><h2>Paper at the core.<br>Possibility all around.</h2>
 <p>Hedrad panels use a hexagonal Kraft paper core bonded to selected outer layers, creating a strong, lightweight and versatile composite for a wide range of applications.</p>
-{btn("Understand EcoWasp", "technology.html", "cream")}</div>{labeled("band-panel", "Cut panel showing outer layers, honeycomb core and joinery", "band-art",
-[(3.3, 19.5, "Outer layers"), (3.3, 53.5, "Core"), (3.3, 84, "Joinery")])}</div></section>
+{btn("Understand EcoWasp", "technology.html", "cream")}</div><img class="band-art band-art-photo" src="assets/img/home-panel-detail.png" alt="Hedrad honeycomb composite panel showing outer layers, core and joinery" loading="lazy"></div></section>
 <section><div class="wrap"><h2 class="rule">Explore the applications.</h2><div class="cards three">{ap}</div></div></section>
 <section class="sectors tint" id="sectors">{sectors_css}<div class="wrap"><h2 class="rule">Sectors we serve.</h2><div class="sectors-grid">{sec_cards}</div></div></section>
-<section><div class="wrap"><h2 class="rule">From your requirement to a considered solution.</h2><ol class="steps">{st}</ol></div></section>
+<section class="home-process"><div class="wrap"><h2 class="rule">From your requirement to a considered solution.</h2><ol class="steps">{st}</ol></div></section>
 <section class="video-feature"><div class="wrap"><h2 class="rule">Beyond the Design. See It in Action.</h2>
 <p>Get a closer look at Hedrad projects and the people, process and ideas behind them.</p>
 <div class="cards three video-gallery">{video_cards}</div>
@@ -305,7 +304,7 @@ def solutions():
                   [("layers", "Understand the Technology", "technology.html"), ("grid", "Explore Project Examples", "projects.html"), ("doc", "Request Technical Information", "technology.html#request")])
     return f'''<section class="hero sol-hero"><div class="hero-text">{crumbs("Solutions")}<h1 class="rule">Find the right solution<br>for your next idea.</h1>
 <p>Explore honeycomb panel applications for buildings, interiors, packaging and education.</p></div>
-<div class="hero-art">{art("sol-hero", "Cabin, honeycomb core and interior, concept visuals", eager=True)}</div></section>
+<div class="hero-art">{img("real-sakleshpur-aframe", "Completed A-frame cabin in Sakleshpur", eager=True)}</div></section>
 <div class="wrap"><nav class="quick" aria-label="Solutions">{quick}</nav>{body}</div>
 <section class="fit"><div class="wrap"><h2 class="rule">Which solution fits your requirement?</h2>{qs}{btn("Talk to Our Team", "#enquire", "cream")}</div></section>
 <section class="decide"><div class="wrap"><h2 class="rule">Before you decide.</h2>{nxt}</div></section>
@@ -367,8 +366,7 @@ def technology():
     testing_rows = "".join(testing_rows)
     return f'''<section class="page-head"><div class="wrap">{crumbs("Technology")}<h1 class="rule">The strength is in the structure.</h1>
 <p>A Kraft paper honeycomb core, bonded to selected outer layers and assembled for the application.</p></div></section>
-<section><div class="wrap split tech">{labeled("tech-panel", "Exploded panel: cement board skins around a Kraft paper honeycomb core", "",
-[(1.4, 16, "Cement board skin<br>(outer layer)"), (1.4, 46.5, "Kraft paper<br>honeycomb core"), (1.4, 76, "Cement board skin<br>(outer layer)")], True)}<div class="how"><h2 class="h3">How the panel comes together</h2><ol class="numbered">{hw}</ol></div></div></section>
+<section><div class="wrap split tech"><img src="assets/img/home-panel-detail.png" alt="Hedrad honeycomb composite panel showing outer layers, core and joinery" loading="eager"><div class="how"><h2 class="h3">How the panel comes together</h2><ol class="numbered">{hw}</ol></div></div></section>
 <section><div class="wrap">
 <div class="tabs" role="tablist">
 <button role="tab" id="t-materials" aria-controls="materials">Materials</button>
@@ -419,8 +417,9 @@ def technology():
 <p>Future videos will show how Hedrad panels are installed and demonstrate product testing.</p>
 <div class="cards tech-video-grid">{video_placeholder("sakleshpur-build", "Hedrad panel installation, placeholder image", "Panel installation", "A future walkthrough of panel preparation, assembly and on-site installation.")}{video_placeholder("panel-layers", "Hedrad honeycomb panel layers, placeholder image", "Product testing", "Future demonstrations of product tests and how panels perform in practice.")}</div>
 </div></section>
-<section class="enquire" id="request"><div class="wrap"><form class="mailform stack" data-subject="Technical information request">
-<h2 class="rule">Request Technical Information</h2>
+<section class="enquire" id="request"><div class="wrap"><form class="mailform stack tech-request-form" data-subject="Technical information request">
+<h2 class="rule">Need More Technical Information?</h2>
+<p class="tech-request-intro">Tell us about your technical requirements or project. Our team will get in touch with the relevant information.</p>
 <fieldset><legend>What do you need?</legend>{topics}</fieldset>
 <div class="row"><label>Name<input name="Name" required autocomplete="name"></label><label>Company<input name="Company" autocomplete="organization"></label></div>
 <label>Your application<textarea name="Application" rows="3" required placeholder="What are you building or making, and where?"></textarea></label>
@@ -476,9 +475,9 @@ def about():
     et = "".join(f"<div>{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>" for i, t, d in ethos)
     values = [("layers", "Modern"), ("sliders", "Innovation"), ("leaf", "Sustainability"), ("grid", "Integrity")]
     value_band = "".join(f'<li><span class="about-value-icon">{icon(i)}</span><span>{t}</span></li>' for i, t in values)
-    return f'''<section class="hero sol-hero about-hero"><div class="hero-text">{crumbs("About")}<h1 class="rule">Ideas that grow<br>from nature.</h1>
-<p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd.</p></div>
-<div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
+    return f'''<section class="hero sol-hero about-hero"><div class="hero-text">{crumbs("About")}<h1 class="rule">Ideas inspired by nature.<br>Designed for real life.</h1>
+<p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd, bringing Kraft paper honeycomb panels and practical products to buildings, interiors, packaging and education.</p></div>
+<div class="hero-art">{img("rt-nagar", "Hedrad terrace home in RT Nagar", eager=True)}</div></section>
 <section class="about-values-band"><div class="wrap"><ul class="about-value-list" aria-label="Hedrad values">{value_band}</ul></div></section>
 <section id="story"><div class="wrap split"><div><h2 class="rule">Innovation gene.</h2>
 <p>At the heart of Hedrad is a penchant for blossoming ideas: concepts that can grow to scale and touch people in various ways. We believe in keeping a balance of man, material and nature, which is why bio-mimicry and the laws of nature are intertwined in what we make.</p>
@@ -489,11 +488,12 @@ def about():
 <section id="team"><div class="wrap"><h2 class="rule">Our team.</h2>
 <p><b>Sangeetha Menon</b>, CEO &amp; Founder.</p>
 <p>The founding team mixes product, technology and project professionals who believe in a shop-floor approach to building great products. Engineering, design, marketing and technical teams work closely with production, with constant updates between on-site and off-site teams so that timelines and material readiness stay under control.</p></div></section>
-<section id="partners" class="tint"><div class="wrap"><h2 class="rule">Partners.</h2>
-<p>We welcome partners who want to take the honeycomb idea from India to the world.</p>
-<div class="ethos"><div><h3>Corporate partners</h3><p>Talk to us about industrial construction and packaging needs.</p></div>
-<div><h3>CSR partners</h3><p>Bring the Airpad to government school children.</p></div>
-<div><h3>Construction partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India.</p></div></div>
+<section id="partners" class="tint about-partners"><div class="wrap">
+<div class="partner-heading"><h2 class="rule">Partners.</h2>
+<p>We welcome partners who want to take the honeycomb idea from India to the world.</p></div>
+<div class="partner-grid"><article class="partner-card"><span class="partner-card-icon">{icon("box")}</span><h3>Corporate partners</h3><p>Talk to us about industrial construction and packaging needs.</p></article>
+<article class="partner-card"><span class="partner-card-icon">{icon("cap")}</span><h3>CSR partners</h3><p>Bring the Airpad to government school children.</p></article>
+<article class="partner-card"><span class="partner-card-icon">{icon("home")}</span><h3>Construction partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India.</p></article></div>
 {btn("Become a Partner", f"mailto:{EMAIL}?subject=Partnership%20enquiry")}</div></section>
 <section id="csr"><div class="wrap split"><div><h2 class="rule">Corporate Social Responsibility.</h2>
 <p>Human potential development and sharing opportunity are a key focus at Hedrad, so a product from our own stables became the showcase of our CSR initiative: the Airpad, a foldable writing board that doubles as a portable classroom table.</p>
@@ -515,11 +515,12 @@ PAGES = {
 }
 
 for key, (title, desc, fn, dark) in PAGES.items():
+    font_links = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">') if key == "technology" else ""
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="icon" href="assets/img/wordmark.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="assets/css/site.css"></head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">{font_links}<link rel="stylesheet" href="assets/css/site.css"></head>
 <body class="p-{key}">{header(key)}
 <main id="main">{fn()}</main>
 {footer(dark)}<script src="assets/js/site.js"></script></body></html>
