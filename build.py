@@ -238,7 +238,7 @@ def home():
 <div>{btn("Explore Solutions", "solutions.html")}{btn("View Projects", "projects.html", "line")}</div></div>
 <div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
 <section><div class="wrap"><h2 class="rule">What would you like to create?</h2><div class="cards four">{cards}</div></div></section>
-<section><div class="wrap"><h2 class="rule">A different way to build and create.</h2><div class="values">{vals}</div></div></section>
+<section class="home-values-section"><div class="wrap"><h2 class="rule">A different way to build and create.</h2><div class="values">{vals}</div></div></section>
 <section class="core">{art("band-leaf", "", "leaf")}<div class="wrap"><div><h2>Paper at the core.<br>Possibility all around.</h2>
 <p>Hedrad panels use a hexagonal Kraft paper core bonded to selected outer layers, creating a strong, lightweight and versatile composite for a wide range of applications.</p>
 {btn("Understand EcoWasp", "technology.html", "cream")}</div>{labeled("band-panel", "Cut panel showing outer layers, honeycomb core and joinery", "band-art",
