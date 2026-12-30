@@ -11,6 +11,12 @@ ADDRESS = "Bengaluru, India"  # TODO: full registered address (to be supplied)
 NAV = [("index", "Home"), ("solutions", "Solutions"), ("technology", "Technology"),
        ("projects", "Projects"), ("about", "About")]
 APPS = ["Buildings & Spaces", "Interiors & Furniture", "Industrial Packaging", "Airpad & Education"]
+SOL_MENU = [
+    ("buildings", "Buildings &amp; Spaces"),
+    ("interiors", "Interiors"),
+    ("airpad", "Products"),
+    ("packaging", "Other Applications"),
+]
 
 ICONS = {
     "leaf": '<path d="M5 19C5 9 11 5 20 4c0 10-5 15-13 14"/><path d="M5 20c2-5 6-9 10-11"/>',
@@ -77,13 +83,7 @@ def logo(cls=""):
 
 def header(active):
     cur = ' aria-current="page"'
-    sol_menu = [
-        ("buildings", "Buildings &amp; Spaces"),
-        ("interiors", "Interiors"),
-        ("airpad", "Products"),
-        ("packaging", "Other Applications"),
-    ]
-    dd = "".join(f'<a href="solutions.html#{i}" role="menuitem">{t}</a>' for i, t in sol_menu)
+    dd = "".join(f'<a href="solutions.html#{i}" role="menuitem">{t}</a>' for i, t in SOL_MENU)
     parts = []
     for k, v in NAV:
         a = f'<a href="{k}.html"{cur if k == active else ""}>{v}</a>'
@@ -100,11 +100,11 @@ def header(active):
 
 
 def footer(dark=True):
-    sol = "".join(f'<a href="solutions.html#{i}">{a}</a>' for i, a in zip(["buildings", "interiors", "packaging", "airpad"], APPS))
+    sol = "".join(f'<a href="solutions.html#{i}">{a}</a>' for i, a in SOL_MENU)
     return f'''<footer class="foot{' dark' if dark else ''}"><div class="wrap">
 {logo()}
 <div class="col footer-solutions"><h2>Solutions</h2>{sol}</div>
-<div class="col"><h2>Company</h2><a href="about.html">About</a><a href="technology.html">Technology</a><a href="projects.html">Projects</a><a href="https://hedrad.in/partners.html">Partners</a><a href="about.html#csr">CSR</a></div>
+<div class="col"><h2>Company</h2><a href="about.html">About</a><a href="technology.html">Technology</a><a href="projects.html">Projects</a><a href="about.html#partners">Partners</a><a href="about.html#csr">CSR</a></div>
 <div class="col"><h2>Contact</h2><a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a><p>{icon("pin")}{ADDRESS}</p></div>
 <p class="legal">&copy; Structural Integrated Panels Pvt Ltd &bull; Made in India &bull; Concept imagery is illustrative; built work is shown under Projects.</p>
 </div></footer>'''
