@@ -103,7 +103,7 @@ def footer(dark=True):
     sol = "".join(f'<a href="solutions.html#{i}">{a}</a>' for i, a in zip(["buildings", "interiors", "packaging", "airpad"], APPS))
     return f'''<footer class="foot{' dark' if dark else ''}"><div class="wrap">
 {logo()}
-<div class="col"><h2>Solutions</h2>{sol}</div>
+<div class="col footer-solutions"><h2>Solutions</h2>{sol}</div>
 <div class="col"><h2>Company</h2><a href="about.html">About</a><a href="technology.html">Technology</a><a href="projects.html">Projects</a><a href="https://hedrad.in/partners.html">Partners</a><a href="about.html#csr">CSR</a></div>
 <div class="col"><h2>Contact</h2><a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a><p>{icon("pin")}{ADDRESS}</p></div>
 <p class="legal">&copy; Structural Integrated Panels Pvt Ltd &bull; Made in India &bull; Concept imagery is illustrative; built work is shown under Projects.</p>
@@ -331,19 +331,6 @@ def technology():
     rows = "".join(f"<tr><td>{a} mm</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in board)
     topics = "".join(f'<label class="check"><input type="checkbox" name="Documents" value="{t}">{t}</label>' for t in
                      ["Fire behaviour", "Sound insulation", "Sound absorption", "Thermal behaviour", "Structural tests", "Life cycle assessment"])
-    technical_reports = [
-        ("Acoustic Testing", "Acoustic comfort conducted at newly built chamber using HEDRAD Sandwich board panel",
-         "Describes sound-level measurements across an MDF-faced partition in a chamber built with Hedrad sandwich board panels.",
-         "PDF &middot; 2 pages", "assets/docs/hedrad-acoustic-report.pdf"),
-    ]
-    report_cards = "".join(
-        f'''<article class="technical-report-card"><div class="technical-report-icon">{icon("doc")}</div><div class="technical-report-content">
-<span class="technical-report-category">{category}</span><h3>{title}</h3><p>{description}</p>
-<span class="technical-report-format">{format}</span>
-<div class="technical-report-actions"><a class="resource-action" href="{file}" download>Download PDF <span aria-hidden="true">&darr;</span></a><a class="technical-report-view" href="{file}" target="_blank" rel="noopener">View PDF</a></div>
-</div></article>'''
-        for category, title, description, format, file in technical_reports
-    )
     testing_items = [
         ("drop", "Water", "Rain-simulation testing is referenced; configuration-specific results should be confirmed."),
         ("flame", "Fire", "Fire behaviour is described for a demonstration build; this is not a certified rating."),
@@ -410,7 +397,7 @@ def technology():
 </div>
 <h2 class="h3 resource-heading">Technical Test Reports &amp; Compliance</h2>
 <p class="technical-report-intro">Explore Hedrad's material testing, performance and technical documentation. <a href="#request">Request technical information</a>.</p>
-<div class="technical-report-grid" id="technical-report-grid" aria-label="Technical test reports and compliance">{report_cards}</div></div>
+<div class="technical-report-grid" id="technical-report-grid" aria-label="Technical test reports and compliance"></div></div>
 </div></section>
 <section class="tech-video-section"><div class="wrap"><h2 class="rule">Installation &amp; Product Testing Demonstrations</h2>
 <p>Future videos will show how Hedrad panels are installed and demonstrate product testing.</p>
