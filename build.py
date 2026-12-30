@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generates the Hedrad site. Edit the content here, then run: python3 build.py"""
 from pathlib import Path
+from time import time
 
 ROOT = Path(__file__).parent
+BUNDLE_VERSION = int(time())
 EMAIL = "connect@hedrad.in"
 ADDRESS = "Bengaluru, India"  # TODO: full registered address (to be supplied)
 
@@ -403,15 +405,12 @@ def technology():
 
 <div class="tabpanel" id="downloads" role="tabpanel" aria-labelledby="t-downloads">
 <h2 class="h3">Brochures</h2>
-<div class="resource-grid" aria-label="Brochures">
+<div class="resource-grid" id="brochure-resource-grid" aria-label="Brochures">
 <article class="resource-card"><img class="resource-cover" src="assets/img/flyer-cover.jpg" alt="EcoWasp Terrace Homes brochure cover"><div class="resource-content"><span class="resource-category">Homes &amp; construction</span><h3>EcoWasp Terrace Homes</h3><a class="resource-action" href="assets/docs/hedrad-terrace-homes-flyer.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a></div></article>
-<article class="resource-card"><img class="resource-cover" src="assets/img/airpad-light.jpg" alt="Airpad product"><div class="resource-content"><span class="resource-category">Education &amp; products</span><h3>Airpad brochure</h3><span class="resource-status">Coming Soon</span></div></article>
-<article class="resource-card"><img class="resource-cover" src="assets/img/panel-finishes.jpg" alt="Hedrad panel finishes"><div class="resource-content"><span class="resource-category">Interiors &amp; furniture</span><h3>Interiors &amp; furniture brochure</h3><span class="resource-status">Coming Soon</span></div></article>
-<article class="resource-card"><img class="resource-cover" src="assets/img/packaging.jpg" alt="Hedrad honeycomb packaging"><div class="resource-content"><span class="resource-category">Protective packaging</span><h3>Industrial packaging brochure</h3><span class="resource-status">Coming Soon</span></div></article>
 </div>
 <h2 class="h3 resource-heading">Technical Test Reports &amp; Compliance</h2>
 <p class="technical-report-intro">Explore Hedrad's material testing, performance and technical documentation. <a href="#request">Request technical information</a>.</p>
-<div class="technical-report-grid" aria-label="Technical test reports and compliance">{report_cards}</div></div>
+<div class="technical-report-grid" id="technical-report-grid" aria-label="Technical test reports and compliance">{report_cards}</div></div>
 </div></section>
 <section class="tech-video-section"><div class="wrap"><h2 class="rule">Installation &amp; Product Testing Demonstrations</h2>
 <p>Future videos will show how Hedrad panels are installed and demonstrate product testing.</p>
@@ -430,38 +429,57 @@ def technology():
 
 # ---------------------------------------------------------------- Projects
 def projects():
-    concepts = [
-        ("real-sakleshpur-aframe", "A-frame cabin", "homes", "A-frame cabin built by Hedrad in Sakleshpur"),
-        ("real-cooke-town", "Terrace extension", "extensions", "Terrace house built by Hedrad in Cooke Town"),
-        ("real-domlur-office-upright", "Office space", "work", "Panel installation at Domlur office"),
-    ]
-    top = "".join(f'<figure class="card" data-cat="{c}">{img(image, alt, eager=True)}<h2>{t}</h2><p><i>Illustrative project imagery</i></p></figure>' for image, t, c, alt in concepts)
-    items = [("agumbe-cabins", "A-frame cabins", "Agumbe", "homes", ""),
-             ("sakleshpur-aframe", "A-frame cabin", "Sakleshpur", "homes", "Built in 2021 in 15 days"),
-             ("cooke-town", "Terrace house", "Cooke Town, Bengaluru", "extensions", ""),
-             ("rt-nagar", "Terrace home", "RT Nagar, Bengaluru", "extensions", ""),
-             ("domlur-office", "Office space, 170 sq ft", "Domlur, Bengaluru", "work", "Built in 2021 in 7 days"),
-             ("devanahalli-cold", "Cold storage", "Devanahalli", "special", ""),
-             ("sakleshpur-bathroom", "Standalone bathroom", "Sakleshpur", "special", "")]
-    cards = "".join(f'<figure class="card" data-cat="{c}">{real(p, t + " in " + w)}<h2>{t}</h2><p><i>{w}</i>{" &middot; " + n if n else ""}</p></figure>' for p, t, w, c, n in items)
     fl = "".join(f'<button data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{v}</button>' for k, v in
                  [("all", "All"), ("homes", "Homes & Cabins"), ("extensions", "Extensions"), ("work", "Workspaces"), ("special", "Special Applications")])
-    videos = [
-        ("real-agumbe-cabins", "Agumbe A-frame cabins", "A future video tour of the cabins and their setting."),
-        ("real-sakleshpur-aframe", "Sakleshpur A-frame cabin", "See this cabin project in a future project walkthrough."),
-        ("real-cooke-town", "Cooke Town terrace house", "A future look at this terrace home and its finished spaces."),
-        ("real-rt-nagar", "RT Nagar terrace home", "A future project feature showing this terrace home."),
-        ("real-domlur-office", "Domlur office space", "A future tour of this compact office built with Hedrad panels."),
-        ("real-devanahalli-cold", "Devanahalli cold storage", "A future look at this cold storage application."),
-    ]
-    video_cards = "".join(video_placeholder(image, title, title, description) for image, title, description in videos)
     return f'''<section class="page-head"><div class="wrap">{crumbs("Projects")}<h1 class="rule">See the possibilities in practice.</h1></div></section>
-<section><div class="wrap"><div class="filters">{fl}</div><div class="cards three">{top}</div></div></section>
-<section><div class="wrap"><h2 class="rule">Built by Hedrad.</h2><div class="cards four">{cards}</div></div></section>
+<section><div class="wrap"><div class="filters">{fl}</div></div></section>
+<section><div class="wrap"><h2 class="rule">Built by Hedrad.</h2><div class="cards four" id="built-projects-gallery"></div></div></section>
 <section class="project-video-section"><div class="wrap"><h2 class="rule">Projects in Motion</h2>
-<div class="cards three video-gallery">{video_cards}</div></div></section>
+<div class="cards three video-gallery" id="project-video-gallery"></div></div></section>
 <section class="band-cta" id="enquire"><div class="wrap"><h2 class="rule">From requirement to finished space.</h2><p>We work with your brief to explore the right panel, detail and application for your project.</p>
 <div>{btn("Discuss a similar project", "solutions.html#enquire")}</div></div></section>'''
+
+
+# ---------------------------------------------------------------- Admin content
+def admin_content():
+    return '''<section class="admin-page"><div class="admin-shell">
+<div id="admin-login" class="admin-login"><h1>Hedrad Content Management</h1><p>Sign in with the authorised Hedrad admin account.</p>
+<form id="login-form" class="admin-form"><label>Email<input id="login-email" name="email" type="email" required autocomplete="username" value="monikamoni2k6@gmail.com"></label>
+<label>Password<input id="login-password" name="password" type="password" required autocomplete="current-password"></label><button class="admin-btn admin-btn-primary" type="submit">Sign In</button></form>
+<p id="login-error" class="admin-error" role="alert"></p></div>
+<div id="admin-app" hidden><header class="admin-header"><div><h1>Hedrad Content Management</h1><p>Manage project images, videos, brochures and technical reports.</p></div><button id="logout-button" class="admin-btn admin-btn-secondary" type="button">Log Out</button></header>
+<div class="admin-tabs" role="tablist" aria-label="Content types"><button type="button" role="tab" id="tab-project-images" aria-controls="panel-project-images" aria-selected="true">Project Images</button><button type="button" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false">Videos</button><button type="button" role="tab" id="tab-brochures" aria-controls="panel-brochures" aria-selected="false">Brochures</button><button type="button" role="tab" id="tab-technical-reports" aria-controls="panel-technical-reports" aria-selected="false">Technical Reports</button></div>
+<div id="admin-notice" class="admin-notice" role="status" aria-live="polite"></div>
+<section class="admin-panel" id="panel-project-images" role="tabpanel" aria-labelledby="tab-project-images">
+<div id="project-list-view"><div class="admin-list-heading"><h2>Project Images</h2><button id="project-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
+<h3>Existing projects</h3><div id="project-list" class="admin-list"></div><div id="project-pagination" class="admin-pagination"></div></div>
+<div id="project-form-view" hidden><div class="admin-form-heading"><h2 id="project-form-heading">Add Project</h2><button id="project-back" class="admin-btn admin-btn-secondary" type="button">Back to Projects</button></div>
+<form id="project-form" class="admin-form" data-content-type="image"><input id="project-edit-id" type="hidden"><label>Project image<input id="project-image" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label><div id="project-preview" class="admin-preview" hidden></div><div id="project-progress" class="admin-progress" hidden><span></span></div>
+<label>Project title<input id="project-title" required maxlength="160"></label><label>Project description<textarea id="project-description" required rows="4"></textarea></label><label>Project location (optional)<input id="project-location" maxlength="160"></label>
+<label>Category<select id="project-category" required><option value="">Select category</option><option value="homes">Homes &amp; Cabins</option><option value="extensions">Extensions</option><option value="work">Workspaces</option><option value="special">Special Applications</option></select></label>
+<label class="admin-check"><input id="project-published" type="checkbox">Publish project</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Project</button><button id="project-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+<section class="admin-panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+<div id="video-list-view"><div class="admin-list-heading"><h2>Videos</h2><button id="video-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
+<h3>Existing videos</h3><div id="video-list" class="admin-list"></div><div id="video-pagination" class="admin-pagination"></div></div>
+<div id="video-form-view" hidden><div class="admin-form-heading"><h2 id="video-form-heading">Add Video</h2><button id="video-back" class="admin-btn admin-btn-secondary" type="button">Back to Videos</button></div>
+<form id="video-form" class="admin-form" data-content-type="video"><input id="video-edit-id" type="hidden"><label>Video title<input id="video-title" required maxlength="160"></label><label>Video description<textarea id="video-description" required rows="4"></textarea></label>
+<label>Video source<select id="video-source"><option value="youtube">YouTube</option><option value="drive">Google Drive</option></select></label>
+<label id="video-url-label">YouTube URL<input id="video-youtube" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label>
+<label>Video Thumbnail Image<input id="video-thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label><div id="video-thumbnail-preview" class="admin-preview" hidden></div><div id="video-thumbnail-progress" class="admin-progress" hidden><span></span></div><button id="video-thumbnail-remove" class="admin-btn admin-btn-secondary" type="button" hidden>Remove Thumbnail</button>
+<label class="admin-check"><input id="video-published" type="checkbox">Publish video</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Video</button><button id="video-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+<section class="admin-panel" id="panel-brochures" role="tabpanel" aria-labelledby="tab-brochures" hidden>
+<div id="brochure-list-view"><div class="admin-list-heading"><h2>Brochures</h2><button id="brochure-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
+<h3>Existing brochures</h3><div id="brochure-list" class="admin-list"></div><div id="brochure-pagination" class="admin-pagination"></div></div>
+<div id="brochure-form-view" hidden><div class="admin-form-heading"><h2 id="brochure-form-heading">Add Brochure</h2><button id="brochure-back" class="admin-btn admin-btn-secondary" type="button">Back to Brochures</button></div>
+<form id="brochure-form" class="admin-form" data-content-type="brochure"><input id="brochure-edit-id" type="hidden"><label>Brochure title<input id="brochure-title" required maxlength="160"></label><label>Description<textarea id="brochure-description" required rows="4"></textarea></label><label>Category (optional)<input id="brochure-category" maxlength="120"></label><label>PDF upload<input id="brochure-file" type="file" accept=".pdf,application/pdf"></label><div id="brochure-progress" class="admin-progress" hidden><span></span></div>
+<label>Brochure Thumbnail Image<input id="brochure-thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label><div id="brochure-thumbnail-preview" class="admin-preview" hidden></div><div id="brochure-thumbnail-progress" class="admin-progress" hidden><span></span></div><button id="brochure-thumbnail-remove" class="admin-btn admin-btn-secondary" type="button" hidden>Remove Thumbnail</button>
+<label class="admin-check"><input id="brochure-published" type="checkbox">Publish brochure</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Brochure</button><button id="brochure-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+<section class="admin-panel" id="panel-technical-reports" role="tabpanel" aria-labelledby="tab-technical-reports" hidden>
+<div id="technical-report-list-view"><div class="admin-list-heading"><h2>Technical Reports</h2><button id="technical-report-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
+<h3>Existing technical reports</h3><div id="technical-report-list" class="admin-list"></div><div id="technical-report-pagination" class="admin-pagination"></div></div>
+<div id="technical-report-form-view" hidden><div class="admin-form-heading"><h2 id="technical-report-form-heading">Add Technical Report</h2><button id="technical-report-back" class="admin-btn admin-btn-secondary" type="button">Back to Reports</button></div>
+<form id="technical-report-form" class="admin-form" data-content-type="technical_report"><input id="technical-report-edit-id" type="hidden"><label>Report title<input id="technical-report-title" required maxlength="160"></label><label>Description<textarea id="technical-report-description" required rows="4"></textarea></label><label>PDF upload<input id="technical-report-file" type="file" accept=".pdf,application/pdf"></label><div id="technical-report-progress" class="admin-progress" hidden><span></span></div><label class="admin-check"><input id="technical-report-published" type="checkbox">Publish report</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Report</button><button id="technical-report-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+</div></div></section>'''
 
 
 # ---------------------------------------------------------------- About
@@ -512,11 +530,21 @@ PAGES = {
     "projects": ("Projects | Hedrad", "Cabins, terrace homes, offices and cold storage built with Hedrad panels.", projects, True),
     "about": ("About | Hedrad", "Hedrad's approach, team, partners and CSR work.", about, True),
     "enquire": ("Discuss Your Project | Hedrad", "Tell Hedrad about your project requirements.", requirement_form, True),
+    "admin-content": ("Admin Content | Hedrad", "Hedrad website content management.", admin_content, True),
 }
 
 for key, (title, desc, fn, dark) in PAGES.items():
     font_links = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">') if key == "technology" else ""
-    html = f'''<!DOCTYPE html>
+    if key == "admin-content":
+        html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+<link rel="icon" href="assets/img/wordmark.png"><link rel="stylesheet" href="assets/css/admin.css"></head>
+<body class="p-admin-content"><main id="main">{fn()}</main>
+<script type="module" src="assets/js/admin.bundle.js?v={BUNDLE_VERSION}"></script></body></html>
+'''
+    else:
+        html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="icon" href="assets/img/wordmark.png">
@@ -525,5 +553,9 @@ for key, (title, desc, fn, dark) in PAGES.items():
 <main id="main">{fn()}</main>
 {footer(dark)}<script src="assets/js/site.js"></script></body></html>
 '''
+        if key == "projects":
+            html = html.replace('<script src="assets/js/site.js"></script>', f'<script src="assets/js/site.js"></script><script type="module" src="assets/js/public-projects.bundle.js?v={BUNDLE_VERSION}"></script><script type="module" src="assets/js/public-videos.bundle.js?v={BUNDLE_VERSION}"></script>')
+        if key == "technology":
+            html = html.replace('<script src="assets/js/site.js"></script>', f'<script src="assets/js/site.js"></script><script type="module" src="assets/js/public-brochures.bundle.js?v={BUNDLE_VERSION}"></script><script type="module" src="assets/js/public-technical-reports.bundle.js?v={BUNDLE_VERSION}"></script>')
     (ROOT / f"{key}.html").write_text(html)
     print("built", key)

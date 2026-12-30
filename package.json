@@ -1,0 +1,28 @@
+{
+  "name": "hedrad-site",
+  "version": "1.0.0",
+  "description": "Static site, no dependencies. Open `index.html`, or edit content in `build.py` and run `python3 build.py`.\r Do not edit the `.html` files directly; the build overwrites them.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:admin": "esbuild assets/js/admin/index.js --bundle --format=esm --outfile=assets/js/admin.bundle.js && esbuild assets/js/public-projects.js --bundle --format=esm --outfile=assets/js/public-projects.bundle.js && esbuild assets/js/public-brochures.js --bundle --format=esm --outfile=assets/js/public-brochures.bundle.js && esbuild assets/js/public-technical-reports.js --bundle --format=esm --outfile=assets/js/public-technical-reports.bundle.js && esbuild assets/js/public-videos.js --bundle --format=esm --outfile=assets/js/public-videos.bundle.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/achaiah-navadhiti/hedrad-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/achaiah-navadhiti/hedrad-site/issues"
+  },
+  "homepage": "https://github.com/achaiah-navadhiti/hedrad-site#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

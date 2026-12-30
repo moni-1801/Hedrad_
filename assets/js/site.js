@@ -63,3 +63,127 @@ document.querySelectorAll('.faq').forEach(section => {
     if (question.open) questions.forEach(other => { if (other !== question) other.open = false; });
   }));
 });
+
+// Reusable video lightbox for existing project video cards.
+const lightbox = document.createElement('div');
+lightbox.className = 'video-lightbox';
+lightbox.hidden = true;
+lightbox.innerHTML = '<div class="video-lightbox-backdrop" data-lightbox-close></div><section class="video-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="video-lightbox-title"><button class="video-lightbox-close" type="button" aria-label="Close video" data-lightbox-close>&times;</button><h2 id="video-lightbox-title">Hedrad video</h2><div class="video-lightbox-player"></div><a class="video-lightbox-fallback" target="_blank" rel="noopener">Open original video</a></section>';
+document.body.append(lightbox);
+const lightboxDialog = lightbox.querySelector('.video-lightbox-dialog');
+const lightboxPlayer = lightbox.querySelector('.video-lightbox-player');
+const lightboxTitle = lightbox.querySelector('#video-lightbox-title');
+const lightboxFallback = lightbox.querySelector('.video-lightbox-fallback');
+let lightboxReturnFocus = null;
+let lightboxOnClose = null;
+let lightboxOpenTimer = null;
+
+function lightboxCloseClick() {
+  closeLightbox();
+}
+
+function attachLightboxCloseListeners() {
+  lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => el.addEventListener('click', lightboxCloseClick));
+}
+
+function removeLightboxCloseListeners() {
+  lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => el.removeEventListener('click', lightboxCloseClick));
+}
+
+function stopLightboxVideo() {
+  lightboxPlayer.querySelectorAll('iframe,video').forEach(player => {
+    if (player.tagName === 'VIDEO') player.pause();
+    player.removeAttribute('src');
+    player.remove();
+  });
+  lightboxFallback.hidden = true;
+  lightboxFallback.removeAttribute('href');
+}
+
+function closeLightbox() {
+  if (lightbox.hidden) return;
+  stopLightboxVideo();
+  document.removeEventListener('keydown', lightboxKeydown);
+  removeLightboxCloseListeners();
+  document.body.style.overflow = '';
+  lightbox.classList.remove('open');
+  clearTimeout(lightboxOpenTimer);
+  lightboxOpenTimer = setTimeout(() => {
+    lightbox.hidden = true;
+    if (lightboxOnClose) lightboxOnClose();
+    lightboxOnClose = null;
+    if (lightboxReturnFocus) lightboxReturnFocus.focus();
+  }, 180);
+}
+
+function lightboxKeydown(event) {
+  if (event.key === 'Escape') closeLightbox();
+  if (event.key !== 'Tab') return;
+  const focusable = [...lightboxDialog.querySelectorAll('button,a[href],iframe,video,[tabindex]:not([tabindex="-1"])')].filter(el => !el.hidden);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault(); first.focus();
+  }
+}
+
+function openLightbox({ source, url, title, originalUrl, onClose }) {
+  clearTimeout(lightboxOpenTimer);
+  stopLightboxVideo();
+  lightboxReturnFocus = document.activeElement;
+  lightboxOnClose = onClose || null;
+  lightboxTitle.textContent = title || 'Hedrad video';
+  lightboxDialog.style.width = '';
+  lightboxDialog.style.maxHeight = '';
+  lightboxPlayer.style.maxHeight = '';
+  lightboxFallback.hidden = true;
+  lightboxFallback.removeAttribute('href');
+  if (originalUrl) {
+    lightboxFallback.href = originalUrl;
+    lightboxFallback.hidden = false;
+  }
+  if (source === 'youtube') {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(url)}?autoplay=1&rel=0`;
+    iframe.title = title || 'Hedrad video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    lightboxPlayer.append(iframe);
+  } else if (source === 'drive') {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(url)}/preview`;
+    iframe.title = title || 'Hedrad video';
+    iframe.allow = 'autoplay; fullscreen';
+    iframe.allowFullscreen = true;
+    lightboxPlayer.append(iframe);
+  } else if (source === 'mp4') {
+    const video = document.createElement('video');
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    const sourceElement = document.createElement('source');
+    sourceElement.src = url;
+    sourceElement.type = 'video/mp4';
+    video.append(sourceElement);
+    lightboxPlayer.append(video);
+    video.play().catch(() => {});
+  }
+  lightbox.hidden = false;
+  requestAnimationFrame(() => {
+    const availableHeight = Math.max(160, window.innerHeight - 24);
+    const availableWidth = Math.min(1000, window.innerWidth - 24);
+    const playerWidth = Math.min(availableWidth, availableHeight * 16 / 9);
+    lightboxDialog.style.width = `${playerWidth}px`;
+    lightboxDialog.style.maxHeight = `${availableHeight}px`;
+    lightboxPlayer.style.maxHeight = `${availableHeight}px`;
+  });
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => lightbox.classList.add('open'));
+  lightbox.querySelector('.video-lightbox-close').focus();
+  document.addEventListener('keydown', lightboxKeydown);
+  attachLightboxCloseListeners();
+}
+
+window.hedradVideoLightbox = { open: openLightbox, close: closeLightbox };
