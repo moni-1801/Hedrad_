@@ -1,5 +1,5 @@
-import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
-import { tagline } from './tagline.js';
+import { BUCKETS, publicUrl, fetchPublished } from './content-api.js';
+import { tidyText } from './tidy-text.js';
 
 const grid = document.getElementById('technical-report-grid');
 
@@ -21,7 +21,7 @@ function createReportCard(row) {
   const title = document.createElement('h3');
   title.textContent = row.title || 'Hedrad technical report';
   const description = document.createElement('p');
-  description.textContent = tagline(row.description);
+  description.textContent = tidyText(row.description);
   const actions = document.createElement('div');
   actions.className = 'technical-report-actions';
   const url = publicUrl(BUCKETS.technical_report, row.storage_path);
@@ -54,13 +54,8 @@ function createReportCard(row) {
 async function loadPublishedTechnicalReports() {
   if (!grid || grid.dataset.supabaseLoaded === 'true') return;
   grid.dataset.supabaseLoaded = 'true';
-  const result = await supabase.from(CONTENT_TABLE, { fetch: noCacheFetch })
-    .select('id,title,description,storage_path')
-    .eq('content_type', 'technical_report')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false });
-  if (result.error) throw result.error;
-  result.data.forEach(row => {
+  const rows = await fetchPublished('technical_report', 'id,title,description,storage_path');
+  rows.forEach(row => {
     if (!row.storage_path) return;
     grid.append(createReportCard(row));
   });

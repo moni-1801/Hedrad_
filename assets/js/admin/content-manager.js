@@ -1,4 +1,5 @@
 import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, SUPABASE_URL, SUPABASE_ANON_KEY, noCacheFetch } from './supabase-client.js';
+import { SECTORS, SITE_BROCHURES, sectorOf, sectorCategory } from '../brochure-places.js';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const PDF_TYPE = 'application/pdf';
@@ -11,7 +12,7 @@ let notice;
 let busy = false;
 let removeBrochureThumbnail = false;
 let removeVideoThumbnail = false;
-const PAGE_SIZE = 10;
+export const PAGE_SIZE = 10;
 const tabState = {
   image: { page: 1, total: 0 },
   video: { page: 1, total: 0 },
@@ -25,13 +26,13 @@ const tabConfig = {
   technical_report: { list: 'technical-report-list', pagination: 'technical-report-pagination', listView: 'technical-report-list-view', formView: 'technical-report-form-view', form: 'technical-report-form', editId: 'technical-report-edit-id', cancel: 'technical-report-cancel', heading: 'technical-report-form-heading', add: 'technical-report-add-new', back: 'technical-report-back' }
 };
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   const element = document.createElement('span');
   element.textContent = value || '';
-  return element.innerHTML;
+  return element.innerHTML.replace(/"/g, '&quot;');
 }
 
-function notify(message, error = false) {
+export function notify(message, error = false) {
   notice.textContent = message;
   notice.className = error ? 'admin-notice admin-notice-error' : 'admin-notice';
 }
@@ -215,6 +216,9 @@ async function loadTab(type, resetPage = false, requestedPage = null) {
   renderPagination(type);
 }
 
+export const EDIT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/></svg>';
+export const DELETE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg>';
+
 function rowHtml(row) {
   const isImage = row.content_type === 'image';
   const isVideo = row.content_type === 'video';
@@ -225,9 +229,11 @@ function rowHtml(row) {
   const link = isPdf ? `<a href="${escapeHtml(publicUrl(BUCKETS[row.content_type === 'brochure' ? 'brochure' : 'technical_report'], row.storage_path))}" target="_blank" rel="noopener">Open PDF</a>` : '';
   const videoSource = isVideo ? inferVideoSource(row.youtube_url) : '';
   const youtube = isVideo ? `<a href="${escapeHtml(row.youtube_url)}" target="_blank" rel="noopener">Open ${videoSource === 'drive' ? 'Google Drive' : 'YouTube'}</a>` : '';
+  const sector = sectorOf(row.category);
+  const category = sector ? `${SECTORS[sector] || sector} button` : row.category;
   const status = row.is_published ? 'Published' : 'Unpublished';
-  const details = isImage ? `${status} · ${escapeHtml(row.category || '')}` : isVideo ? `${status} · ${escapeHtml(row.youtube_url || '')}` : `${status} · ${isPdf ? 'PDF document' : ''}${row.category ? ` · ${escapeHtml(row.category)}` : ''}`;
-  return `<article class="admin-item" data-id="${row.id}">${thumb}<div class="admin-item-content"><h4>${escapeHtml(row.title)}</h4><p>${escapeHtml(row.description)}</p><p class="admin-item-meta">${details} ${link} ${youtube}</p></div><div class="admin-item-actions"><button type="button" class="admin-icon-button" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(row.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/></svg></button><button type="button" class="admin-toggle-button" data-action="toggle">${row.is_published ? 'Unpublish' : 'Publish'}</button><button type="button" class="admin-icon-button admin-danger" data-action="delete" title="Delete" aria-label="Delete ${escapeHtml(row.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg></button></div></article>`;
+  const details = isImage ? `${status} · ${escapeHtml(row.category || '')}` : isVideo ? `${status} · ${escapeHtml(row.youtube_url || '')}` : `${status} · ${isPdf ? 'PDF document' : ''}${category ? ` · ${escapeHtml(category)}` : ''}`;
+  return `<article class="admin-item" data-id="${row.id}">${thumb}<div class="admin-item-content"><h4>${escapeHtml(row.title)}</h4><p>${escapeHtml(row.description)}</p><p class="admin-item-meta">${details} ${link} ${youtube}</p></div><div class="admin-item-actions"><button type="button" class="admin-icon-button" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(row.title)}">${EDIT_ICON}</button><button type="button" class="admin-toggle-button" data-action="toggle">${row.is_published ? 'Unpublish' : 'Publish'}</button><button type="button" class="admin-icon-button admin-danger" data-action="delete" title="Delete" aria-label="Delete ${escapeHtml(row.title)}">${DELETE_ICON}</button></div></article>`;
 }
 
 function renderList(type) {
@@ -242,15 +248,18 @@ function renderLoadError(type, error) {
   document.getElementById(tabConfig[type].pagination).innerHTML = '';
 }
 
+export function paginationHtml(page, total) {
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const start = total ? (page - 1) * PAGE_SIZE + 1 : 0;
+  const end = Math.min(page * PAGE_SIZE, total);
+  const numbers = Array.from({ length: totalPages }, (_, index) => index + 1)
+    .map(number => `<button type="button" data-page="${number}" ${number === page ? 'aria-current="page"' : ''}>${number}</button>`).join('');
+  return `<div class="admin-pagination-count">Showing ${start}–${end} of ${total}</div><div class="admin-pagination-controls"><button type="button" data-page="prev" ${page === 1 ? 'disabled' : ''}>Previous</button>${numbers}<button type="button" data-page="next" ${page === totalPages ? 'disabled' : ''}>Next</button></div><div class="admin-pagination-status">Page ${page} of ${totalPages}</div>`;
+}
+
 function renderPagination(type) {
   const state = tabState[type];
-  const totalPages = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
-  const container = document.getElementById(tabConfig[type].pagination);
-  const start = state.total ? (state.page - 1) * PAGE_SIZE + 1 : 0;
-  const end = Math.min(state.page * PAGE_SIZE, state.total);
-  const numbers = Array.from({ length: totalPages }, (_, index) => index + 1)
-    .map(page => `<button type="button" data-page="${page}" ${page === state.page ? 'aria-current="page"' : ''}>${page}</button>`).join('');
-  container.innerHTML = `<div class="admin-pagination-count">Showing ${start}–${end} of ${state.total}</div><div class="admin-pagination-controls"><button type="button" data-page="prev" ${state.page === 1 ? 'disabled' : ''}>Previous</button>${numbers}<button type="button" data-page="next" ${state.page === totalPages ? 'disabled' : ''}>Next</button></div><div class="admin-pagination-status">Page ${state.page} of ${totalPages}</div>`;
+  document.getElementById(tabConfig[type].pagination).innerHTML = paginationHtml(state.page, state.total);
 }
 
 function resetForm(formId, editIdId, cancelId) {
@@ -265,6 +274,7 @@ function resetForm(formId, editIdId, cancelId) {
     document.getElementById('project-published').checked = false;
   }
   if (formId === 'brochure-form') {
+    syncBrochurePlace();
     removeBrochureThumbnail = false;
     document.getElementById('brochure-thumbnail-preview').hidden = true;
     document.getElementById('brochure-thumbnail-preview').innerHTML = '';
@@ -319,6 +329,7 @@ function populateEdit(row) {
     document.getElementById('video-title').value = row.title || '';
     document.getElementById('video-description').value = row.description || '';
     document.getElementById('video-youtube').value = row.youtube_url || '';
+    setOrder('video-order', row);
     setVideoSource(inferVideoSource(row.youtube_url));
     removeVideoThumbnail = false;
     const thumbnailPreview = document.getElementById('video-thumbnail-preview');
@@ -339,7 +350,11 @@ function populateEdit(row) {
     document.getElementById('brochure-edit-id').value = row.id;
     document.getElementById('brochure-title').value = row.title || '';
     document.getElementById('brochure-description').value = row.description || '';
-    document.getElementById('brochure-category').value = row.category || '';
+    const sector = sectorOf(row.category);
+    document.getElementById('brochure-place').value = sector;
+    document.getElementById('brochure-category').value = sector ? '' : row.category || '';
+    syncBrochurePlace();
+    setOrder('brochure-order', row);
     document.getElementById('brochure-published').checked = row.is_published;
     removeBrochureThumbnail = false;
     const thumbnailPreview = document.getElementById('brochure-thumbnail-preview');
@@ -359,6 +374,7 @@ function populateEdit(row) {
     document.getElementById('technical-report-edit-id').value = row.id;
     document.getElementById('technical-report-title').value = row.title || '';
     document.getElementById('technical-report-description').value = row.description || '';
+    setOrder('technical-report-order', row);
     document.getElementById('technical-report-published').checked = row.is_published;
     document.getElementById('technical-report-cancel').hidden = false;
     document.querySelector('#technical-report-form button[type=submit]').textContent = 'Update Report';
@@ -377,29 +393,87 @@ async function deleteRow(row) {
   const result = await supabase.from(CONTENT_TABLE).delete().eq('id', row.id);
   if (result.error) throw result.error;
   let cleanupWarning = '';
-  if (row.storage_path) {
+  const files = [
+    [BUCKETS[row.content_type], row.storage_path, 'File'],
+    [BUCKETS.brochure_thumbnail, row.thumbnail_path, 'Thumbnail']
+  ];
+  for (const [bucket, path, name] of files) {
+    if (!path) continue;
     try {
-      await removeFile(BUCKETS[row.content_type === 'brochure' ? 'brochure' : row.content_type === 'technical_report' ? 'technical_report' : 'image'], row.storage_path);
+      await removeFile(bucket, path);
     } catch (error) {
-      cleanupWarning = ` The database row was deleted, but storage cleanup failed: ${error.message}`;
-    }
-    if (row.thumbnail_path && (row.content_type === 'brochure' || row.content_type === 'video')) {
-      try {
-        await removeFile(BUCKETS.brochure_thumbnail, row.thumbnail_path);
-      } catch (error) {
-        cleanupWarning += ` Thumbnail cleanup failed: ${error.message}`;
-      }
-      if (row.thumbnail_path && (row.content_type === 'brochure' || row.content_type === 'video') && !row.storage_path) {
-        try {
-          await removeFile(BUCKETS.brochure_thumbnail, row.thumbnail_path);
-        } catch (error) {
-          cleanupWarning += ` Thumbnail cleanup failed: ${error.message}`;
-        }
-      }
+      cleanupWarning += ` ${name} cleanup failed: ${error.message}`;
     }
   }
   await loadTab(row.content_type, true);
   notify(`Deleted ${row.title}.${cleanupWarning}`, Boolean(cleanupWarning));
+}
+
+function setOrder(id, row) {
+  document.getElementById(id).value = row.display_order ?? '';
+}
+
+// An empty order field puts the item last.
+async function readOrder(id, type) {
+  const value = document.getElementById(id).value;
+  if (value !== '') return Number(value);
+  const result = await supabase.from(CONTENT_TABLE).select('display_order').eq('content_type', type)
+    .not('display_order', 'is', null).order('display_order', { ascending: false }).limit(1);
+  if (result.error) throw result.error;
+  return (result.data[0]?.display_order || 0) + 1;
+}
+
+function syncBrochurePlace() {
+  const inSector = Boolean(document.getElementById('brochure-place').value);
+  document.getElementById('brochure-category').closest('label').hidden = inSector;
+}
+
+async function showImportButton() {
+  const result = await supabase.from(CONTENT_TABLE).select('id').in('id', SITE_BROCHURES.map(item => item.id));
+  document.getElementById('brochure-import').hidden = Boolean(result.error) || result.data.length > 0;
+}
+
+// Copies the brochures that were fixed in the page code into the CMS, so they can be edited here.
+async function importSiteBrochures(event) {
+  if (busy) return;
+  const button = event.currentTarget;
+  const uploaded = [];
+  const copyFile = async (url, bucket, path, type) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Could not read ${url} (${response.status}).`);
+    await uploadFile(bucket, path, new File([await response.blob()], url.split('/').pop(), { type }), 'brochure-import-progress');
+    uploaded.push([bucket, path]);
+    return path;
+  };
+  busy = true;
+  button.disabled = true;
+  notify('Copying the website brochures. Please wait…');
+  try {
+    const rows = [];
+    for (const item of SITE_BROCHURES) {
+      const storage_path = await copyFile(`assets/docs/${item.file}`, BUCKETS.brochure, storagePath('brochure', { name: item.file }), PDF_TYPE);
+      const thumbnail_path = item.cover
+        ? await copyFile(item.cover, BUCKETS.brochure_thumbnail, thumbnailStoragePath({ name: item.cover.split('/').pop() }), 'image/jpeg')
+        : null;
+      rows.push({ id: item.id, content_type: 'brochure', title: item.title, description: '', category: item.category, storage_path, thumbnail_path, is_published: true, display_order: item.order });
+    }
+    const result = await supabase.from(CONTENT_TABLE).insert(rows);
+    if (result.error) throw result.error;
+    button.hidden = true;
+    notify('The website brochures can now be edited here.');
+    await loadTab('brochure', true);
+  } catch (error) {
+    // Nothing was saved, so remove the copied files. If the save did work, keep them.
+    const saved = await supabase.from(CONTENT_TABLE).select('id').eq('id', SITE_BROCHURES[0].id);
+    if (!saved.error && !saved.data.length) {
+      for (const [bucket, path] of uploaded) await removeFile(bucket, path).catch(() => {});
+    }
+    notify(error.message, true);
+  } finally {
+    busy = false;
+    button.disabled = false;
+    hideProgress('brochure-import-progress');
+  }
 }
 
 async function saveProject(event) {
@@ -458,9 +532,9 @@ function storagePathFor(type, file) {
 }
 
 async function saveVideo(event) {
-  event.preventEvent?.();
   event.preventDefault();
   if (busy) return;
+  const submit = event.currentTarget.querySelector('button[type=submit]');
   const url = document.getElementById('video-youtube').value.trim();
   const source = document.getElementById('video-source').value;
   if (source === 'drive' && !validateDrive(url)) return notify('Enter a valid Google Drive sharing URL.', true);
@@ -473,7 +547,8 @@ async function saveVideo(event) {
   try {
     validateVideoThumbnail(thumbnailFile);
     busy = true;
-    event.currentTarget.querySelector('button[type=submit]').disabled = true;
+    submit.disabled = true;
+    const displayOrder = await readOrder('video-order', 'video');
     if (thumbnailFile) {
       uploadedThumbnailPath = videoThumbnailStoragePath(thumbnailFile);
       await uploadFile(BUCKETS.brochure_thumbnail, uploadedThumbnailPath, thumbnailFile, 'video-thumbnail-progress');
@@ -488,7 +563,7 @@ async function saveVideo(event) {
     youtube_url: url,
     thumbnail_path: thumbnailPath,
     is_published: document.getElementById('video-published').checked,
-    display_order: editId ? tabRows.video.find(row => row.id === editId)?.display_order : Math.max(0, ...tabRows.video.map(row => row.display_order || 0)) + 1
+    display_order: displayOrder
   };
     const result = editId ? await supabase.from(CONTENT_TABLE).update(payload).eq('id', editId) : await supabase.from(CONTENT_TABLE).insert(payload);
     if (result.error) {
@@ -509,13 +584,14 @@ async function saveVideo(event) {
     notify(error.message, true);
   } finally {
     busy = false;
-    event.currentTarget.querySelector('button[type=submit]').disabled = false;
+    submit.disabled = false;
   }
 }
 
 async function savePdf(event, type) {
   event.preventDefault();
   if (busy) return;
+  const submit = event.currentTarget.querySelector('button[type=submit]');
   const prefix = type === 'brochure' ? 'brochure' : 'technical-report';
   const editId = document.getElementById(`${prefix}-edit-id`).value;
   const file = document.getElementById(`${prefix}-file`).files[0];
@@ -523,7 +599,7 @@ async function savePdf(event, type) {
     validatePdf(file);
     if (!editId && !file) throw new Error('Select a PDF file.');
     busy = true;
-    event.currentTarget.querySelector('button[type=submit]').disabled = true;
+    submit.disabled = true;
     const oldRow = editId ? tabRows[type].find(row => row.id === editId) : null;
     let storagePathValue = oldRow?.storage_path || null;
     let uploadedPath = null;
@@ -531,6 +607,8 @@ async function savePdf(event, type) {
     let uploadedThumbnailPath = null;
     const thumbnailFile = type === 'brochure' ? document.getElementById('brochure-thumbnail').files[0] : null;
     if (type === 'brochure') validateThumbnail(thumbnailFile);
+    const displayOrder = await readOrder(`${prefix}-order`, type);
+    const sector = type === 'brochure' ? document.getElementById('brochure-place').value : '';
     if (file) {
       uploadedPath = storagePath(type, file);
       await uploadFile(BUCKETS[type], uploadedPath, file, `${prefix}-progress`);
@@ -547,11 +625,11 @@ async function savePdf(event, type) {
       content_type: type,
       title: document.getElementById(`${prefix}-title`).value.trim(),
       description: document.getElementById(`${prefix}-description`).value.trim(),
-      category: type === 'brochure' ? document.getElementById('brochure-category').value.trim() || null : null,
+      category: sector ? sectorCategory(sector) : type === 'brochure' ? document.getElementById('brochure-category').value.trim() || null : null,
       storage_path: storagePathValue,
       thumbnail_path: type === 'brochure' ? thumbnailPathValue : undefined,
       is_published: document.getElementById(`${prefix}-published`).checked,
-      display_order: oldRow?.display_order || Math.max(0, ...tabRows[type].map(row => row.display_order || 0)) + 1
+      display_order: displayOrder
     };
     const result = editId ? await supabase.from(CONTENT_TABLE).update(payload).eq('id', editId) : await supabase.from(CONTENT_TABLE).insert(payload);
     if (result.error) {
@@ -577,7 +655,7 @@ async function savePdf(event, type) {
     notify(error.message, true);
   } finally {
     busy = false;
-    event.currentTarget.querySelector('button[type=submit]').disabled = false;
+    submit.disabled = false;
   }
 }
 
@@ -621,6 +699,9 @@ export function initContentManager({ notice: noticeElement }) {
   document.getElementById('video-form').addEventListener('submit', saveVideo);
   document.getElementById('brochure-form').addEventListener('submit', event => savePdf(event, 'brochure'));
   document.getElementById('technical-report-form').addEventListener('submit', event => savePdf(event, 'technical_report'));
+  document.getElementById('brochure-place').addEventListener('change', syncBrochurePlace);
+  document.getElementById('brochure-import').addEventListener('click', importSiteBrochures);
+  showImportButton().catch(() => {});
   document.getElementById('video-source').addEventListener('change', event => setVideoSource(event.target.value));
   document.getElementById('video-thumbnail').addEventListener('change', event => {
     const file = event.target.files[0];

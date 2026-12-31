@@ -1,5 +1,5 @@
-import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
-import { tagline } from './tagline.js';
+import { BUCKETS, publicUrl, fetchPublished } from './content-api.js';
+import { tidyText } from './tidy-text.js';
 
 const gallery = document.getElementById('project-video-gallery');
 
@@ -62,7 +62,7 @@ function createVideoCard(row) {
   const title = document.createElement('h3');
   title.textContent = row.title || 'Hedrad video';
   const description = document.createElement('p');
-  description.textContent = tagline(row.description);
+  description.textContent = tidyText(row.description);
   caption.append(title, description);
   figure.append(media, caption);
   const openVideo = event => {
@@ -82,13 +82,8 @@ function createVideoCard(row) {
 async function loadPublishedVideos() {
   if (!gallery || gallery.dataset.supabaseLoaded === 'true') return;
   gallery.dataset.supabaseLoaded = 'true';
-  const result = await supabase.from(CONTENT_TABLE, { fetch: noCacheFetch })
-    .select('id,title,description,youtube_url,thumbnail_path')
-    .eq('content_type', 'video')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false });
-  if (result.error) throw result.error;
-  result.data.forEach(row => {
+  const rows = await fetchPublished('video', 'id,title,description,youtube_url,thumbnail_path');
+  rows.forEach(row => {
     const card = createVideoCard(row);
     if (card) gallery.append(card);
   });

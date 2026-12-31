@@ -1,5 +1,5 @@
-import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
-import { tagline } from './tagline.js';
+import { BUCKETS, publicUrl, fetchPublished } from './content-api.js';
+import { tidyText } from './tidy-text.js';
 
 const gallery = document.getElementById('built-projects-gallery');
 
@@ -11,12 +11,8 @@ function parseDescription(value) {
 
 async function loadPublishedProjects() {
   if (!gallery) return;
-  const result = await supabase.from(CONTENT_TABLE, { fetch: noCacheFetch })
-    .select('id,title,description,category,storage_path,display_order')
-    .eq('content_type', 'image').eq('is_published', true)
-    .order('display_order', { ascending: true }).order('created_at', { ascending: true });
-  if (result.error) throw result.error;
-  result.data.forEach(row => {
+  const rows = await fetchPublished('image', 'id,title,description,category,storage_path');
+  rows.forEach(row => {
     const parsed = parseDescription(row.description);
     const figure = document.createElement('figure');
     figure.className = 'card';
@@ -32,7 +28,7 @@ async function loadPublishedProjects() {
     const location = document.createElement('i');
     location.textContent = parsed.location || 'Hedrad project';
     detail.append(location);
-    if (parsed.description) detail.append(document.createTextNode(` · ${tagline(parsed.description)}`));
+    if (parsed.description) detail.append(document.createTextNode(` · ${tidyText(parsed.description)}`));
     figure.append(image, title, detail);
     gallery.append(figure);
   });

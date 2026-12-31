@@ -1,5 +1,6 @@
-import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
-import { tagline } from './tagline.js';
+import { BUCKETS, publicUrl, fetchPublished } from './content-api.js';
+import { tidyText } from './tidy-text.js';
+import { sectorOf, siteBrochuresInCms } from './brochure-places.js';
 
 const grid = document.getElementById('brochure-resource-grid');
 
@@ -27,10 +28,10 @@ function createBrochureCard(row) {
   category.className = 'resource-category';
   category.textContent = row.category || 'Brochure';
   const title = document.createElement('h3');
-  title.textContent = row.title || 'Hedrad brochure';
+  title.textContent = tidyText(row.title) || 'Hedrad brochure';
   const description = document.createElement('p');
   description.className = 'resource-description';
-  description.textContent = tagline(row.description);
+  description.textContent = tidyText(row.description);
   const link = document.createElement('a');
   link.className = 'resource-action';
   link.href = publicUrl(BUCKETS.brochure, row.storage_path);
@@ -53,14 +54,10 @@ function createBrochureCard(row) {
 async function loadPublishedBrochures() {
   if (!grid || grid.dataset.supabaseLoaded === 'true') return;
   grid.dataset.supabaseLoaded = 'true';
-  const result = await supabase.from(CONTENT_TABLE, { fetch: noCacheFetch })
-    .select('id,title,description,category,storage_path,thumbnail_path')
-    .eq('content_type', 'brochure')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false });
-  if (result.error) throw result.error;
-  result.data.forEach(row => {
-    if (!row.storage_path) return;
+  const rows = await fetchPublished('brochure', 'id,title,description,category,storage_path,thumbnail_path');
+  if (siteBrochuresInCms(rows)) grid.querySelector('[data-site-brochure]')?.remove();
+  rows.forEach(row => {
+    if (!row.storage_path || sectorOf(row.category)) return;
     grid.append(createBrochureCard(row));
   });
 }

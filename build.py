@@ -129,6 +129,7 @@ KEEP_TOGETHER = [
     r"\b(Pvt) (Ltd)\b", r"\b(Stedrant) (Technoclinic)\b", r"\b(Kraft) (paper)\b", r"\b(Hedrad) (panels?|Airpad)\b",
     r"(\+91) (\d{5}) (\d{5})\b", r"\b(\d{5}) (\d{5})\b", r"\b(8) (&times;) (4) (ft)\b",
     r"(\d) (mm|kg|ft|grams|tonnes?|weeks|days|am|pm)\b",
+    r"\b([Aa]n?) (\w+)",  # no lone "a" at the end of a line
 ]
 MARKUP = re.compile(r"(?s)(<style.*?</style>|<svg.*?</svg>|<select.*?</select>|<textarea.*?</textarea>|<[^>]+>)")
 TEXT_BLOCK = re.compile(r"(?s)<(p|li|figcaption|summary|td|th|h[1-4]|legend|span(?=>))\b([^>]*)>((?:(?!<(?:p|li|ul|ol|div|h[1-6]|figcaption|summary|td|th|tr|label|input)\b).)*?)</\1>")
@@ -178,7 +179,7 @@ def enquiry_form():
 <label>Name<input name="Name" required disabled autocomplete="name"></label><label>Company<input name="Company" disabled autocomplete="organization"></label>
 <label class="grow">Your application<textarea name="Application" rows="2" required disabled placeholder="What are you building or making, and where?"></textarea></label></div>
 <button class="btn btn-solid">Start a Conversation <span aria-hidden="true">&rarr;</span></button>
-<p class="note" role="status">This opens your email app with the message ready to send to {EMAIL}</p>
+<p class="note" role="status">This opens your email app with the message ready to send to {EMAIL}.</p>
 </form></div></section>'''
 
 
@@ -189,6 +190,16 @@ def cta_band(title, text):
 
 def faq(items):
     return "".join(f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in items)
+
+
+def faq_ask():
+    return f'''<div class="faq-ask"><div><h3>Didn't Find Your Question?</h3>
+<p>Can't find the information you're looking for? Send us your question and our team will review it.</p></div>
+<form id="faq-form" class="faq-form" novalidate data-email="{EMAIL}">
+<div class="faq-field"><label for="faq-question">Question</label><textarea id="faq-question" name="question" rows="3" required maxlength="1000" placeholder="Type your question here..." aria-describedby="faq-question-error"></textarea><p class="faq-error" id="faq-question-error" hidden></p></div>
+<div class="faq-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div><button class="btn btn-solid" type="submit">Submit Question <span aria-hidden="true">&rarr;</span></button><p class="faq-form-status" role="status"></p></div>
+</form></div>'''
 
 
 # Exploded panel: outer layer, honeycomb core, outer layer
@@ -213,15 +224,15 @@ def panel_svg(dark=False):
 # ---------------------------------------------------------------- Home
 def home():
     tiles = [
-        ("buildings", "real-agumbe-cabins", "Buildings & Spaces", "Building-related applications, spaces and building solutions, including extensions, cabins and workspaces"),
-        ("interiors", "real-domlur-office-upright", "Interiors", "Partitions, acoustic partitions, false ceilings, doors, linings, fixtures and custom furniture"),
-        ("airpad", "airpad-light", "Products", "Stools, pods, acoustic sound absorption panels and Airpad"),
-        ("packaging", "real-packaging-boxes", "Other Applications", "Packaging, CSR, school programmes and special applications"),
+        ("buildings", "real-agumbe-cabins", "Buildings & Spaces", "Building-related applications, spaces and building solutions, including extensions, cabins and workspaces."),
+        ("interiors", "real-domlur-office-upright", "Interiors", "Partitions, acoustic partitions, false ceilings, doors, linings, fixtures and custom furniture."),
+        ("airpad", "airpad-light", "Products", "Stools, pods, acoustic sound absorption panels and Airpad."),
+        ("packaging", "real-packaging-boxes", "Other Applications", "Packaging, CSR, school programmes and special applications."),
     ]
     cards = "".join(f'<a class="card" href="solutions.html#{i}">{img(img_name, t)}<h3>{t} <span aria-hidden="true">&rarr;</span></h3><p>{d}</p></a>' for i, img_name, t, d in tiles)
-    values = [("leaf", "Lightweight by Design", "A honeycomb structure that delivers strength with less material, making it a practical choice across applications"),
-              ("layers", "Designed for Assembly", "Panel components that can be prepared, joined and finished efficiently for building, interior and product use"),
-              ("cubes", "Configured for Your Application", "A flexible panel platform with selectable outer layers and detailing to suit buildings, interiors, packaging or portable products")]
+    values = [("leaf", "Lightweight by Design", "A honeycomb structure that delivers strength with less material, making it a practical choice across applications."),
+              ("layers", "Designed for Assembly", "Panel components that can be prepared, joined and finished efficiently for building, interior and product use."),
+              ("cubes", "Configured for Your Application", "A flexible panel platform with selectable outer layers and detailing to suit buildings, interiors, packaging or portable products.")]
     vals = "".join(f'<div class="value">{badge(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in values)
     apps = [
         ("real-sakleshpur-aframe", "A-Frame Cabin", "A-frame cabin built by Hedrad in Sakleshpur"),
@@ -230,25 +241,25 @@ def home():
     ]
     ap = "".join(f'<a class="card" href="projects.html">{img(image, alt)}<h3>{title}</h3><p><i>Illustrative concept</i></p></a>' for image, title, alt in apps)
     home_videos = [
-        ("real-agumbe-cabins", "A-Frame Cabins in Agumbe", "A future video tour of the cabins and their setting"),
-        ("real-cooke-town", "Cooke Town Terrace House", "A future look at this terrace home and its finished spaces"),
-        ("real-domlur-office", "Domlur Office Space", "A future tour of this compact office built with Hedrad panels"),
+        ("real-agumbe-cabins", "A-Frame Cabins in Agumbe", "A future video tour of the cabins and their setting."),
+        ("real-cooke-town", "Cooke Town Terrace House", "A future look at this terrace home and its finished spaces."),
+        ("real-domlur-office", "Domlur Office Space", "A future tour of this compact office built with Hedrad panels."),
     ]
     video_cards = "".join(video_placeholder(image, title, title, description) for image, title, description in home_videos)
     sectors = [
-        ("airpad-lap", "img-left", "Education & Schools", "Modular panel solutions for learning and campus infrastructure",
+        ("airpad-lap", "img-left", "Education & Schools", "Modular panel solutions for learning and campus infrastructure.",
          ["School classrooms", "School infrastructure", "Hygiene and sanitation blocks", "Drinking water stations"]),
-        ("real-rt-nagar", "", "Healthcare", "Panel-based spaces for clinical and patient-care infrastructure",
+        ("real-rt-nagar", "", "Healthcare", "Panel-based spaces for clinical and patient-care infrastructure.",
          ["Healthcare facilities", "AI health screening centres", "Hospital laboratories", "Patient rooms and healthcare infrastructure"]),
-        ("real-devanahalli-cold", "", "Defence & Security", "Lightweight modular structures for field and security requirements",
+        ("real-devanahalli-cold", "", "Defence & Security", "Lightweight modular structures for field and security requirements.",
          ["Defence shelters", "Forward operating bases", "Storage depots", "Security cabins", "Field infirmaries"]),
-        ("real-domlur-office-upright", "", "Commercial & Corporate Spaces", "Adaptable panel-based spaces for workplace and commercial use",
+        ("real-domlur-office-upright", "", "Commercial & Corporate Spaces", "Adaptable panel-based spaces for workplace and commercial use.",
          ["Corporate offices", "Project offices", "Marketing offices", "Commercial buildings"]),
-        ("real-agumbe-cabins", "", "Residential & Housing", "Panel-based building solutions across residential housing needs",
+        ("real-agumbe-cabins", "", "Residential & Housing", "Panel-based building solutions across residential housing needs.",
          ["Low-cost housing", "Affordable housing", "Model apartments", "Residential buildings"]),
-        ("real-sakleshpur-aframe", "", "Architecture & Construction", "A flexible panel platform supporting design and building teams",
+        ("real-sakleshpur-aframe", "", "Architecture & Construction", "A flexible panel platform supporting design and building teams.",
          ["Architects and designers", "Builders and developers", "Design and build firms", "Building applications"]),
-        ("real-sakleshpur-bathroom", "", "Government, NGOs & Social Infrastructure", "Scalable infrastructure for public, relief and CSR initiatives",
+        ("real-sakleshpur-bathroom", "", "Government, NGOs & Social Infrastructure", "Scalable infrastructure for public, relief and CSR initiatives.",
          ["Central and State Government housing", "Disaster relief infrastructure", "NGO housing initiatives", "CSR-supported school and sanitation projects"]),
     ]
     # Sector brochures: put the PDF in assets/docs and add its file name here. Sectors without one get a "Request Brochure" button.
@@ -258,11 +269,15 @@ def home():
         "Government, NGOs & Social Infrastructure": "hedrad-government-low-cost-buildings.pdf",
     }
 
+    # Same keys as SECTORS in assets/js/brochure-places.js, so a CMS brochure can fill the button.
+    sector_keys = dict(zip([s[2] for s in sectors], ["education", "healthcare", "defence", "commercial", "residential", "architecture", "government"]))
+
     def brochure_button(sector):
         name = sector.replace("&", "&amp;")
+        key = sector_keys[sector]
         if sector in sector_brochures:
-            return f'<a class="sector-brochure" href="assets/docs/{sector_brochures[sector]}" target="_blank" rel="noopener" aria-label="View the {name} brochure (PDF, opens in a new tab)">View Brochure <span aria-hidden="true">&rarr;</span></a>'
-        return f'<a class="sector-brochure sector-brochure-request" href="{enquiry()}" aria-label="Request the {name} brochure">Request Brochure <span aria-hidden="true">&rarr;</span></a>'
+            return f'<a class="sector-brochure" data-sector="{key}" href="assets/docs/{sector_brochures[sector]}" target="_blank" rel="noopener" aria-label="View the {name} brochure (PDF, opens in a new tab)">View Brochure <span aria-hidden="true">&rarr;</span></a>'
+        return f'<a class="sector-brochure sector-brochure-request" data-sector="{key}" href="{enquiry()}" aria-label="Request the {name} brochure">Request Brochure <span aria-hidden="true">&rarr;</span></a>'
 
     sectors_css = """<style>
 .sectors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -286,15 +301,16 @@ def home():
         f'<article class="sector-card"><div class="sector-img">{img(p, t, cls)}</div><div class="sector-body"><h3>{t}</h3><p>{d}</p><ul class="sector-tags">{"".join(f"<li>{x}</li>" for x in xs)}</ul>{brochure_button(t)}</div></article>'
         for p, cls, t, d, xs in sectors
     )
-    steps = [("brief", "Understand Your Brief", "Tell us about your application, space, context and goals"),
-             ("layers", "Assess Suitability", "We review the requirements and recommend an appropriate panel approach"),
-             ("box", "Configure the Solution", "Define the panel configuration, outer layers and key details for your use case"),
-             ("truck", "Plan Delivery", "Align on specifications, quantities and next steps for production and supply")]
+    steps = [("brief", "Understand Your Brief", "Tell us about your application, space, context and goals."),
+             ("layers", "Assess Suitability", "We review the requirements and recommend an appropriate panel approach."),
+             ("box", "Configure the Solution", "Define the panel configuration, outer layers and key details for your use case."),
+             ("truck", "Plan Delivery", "Align on specifications, quantities and next steps for production and supply.")]
     st = "".join(f'<li><span class="step-icon">{icon(i)}</span><h3>{t}</h3><p>{d}</p>{'<span class="step-link" aria-hidden="true"></span>' if n < len(steps) else ""}</li>' for n, (i, t, d) in enumerate(steps, 1))
+    # The live questions are in the database (admin panel, FAQs). These copies show only if it cannot be reached.
     main_q = [
         ("Where can the panels be used?", "<p>Primarily homes and warehouses: exterior walls, internal walls, partitions, floors and roofing. They are also used in doors, platforms, fixtures, custom furniture and packaging.</p>"),
         ("Which panel configuration fits my project?", "<p>For walls, partitions and roofs, our reference configuration is a 100 mm panel: an 84 mm Kraft paper honeycomb core between two 8 mm cement boards. Other thicknesses and face materials are available. Share your brief and we will recommend one.</p>"),
-        ("What technical information is available?", '<p>Information on fire behaviour, sound, thermal behaviour, structural checks and life cycle assessment. <a href=enquiry("technical")>Request technical information</a>.</p>'),
+        ("What technical information is available?", f'<p>Information on fire behaviour, sound, thermal behaviour, structural checks and life cycle assessment. <a href="{enquiry("technical")}">Request technical information</a>.</p>'),
         ("How do I begin?", f'<p>Tell us your application, location and requirement using the form, or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'),
     ]
     more_q = [
@@ -308,7 +324,7 @@ def home():
         ("Who has Hedrad worked with?", "<p>International organisations, government bodies and NGOs in India, corporate houses and individual home owners.</p>"),
     ]
     return f'''<section class="hero home-hero"><div class="hero-text"><h1>Build with a<br>Lighter Footprint</h1>
-<p>Honeycomb composite panels for buildings, interiors, packaging and everyday ideas</p>
+<p>Honeycomb composite panels for buildings, interiors, packaging and everyday ideas.</p>
 <div>{btn("Explore Solutions", "solutions.html")}{btn("View Projects", "projects.html", "line")}</div></div>
 <div class="hero-art">{img("real-agumbe-cabins", "A-frame cabins built by Hedrad in Agumbe", eager=True)}</div></section>
 <section><div class="wrap"><h2 class="rule">What Would You Like to Create?</h2><div class="cards four">{cards}</div></div></section>
@@ -320,12 +336,16 @@ def home():
 <section class="sectors tint" id="sectors">{sectors_css}<div class="wrap"><h2 class="rule">Sectors We Serve</h2><div class="sectors-grid">{sec_cards}</div></div></section>
 <section class="home-process"><div class="wrap"><h2 class="rule">From Your Requirement to a Considered Solution</h2><ol class="steps">{st}</ol></div></section>
 <section class="video-feature"><div class="wrap"><h2 class="rule">Beyond the Design: See It in Action</h2>
-<p>Get a closer look at Hedrad projects and the people, process and ideas behind them</p>
+<p>Get a closer look at Hedrad projects and the people, process and ideas behind them.</p>
 <div class="cards three video-gallery">{video_cards}</div>
 <a class="btn btn-solid" href="projects.html">Explore more project videos <span aria-hidden="true">&rarr;</span></a></div></section>
-<section class="faq"><div class="wrap"><h2 class="rule">Questions Worth Asking</h2>{faq(main_q)}
-<details class="more"><summary>More Questions</summary><div>{faq(more_q)}</div></details></div></section>
-{cta_band("Tell Us What You Have in Mind", "Share your application, location and requirements")}'''
+<section class="faq"><div class="wrap"><h2 class="rule">Questions Worth Asking</h2>
+<div class="faq-layout"><div class="faq-main">
+<div class="faq-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="faq-search" type="search" placeholder="Search FAQs..." aria-label="Search the questions" autocomplete="off"></div>
+<div class="faq-list" role="region" aria-label="Questions and answers">{faq(main_q + more_q)}
+<div role="status"><div class="faq-none" hidden><p><b>No matching questions found.</b></p><p>Can't find what you're looking for? Ask us a question below.</p></div></div></div></div>
+{faq_ask()}</div></div></section>
+{cta_band("Tell Us What You Have in Mind", "Share your application, location and requirements.")}'''
 
 
 # ---------------------------------------------------------------- Solutions
@@ -341,10 +361,10 @@ def solution(n, sid, name, title, tags, images, extra, cta):
 
 def solutions():
     quick = "".join(f'<a href="#{i}">{icon(c)}{a}</a>' for (i, a), c in zip(SOL_MENU, ["home", "chair", "box", "cap"]))
-    packs = [("Protective Packaging", "Automotive, consumer durables, home appliances, furniture, engineering, hydraulics and interiors", "An alternative to wood crating and thermocol buffers, designed around drops and bumps, for products from 5 kg to 2 tonnes"),
-             ("Separators", "Material management and transportation across industries and products", "Holds items in place; light, sturdy, quick to use and easy to store"),
-             ("Edge Protectors", "Window frames, metal or wood furniture and electronics shipments", "Edge protection, dent prevention, scratch proofing and product support"),
-             ("Pallets and Pallet Boxes", "Load-bearing requirements, including transport of heavy machines", "Carries up to 1 tonne; replaces plywood, wood and nails; fumigation-free, light and easy to dispose of")]
+    packs = [("Protective Packaging", "Automotive, consumer durables, home appliances, furniture, engineering, hydraulics and interiors.", "An alternative to wood crating and thermocol buffers, designed around drops and bumps, for products from 5 kg to 2 tonnes."),
+             ("Separators", "Material management and transportation across industries and products.", "Holds items in place; light, sturdy, quick to use and easy to store."),
+             ("Edge Protectors", "Window frames, metal or wood furniture and electronics shipments.", "Edge protection, dent prevention, scratch proofing and product support."),
+             ("Pallets and Pallet Boxes", "Load-bearing requirements, including transport of heavy machines.", "Carries up to 1 tonne; replaces plywood, wood and nails; fumigation-free, light and easy to dispose of.")]
     pk = "".join(f'<section class="solution-pack"><h3>{t}</h3><p><b>Industry:</b> {i}</p><p><b>Benefit:</b> {b}</p></section>' for t, i, b in packs)
     body = (
         solution("01", "buildings", "Buildings & Spaces", "Explore Panel-Based Spaces Shaped Around Your Site and Intended Use",
@@ -377,7 +397,7 @@ def solutions():
     nxt = "".join(f'<a href="{h}">{icon(i)}<span>{t}</span><span aria-hidden="true">&rarr;</span></a>' for i, t, h in
                   [("layers", "Understand the Technology", "technology.html"), ("grid", "Explore Project Examples", "projects.html"), ("doc", "Request Technical Information", enquiry("technical"))])
     return f'''<section class="hero sol-hero"><div class="hero-text"><h1 class="rule">Find the Right Solution<br>for Your Next Idea</h1>
-<p>Explore honeycomb panel applications for buildings, interiors, packaging and education</p></div>
+<p>Explore honeycomb panel applications for buildings, interiors, packaging and education.</p></div>
 <div class="hero-art">{img("real-sakleshpur-aframe", "Completed A-frame cabin in Sakleshpur", eager=True)}</div></section>
 <div class="wrap"><nav class="quick" aria-label="Solutions">{quick}</nav>{body}</div>
 <section class="fit"><div class="wrap"><h2 class="rule">Which Solution Fits Your Requirement?</h2>{qs}{btn("Talk to Our Team", enquiry(), "cream")}</div></section>
@@ -386,9 +406,9 @@ def solutions():
 
 # ---------------------------------------------------------------- Technology
 def technology():
-    how = [("Honeycomb Core", "A Kraft paper honeycomb structure that forms a lightweight and stable core"),
-           ("Outer Layers", "Selected outer layers, such as cement board, bonded to the core for the intended application"),
-           ("Panel Joinery", "Panels can be joined and detailed to suit different building, interior and product needs")]
+    how = [("Honeycomb Core", "A Kraft paper honeycomb structure that forms a lightweight and stable core."),
+           ("Outer Layers", "Selected outer layers, such as cement board, bonded to the core for the intended application."),
+           ("Panel Joinery", "Panels can be joined and detailed to suit different building, interior and product needs.")]
     hw = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in how)
     lists = [("Skin Materials", ["Cement fibre board", "Paper", "Plywood and wood", "MDF", "High pressure laminate", "Stainless steel", "Aluminium composite", "Glass", "Fibreglass", "Gypsum", "Custom materials"], "panel-finishes", "layers", "material options"),
              ("Adhesives", ["Toughened epoxy", "Modified hot-melt film", "Hot melt", "PVA", "Starch", "Rubberised", "Custom adhesives"], "joinery", "box", "bonding options"),
@@ -401,17 +421,17 @@ def technology():
     board = [("6", "23.22", "29.02"), ("8", "30.95", "38.69"), ("10", "38.69", "48.36"), ("12", "46.43", "58.03"), ("16", "61.90", "77.38"), ("20", "77.38", "96.73"), ("30", "116.06", "145.08"), ("40", "154.75", "193.44")]
     rows = "".join(f"<tr><td>{a} mm</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in board)
     testing_items = [
-        ("drop", "Water", "Rain-simulation testing is referenced; configuration-specific results should be confirmed"),
-        ("flame", "Fire", "Fire behaviour is described for a demonstration build; this is not a certified rating"),
-        ("bug", "Termite", "Resistance to termite damage; supporting test evidence and applicability to be confirmed"),
-        ("rodent", "Rodent", "Resistance to rodent damage; supporting test evidence and applicability to be confirmed"),
-        ("wind", "High Wind Speed", "Structural performance under high wind conditions; applicable test data to be confirmed"),
-        ("quake", "Earthquake", "Structural response and joint strength under seismic conditions; supporting data to be confirmed"),
-        ("shield-flame", "Fire Resistance", "Applicable fire-resistance ratings, if documented; no rating is implied here"),
-        ("shield-check", "Safety", "Material safety and specified hazardous-substance documentation; status to be confirmed"),
-        ("flask", "Chemical Stability", "Compatibility with specified dilute chemicals and cleaning agents; confirm for intended use"),
-        ("chain", "Durability", "Temperature tolerance and long-term performance; configuration-specific evidence to be confirmed"),
-        ("weather", "Weather Resistance", "Environmental exposure performance; configuration-specific test details to be confirmed"),
+        ("drop", "Water", "Rain-simulation testing is referenced; configuration-specific results should be confirmed."),
+        ("flame", "Fire", "Fire behaviour is described for a demonstration build; this is not a certified rating."),
+        ("bug", "Termite", "Resistance to termite damage; supporting test evidence and applicability to be confirmed."),
+        ("rodent", "Rodent", "Resistance to rodent damage; supporting test evidence and applicability to be confirmed."),
+        ("wind", "High Wind Speed", "Structural performance under high wind conditions; applicable test data to be confirmed."),
+        ("quake", "Earthquake", "Structural response and joint strength under seismic conditions; supporting data to be confirmed."),
+        ("shield-flame", "Fire Resistance", "Applicable fire-resistance ratings, if documented; no rating is implied here."),
+        ("shield-check", "Safety", "Material safety and specified hazardous-substance documentation; status to be confirmed."),
+        ("flask", "Chemical Stability", "Compatibility with specified dilute chemicals and cleaning agents; confirm for intended use."),
+        ("chain", "Durability", "Temperature tolerance and long-term performance; configuration-specific evidence to be confirmed."),
+        ("weather", "Weather Resistance", "Environmental exposure performance; configuration-specific test details to be confirmed."),
     ]
     testing_rows = []
     for row_index, row_items in enumerate((testing_items[:4], testing_items[4:7], testing_items[7:])):
@@ -423,7 +443,7 @@ def technology():
         testing_rows.append(f'<div class="{row_class}">{cards}</div>')
     testing_rows = "".join(testing_rows)
     return f'''<section class="page-head"><div class="wrap"><h1 class="rule">The Strength Is in the Structure</h1>
-<p>A Kraft paper honeycomb core, bonded to selected outer layers and assembled for the application</p></div></section>
+<p>A Kraft paper honeycomb core, bonded to selected outer layers and assembled for the application.</p></div></section>
 <section><div class="wrap split tech"><img src="assets/img/home-panel-detail.png" alt="Hedrad honeycomb composite panel showing outer layers, core and joinery" loading="eager"><div class="how"><h2 class="h3">How the Panel Comes Together</h2><ol class="numbered">{hw}</ol></div></div></section>
 <section><div class="wrap">
 <div class="tabs" role="tablist">
@@ -442,8 +462,8 @@ def technology():
 <h2 class="h3">Reference Configuration: 100 mm Cement-Board Panel</h2>
 <table><tbody><tr><th>Build-Up</th><td>8 mm cement board + 84 mm Kraft honeycomb core + 8 mm cement board</td></tr>
 <tr><th>Typical Panel Size</th><td>8 &times; 4 ft (2400 &times; 1200 mm); custom sizes available</td></tr>
-<tr><th>Thickness Range</th><td>Typically 50&ndash;300 mm for building panels; other sizes on request</td></tr>
-<tr><th>Core Cell Size</th><td>Typically 10&ndash;50 mm</td></tr>
+<tr><th>Thickness Range</th><td>Typically <span class="nowrap">50&ndash;300 mm</span> for building panels; other sizes on request</td></tr>
+<tr><th>Core Cell Size</th><td>Typically <span class="nowrap">10&ndash;50 mm</span></td></tr>
 <tr><th>Uses</th><td>Outdoor walls, indoor walls, partitions, floors, roof panels</td></tr></tbody></table>
 <details><summary>Cement Bonded Board Face: Weight per Board</summary><div><p>Board to IS 14276-2016 (about 62% cement, 28% wood). These are figures for the face board alone, not the finished panel.</p>
 <table><thead><tr><th>Thickness</th><th>8&times;4 ft (kg)</th><th>10&times;4 ft (kg)</th></tr></thead><tbody>{rows}</tbody></table></div></details></div>
@@ -462,17 +482,17 @@ def technology():
 <div class="tabpanel" id="downloads" role="tabpanel" aria-labelledby="t-downloads">
 <h2 class="h3">Brochures</h2>
 <div class="resource-grid" id="brochure-resource-grid" aria-label="Brochures">
-<article class="resource-card"><img class="resource-cover" src="assets/img/flyer-cover.jpg" alt="EcoWasp Terrace Homes brochure cover"><div class="resource-content"><span class="resource-category">Homes &amp; Construction</span><h3>EcoWasp Terrace Homes</h3><a class="resource-action" href="assets/docs/hedrad-terrace-homes-flyer.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a></div></article>
+<article class="resource-card" data-site-brochure><img class="resource-cover" src="assets/img/flyer-cover.jpg" alt="EcoWasp Terrace Homes brochure cover"><div class="resource-content"><span class="resource-category">Homes &amp; Construction</span><h3>EcoWasp Terrace Homes</h3><a class="resource-action" href="assets/docs/hedrad-terrace-homes-flyer.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a></div></article>
 </div>
 <h2 class="h3 resource-heading">Technical Test Reports &amp; Compliance</h2>
 <p class="technical-report-intro">Explore Hedrad's material testing, performance and technical documentation. <a href="enquire.html?type=technical#enquire">Request technical information</a>.</p>
 <div class="technical-report-grid" id="technical-report-grid" aria-label="Technical test reports and compliance"></div></div>
 </div></section>
 <section class="tech-video-section"><div class="wrap"><h2 class="rule">Installation &amp; Product Testing Demonstrations</h2>
-<p>Future videos will show how Hedrad panels are installed and demonstrate product testing</p>
-<div class="cards tech-video-grid">{video_placeholder("sakleshpur-build", "Hedrad panel installation, placeholder image", "Panel Installation", "A future walkthrough of panel preparation, assembly and on-site installation")}{video_placeholder("panel-layers", "Hedrad honeycomb panel layers, placeholder image", "Product Testing", "Future demonstrations of product tests and how panels perform in practice")}</div>
+<p>Future videos will show how Hedrad panels are installed and demonstrate product testing.</p>
+<div class="cards tech-video-grid">{video_placeholder("sakleshpur-build", "Hedrad panel installation, placeholder image", "Panel Installation", "A future walkthrough of panel preparation, assembly and on-site installation.")}{video_placeholder("panel-layers", "Hedrad honeycomb panel layers, placeholder image", "Product Testing", "Future demonstrations of product tests and how panels perform in practice.")}</div>
 </div></section>
-{cta_band("Tell Us What You Have in Mind", "Share your application, location and requirements")}'''
+{cta_band("Tell Us What You Have in Mind", "Share your application, location and requirements.")}'''
 
 
 # ---------------------------------------------------------------- Projects
@@ -484,7 +504,7 @@ def projects():
 <section><div class="wrap"><h2 class="rule">Built by Hedrad</h2><div class="cards four" id="built-projects-gallery"></div></div></section>
 <section class="project-video-section"><div class="wrap"><h2 class="rule">Projects in Motion</h2>
 <div class="cards three video-gallery" id="project-video-gallery"></div></div></section>
-<section class="band-cta" id="enquire"><div class="wrap"><h2 class="rule">From Requirement to Finished Space</h2><p>We work with your brief to explore the right panel, detail and application for your project</p>
+<section class="band-cta" id="enquire"><div class="wrap"><h2 class="rule">From Requirement to Finished Space</h2><p>We work with your brief to explore the right panel, detail and application for your project.</p>
 <div>{btn("Discuss a similar project", enquiry())}</div></div></section>'''
 
 
@@ -492,12 +512,12 @@ def projects():
 def admin_content():
     return '''<section class="admin-page"><div class="admin-shell">
 <div id="admin-login" class="admin-login"><h1>Hedrad Content Management</h1><p>Sign in with the authorised Hedrad admin account.</p>
-<form id="login-form" class="admin-form"><label>Email<input id="login-email" name="email" type="email" required autocomplete="username" value="monikamoni2k6@gmail.com"></label>
+<form id="login-form" class="admin-form"><label>Email<input id="login-email" name="email" type="email" required autocomplete="username"></label>
 <label>Password<input id="login-password" name="password" type="password" required autocomplete="current-password"></label><button class="admin-btn admin-btn-primary" type="submit">Sign In</button></form>
 <p id="login-error" class="admin-error" role="alert"></p></div>
-<div id="admin-app" hidden><header class="admin-header"><div><h1>Hedrad Content Management</h1><p>Manage project images, videos, brochures and technical reports.</p></div><button id="logout-button" class="admin-btn admin-btn-secondary" type="button">Log Out</button></header>
-<div class="admin-tabs" role="tablist" aria-label="Content types"><button type="button" role="tab" id="tab-project-images" aria-controls="panel-project-images" aria-selected="true">Project Images</button><button type="button" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false">Videos</button><button type="button" role="tab" id="tab-brochures" aria-controls="panel-brochures" aria-selected="false">Brochures</button><button type="button" role="tab" id="tab-technical-reports" aria-controls="panel-technical-reports" aria-selected="false">Technical Reports</button></div>
-<div id="admin-notice" class="admin-notice" role="status" aria-live="polite"></div>
+<div id="admin-app" hidden><header class="admin-header"><div><h1>Hedrad Content Management</h1><p>Manage project images, videos, brochures, technical reports and FAQs.</p></div><button id="logout-button" class="admin-btn admin-btn-secondary" type="button">Log Out</button></header>
+<div id="admin-top" class="admin-top"><div class="admin-tabs" role="tablist" aria-label="Content types"><button type="button" role="tab" id="tab-project-images" aria-controls="panel-project-images" aria-selected="true">Project Images</button><button type="button" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false">Videos</button><button type="button" role="tab" id="tab-brochures" aria-controls="panel-brochures" aria-selected="false">Brochures</button><button type="button" role="tab" id="tab-technical-reports" aria-controls="panel-technical-reports" aria-selected="false">Technical Reports</button><button type="button" role="tab" id="tab-faqs" aria-controls="panel-faqs" aria-selected="false">FAQs</button></div>
+<div id="admin-notice" class="admin-notice" role="status" aria-live="polite"></div></div>
 <section class="admin-panel" id="panel-project-images" role="tabpanel" aria-labelledby="tab-project-images">
 <div id="project-list-view"><div class="admin-list-heading"><h2>Project Images</h2><button id="project-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
 <h3>Existing projects</h3><div id="project-list" class="admin-list"></div><div id="project-pagination" class="admin-pagination"></div></div>
@@ -514,35 +534,46 @@ def admin_content():
 <label>Video source<select id="video-source"><option value="youtube">YouTube</option><option value="drive">Google Drive</option></select></label>
 <label id="video-url-label">YouTube URL<input id="video-youtube" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label>
 <label>Video Thumbnail Image<input id="video-thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label><div id="video-thumbnail-preview" class="admin-preview" hidden></div><div id="video-thumbnail-progress" class="admin-progress" hidden><span></span></div><button id="video-thumbnail-remove" class="admin-btn admin-btn-secondary" type="button" hidden>Remove Thumbnail</button>
+<label>Display order (1 shows first, leave empty to show last)<input id="video-order" type="number" min="0" step="1"></label>
 <label class="admin-check"><input id="video-published" type="checkbox">Publish video</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Video</button><button id="video-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
 <section class="admin-panel" id="panel-brochures" role="tabpanel" aria-labelledby="tab-brochures" hidden>
 <div id="brochure-list-view"><div class="admin-list-heading"><h2>Brochures</h2><button id="brochure-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
+<button id="brochure-import" class="admin-btn admin-btn-secondary" type="button" hidden>Import Current Website Brochures</button><div id="brochure-import-progress" class="admin-progress" hidden><span></span></div>
 <h3>Existing brochures</h3><div id="brochure-list" class="admin-list"></div><div id="brochure-pagination" class="admin-pagination"></div></div>
 <div id="brochure-form-view" hidden><div class="admin-form-heading"><h2 id="brochure-form-heading">Add Brochure</h2><button id="brochure-back" class="admin-btn admin-btn-secondary" type="button">Back to Brochures</button></div>
-<form id="brochure-form" class="admin-form" data-content-type="brochure"><input id="brochure-edit-id" type="hidden"><label>Brochure title<input id="brochure-title" required maxlength="160"></label><label>Description<textarea id="brochure-description" required rows="4"></textarea></label><label>Category (optional)<input id="brochure-category" maxlength="120"></label><label>PDF upload<input id="brochure-file" type="file" accept=".pdf,application/pdf"></label><div id="brochure-progress" class="admin-progress" hidden><span></span></div>
+<form id="brochure-form" class="admin-form" data-content-type="brochure"><input id="brochure-edit-id" type="hidden"><label>Brochure title<input id="brochure-title" required maxlength="160"></label><label>Description (optional)<textarea id="brochure-description" rows="4"></textarea></label><label>Show on<select id="brochure-place"><option value="">Technology page, Downloads</option><option value="education">Home page, Education &amp; Schools button</option><option value="healthcare">Home page, Healthcare button</option><option value="defence">Home page, Defence &amp; Security button</option><option value="commercial">Home page, Commercial &amp; Corporate Spaces button</option><option value="residential">Home page, Residential &amp; Housing button</option><option value="architecture">Home page, Architecture &amp; Construction button</option><option value="government">Home page, Government, NGOs &amp; Social Infrastructure button</option></select></label><label>Category (optional)<input id="brochure-category" maxlength="120"></label><label>PDF upload<input id="brochure-file" type="file" accept=".pdf,application/pdf"></label><div id="brochure-progress" class="admin-progress" hidden><span></span></div>
 <label>Brochure Thumbnail Image<input id="brochure-thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label><div id="brochure-thumbnail-preview" class="admin-preview" hidden></div><div id="brochure-thumbnail-progress" class="admin-progress" hidden><span></span></div><button id="brochure-thumbnail-remove" class="admin-btn admin-btn-secondary" type="button" hidden>Remove Thumbnail</button>
+<label>Display order (1 shows first, leave empty to show last)<input id="brochure-order" type="number" min="0" step="1"></label>
 <label class="admin-check"><input id="brochure-published" type="checkbox">Publish brochure</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Brochure</button><button id="brochure-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
 <section class="admin-panel" id="panel-technical-reports" role="tabpanel" aria-labelledby="tab-technical-reports" hidden>
 <div id="technical-report-list-view"><div class="admin-list-heading"><h2>Technical Reports</h2><button id="technical-report-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div>
 <h3>Existing technical reports</h3><div id="technical-report-list" class="admin-list"></div><div id="technical-report-pagination" class="admin-pagination"></div></div>
 <div id="technical-report-form-view" hidden><div class="admin-form-heading"><h2 id="technical-report-form-heading">Add Technical Report</h2><button id="technical-report-back" class="admin-btn admin-btn-secondary" type="button">Back to Reports</button></div>
-<form id="technical-report-form" class="admin-form" data-content-type="technical_report"><input id="technical-report-edit-id" type="hidden"><label>Report title<input id="technical-report-title" required maxlength="160"></label><label>Description<textarea id="technical-report-description" required rows="4"></textarea></label><label>PDF upload<input id="technical-report-file" type="file" accept=".pdf,application/pdf"></label><div id="technical-report-progress" class="admin-progress" hidden><span></span></div><label class="admin-check"><input id="technical-report-published" type="checkbox">Publish report</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Report</button><button id="technical-report-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+<form id="technical-report-form" class="admin-form" data-content-type="technical_report"><input id="technical-report-edit-id" type="hidden"><label>Report title<input id="technical-report-title" required maxlength="160"></label><label>Description<textarea id="technical-report-description" required rows="4"></textarea></label><label>PDF upload<input id="technical-report-file" type="file" accept=".pdf,application/pdf"></label><div id="technical-report-progress" class="admin-progress" hidden><span></span></div><label>Display order (1 shows first, leave empty to show last)<input id="technical-report-order" type="number" min="0" step="1"></label>
+<label class="admin-check"><input id="technical-report-published" type="checkbox">Publish report</label><div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Save Report</button><button id="technical-report-cancel" class="admin-btn admin-btn-secondary" type="button" hidden>Cancel Edit</button></div></form></div></section>
+<section class="admin-panel" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+<div id="faq-list-view"><div class="admin-list-top"><div class="admin-list-heading"><h2>FAQs</h2><div class="admin-faq-tools"><label class="admin-faq-filter">Show<select id="faq-filter"><option value="pending">New questions</option><option value="published">On website</option><option value="hidden">Hidden</option><option value="">All questions</option></select></label><button id="faq-add-new" class="admin-btn admin-btn-primary" type="button">+ Add New</button></div></div>
+<p class="admin-faq-help">Questions on the Home page, and new questions sent by visitors. Answer a visitor question to add it to the website, or click Add New.</p></div>
+<div id="faq-list" class="admin-list"></div><div id="faq-pagination" class="admin-pagination"></div></div>
+<div id="faq-form-view" hidden><div class="admin-form-heading"><h2 id="faq-form-heading">Answer Question</h2><button id="faq-back" class="admin-btn admin-btn-secondary" type="button">Back to FAQs</button></div>
+<form id="faq-edit-form" class="admin-form" novalidate><label>Question<textarea id="faq-edit-question" rows="2" maxlength="1000"></textarea></label><label>Answer<textarea id="faq-edit-answer" rows="6" maxlength="3000"></textarea></label><p class="admin-faq-help">To add a link, type it like this: [Contact us](enquire.html)</p>
+<div class="admin-actions"><button class="admin-btn admin-btn-primary" type="submit">Add to Website</button><button id="faq-save" class="admin-btn admin-btn-secondary" type="button">Save Without Adding</button></div></form></div></section>
 </div></div></section>'''
 
 
 # ---------------------------------------------------------------- About
 def about():
-    ethos = [("cubes", "Enterprise Capacity Development", "To support livelihood promotion programmes aligned to our values"),
-             ("cap", "Human Potential Development", "To support the uplifting of human potential and build confidence"),
-             ("layers", "Resource Recyclability", "To minimise waste and reuse materials in every way possible while reducing our carbon footprint"),
-             ("sliders", "Innovation", "To look at every solution from many perspectives to find the best way"),
-             ("leaf", "Environment Friendly", "To keep environmental friendliness at the centre of every function"),
-             ("grid", "Nature Science", "To respect solutions that help people coexist with all beings and nature")]
+    ethos = [("cubes", "Enterprise Capacity Development", "To support livelihood promotion programmes aligned to our values."),
+             ("cap", "Human Potential Development", "To support the uplifting of human potential and build confidence."),
+             ("layers", "Resource Recyclability", "To minimise waste and reuse materials in every way possible while reducing our carbon footprint."),
+             ("sliders", "Innovation", "To look at every solution from many perspectives to find the best way."),
+             ("leaf", "Environment Friendly", "To keep environmental friendliness at the centre of every function."),
+             ("grid", "Nature Science", "To respect solutions that help people coexist with all beings and nature.")]
     et = "".join(f"<div>{badge(i)}<div><h3>{t}</h3><p>{d}</p></div></div>" for i, t, d in ethos)
     values = [("layers", "Modern"), ("sliders", "Innovation"), ("leaf", "Sustainability"), ("grid", "Integrity")]
     value_band = "".join(f'<li><span class="about-value-icon">{icon(i)}</span><span>{t}</span></li>' for i, t in values)
     return f'''<section class="hero sol-hero about-hero"><div class="hero-text"><h1 class="rule">Ideas Inspired by Nature<br>Designed for Real Life</h1>
-<p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd, bringing Kraft paper honeycomb panels and practical products to buildings, interiors, packaging and education</p></div>
+<p>Hedrad is the brand of Structural Integrated Panels Pvt Ltd, bringing Kraft paper honeycomb panels and practical products to buildings, interiors, packaging and education.</p></div>
 <div class="hero-art">{img("rt-nagar", "Hedrad terrace home in RT Nagar", eager=True)}</div></section>
 <section class="about-values-band"><div class="wrap"><ul class="about-value-list" aria-label="Hedrad values">{value_band}</ul></div></section>
 <section id="story"><div class="wrap split"><div><h2 class="rule">Innovation Gene</h2>
@@ -550,16 +581,16 @@ def about():
 <p>That has led us to try ideas in different countries. Working with people from all walks of life, the team has consistently created solutions for different situations with real scope to scale.</p>
 <h3>Made in India</h3><p>India, geographically and culturally rich, has always offered a base to experiment. We have worked with many segments of the population to enrich lives and create value for communities.</p></div>
 {img("honeycomb", "A person seen through a honeycomb core")}</div></section>
-<section id="ethos"><div class="wrap"><h2 class="rule">Our Ethos</h2><p>A culture of care that makes principles and ethics a way of life</p><div class="ethos">{et}</div></div></section>
+<section id="ethos"><div class="wrap"><h2 class="rule">Our Ethos</h2><p>A culture of care that makes principles and ethics a way of life.</p><div class="ethos">{et}</div></div></section>
 <section id="team"><div class="wrap"><h2 class="rule">Our Team</h2>
 <p><b>Sangeetha Menon</b>, CEO &amp; Founder</p>
 <p>The founding team mixes product, technology and project professionals who believe in a shop-floor approach to building great products. Engineering, design, marketing and technical teams work closely with production, with constant updates between on-site and off-site teams so that timelines and material readiness stay under control.</p></div></section>
 <section id="partners" class="tint about-partners"><div class="wrap">
 <div class="partner-heading"><h2 class="rule">Partners</h2>
-<p>We welcome partners who want to take the honeycomb idea from India to the world</p></div>
-<div class="partner-grid"><article class="partner-card"><span class="partner-card-icon">{badge("box")}</span><h3>Corporate Partners</h3><p>Talk to us about industrial construction and packaging needs</p></article>
-<article class="partner-card"><span class="partner-card-icon">{badge("cap")}</span><h3>CSR Partners</h3><p>Bring the Airpad to government school children</p></article>
-<article class="partner-card"><span class="partner-card-icon">{badge("home")}</span><h3>Construction Partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India</p></article></div>
+<p>We welcome partners who want to take the honeycomb idea from India to the world.</p></div>
+<div class="partner-grid"><article class="partner-card"><span class="partner-card-icon">{badge("box")}</span><h3>Corporate Partners</h3><p>Talk to us about industrial construction and packaging needs.</p></article>
+<article class="partner-card"><span class="partner-card-icon">{badge("cap")}</span><h3>CSR Partners</h3><p>Bring the Airpad to government school children.</p></article>
+<article class="partner-card"><span class="partner-card-icon">{badge("home")}</span><h3>Construction Partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India.</p></article></div>
 {btn("Become a Partner", f"mailto:{EMAIL}?subject=Partnership%20enquiry")}</div></section>
 <section id="csr"><div class="wrap split"><div><h2 class="rule">Corporate Social Responsibility</h2>
 <p>Human potential development and sharing opportunity are a key focus at Hedrad, so a product from our own stables became the showcase of our CSR initiative: the Airpad, a foldable writing board that doubles as a portable classroom table.</p>
@@ -600,6 +631,8 @@ for key, (title, desc, fn, dark) in PAGES.items():
 <main id="main">{tidy_text(fn())}</main>
 {tidy_text(footer(dark))}{whatsapp_button()}<script src="assets/js/site.js"></script></body></html>
 '''
+        if key == "index":
+            html = html.replace('<script src="assets/js/site.js"></script>', f'<script src="assets/js/site.js"></script><script type="module" src="assets/js/public-sector-brochures.bundle.js?v={BUNDLE_VERSION}"></script><script type="module" src="assets/js/public-faq.bundle.js?v={BUNDLE_VERSION}"></script>')
         if key == "projects":
             html = html.replace('<script src="assets/js/site.js"></script>', f'<script src="assets/js/site.js"></script><script type="module" src="assets/js/public-projects.bundle.js?v={BUNDLE_VERSION}"></script><script type="module" src="assets/js/public-videos.bundle.js?v={BUNDLE_VERSION}"></script>')
         if key == "technology":

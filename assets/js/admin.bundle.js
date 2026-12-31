@@ -1427,9 +1427,9 @@ ${cause.stack}`;
       * }
       * ```
       */
-      limit(rows, { foreignTable, referencedTable = foreignTable } = {}) {
+      limit(rows2, { foreignTable, referencedTable = foreignTable } = {}) {
         const key = typeof referencedTable === "undefined" ? "limit" : `${referencedTable}.limit`;
-        this.url.searchParams.set(key, `${rows}`);
+        this.url.searchParams.set(key, `${rows2}`);
         return this;
       }
       /**
@@ -1906,8 +1906,8 @@ ${cause.stack}`;
       * @category Database
       * @subcategory Using modifiers
       */
-      maxAffected(rows) {
-        applyPreferences(this.headers, ["handling=strict", `max-affected=${rows}`]);
+      maxAffected(rows2) {
+        applyPreferences(this.headers, ["handling=strict", `max-affected=${rows2}`]);
         return this;
       }
     };
@@ -13538,15 +13538,15 @@ var init_GoTrueAdminApi = __esm({
           if (response.error)
             throw response.error;
           const users = await response.json();
-          const total = (_e = response.headers.get("x-total-count")) !== null && _e !== void 0 ? _e : 0;
+          const total2 = (_e = response.headers.get("x-total-count")) !== null && _e !== void 0 ? _e : 0;
           const links = (_g = (_f = response.headers.get("link")) === null || _f === void 0 ? void 0 : _f.split(",")) !== null && _g !== void 0 ? _g : [];
           if (links.length > 0) {
             links.forEach((link) => {
-              const page = parseInt(link.split(";")[0].split("=")[1].substring(0, 1));
+              const page2 = parseInt(link.split(";")[0].split("=")[1].substring(0, 1));
               const rel = JSON.parse(link.split(";")[1].split("=")[1]);
-              pagination[`${rel}Page`] = page;
+              pagination[`${rel}Page`] = page2;
             });
-            pagination.total = parseInt(total);
+            pagination.total = parseInt(total2);
           }
           return { data: Object.assign(Object.assign({}, users), pagination), error: null };
         } catch (error) {
@@ -13908,15 +13908,15 @@ var init_GoTrueAdminApi = __esm({
           if (response.error)
             throw response.error;
           const clients = await response.json();
-          const total = (_e = response.headers.get("x-total-count")) !== null && _e !== void 0 ? _e : 0;
+          const total2 = (_e = response.headers.get("x-total-count")) !== null && _e !== void 0 ? _e : 0;
           const links = (_g = (_f = response.headers.get("link")) === null || _f === void 0 ? void 0 : _f.split(",")) !== null && _g !== void 0 ? _g : [];
           if (links.length > 0) {
             links.forEach((link) => {
-              const page = parseInt(link.split(";")[0].split("=")[1].substring(0, 1));
+              const page2 = parseInt(link.split(";")[0].split("=")[1].substring(0, 1));
               const rel = JSON.parse(link.split(";")[1].split("=")[1]);
-              pagination[`${rel}Page`] = page;
+              pagination[`${rel}Page`] = page2;
             });
-            pagination.total = parseInt(total);
+            pagination.total = parseInt(total2);
           }
           return { data: Object.assign(Object.assign({}, clients), pagination), error: null };
         } catch (error) {
@@ -19503,7 +19503,7 @@ var init_GoTrueClient = __esm({
         }
       }
       async _verify(params) {
-        const run = async () => {
+        const run2 = async () => {
           try {
             return await this._useSession(async (result) => {
               var _a;
@@ -19534,12 +19534,12 @@ var init_GoTrueClient = __esm({
           }
         };
         if (this.lock != null) {
-          return this._acquireLock(this.lockAcquireTimeout, run);
+          return this._acquireLock(this.lockAcquireTimeout, run2);
         }
-        return run();
+        return run2();
       }
       async _challenge(params) {
-        const run = async () => {
+        const run2 = async () => {
           try {
             return await this._useSession(async (result) => {
               var _a;
@@ -19580,9 +19580,9 @@ var init_GoTrueClient = __esm({
           }
         };
         if (this.lock != null) {
-          return this._acquireLock(this.lockAcquireTimeout, run);
+          return this._acquireLock(this.lockAcquireTimeout, run2);
         }
-        return run();
+        return run2();
       }
       /**
        * {@link GoTrueMFAApi#challengeAndVerify}
@@ -19744,7 +19744,7 @@ var init_GoTrueClient = __esm({
        */
       async _verifyRecoveryCode(params) {
         assertRecoveryCodesExperimentalEnabled(this.experimental);
-        const run = async () => {
+        const run2 = async () => {
           try {
             return await this._useSession(async (result) => {
               var _a;
@@ -19773,9 +19773,9 @@ var init_GoTrueClient = __esm({
           }
         };
         if (this.lock != null) {
-          return this._acquireLock(this.lockAcquireTimeout, run);
+          return this._acquireLock(this.lockAcquireTimeout, run2);
         }
-        return run();
+        return run2();
       }
       /**
        * {@link AuthMFARecoveryCodesApi#regenerate}
@@ -21371,24 +21371,15 @@ var init_dist4 = __esm({
   }
 });
 
-// assets/js/admin/supabase-client.js
-function noCacheFetch(input, init = {}) {
-  const headers = new Headers(init.headers || (input instanceof Request ? input.headers : void 0));
-  headers.set("Cache-Control", "no-cache");
-  headers.set("Pragma", "no-cache");
-  return fetch(input, { ...init, cache: "no-store", headers });
-}
+// assets/js/content-api.js
 function publicUrl(bucket, path) {
-  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  return encodeURI(`${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`);
 }
-var SUPABASE_URL, SUPABASE_ANON_KEY, ADMIN_EMAIL, ADMIN_UUID, CONTENT_TABLE, BUCKETS, supabase;
-var init_supabase_client = __esm({
-  "assets/js/admin/supabase-client.js"() {
-    init_dist4();
+var SUPABASE_URL, SUPABASE_ANON_KEY, CONTENT_TABLE, BUCKETS;
+var init_content_api = __esm({
+  "assets/js/content-api.js"() {
     SUPABASE_URL = "https://ldckzizmxuptstdmcgvh.supabase.co";
     SUPABASE_ANON_KEY = "sb_publishable_voI8lwNWaLGSDrI3ukUX8A_yzFuTdNY";
-    ADMIN_EMAIL = "monikamoni2k6@gmail.com";
-    ADMIN_UUID = "c0115cf4-aa37-4c2b-9b4f-42377119b996";
     CONTENT_TABLE = "website_content";
     BUCKETS = {
       image: "project-images",
@@ -21396,6 +21387,23 @@ var init_supabase_client = __esm({
       brochure_thumbnail: "project-images",
       technical_report: "technical-reports"
     };
+  }
+});
+
+// assets/js/admin/supabase-client.js
+function noCacheFetch(input, init = {}) {
+  const headers = new Headers(init.headers || (input instanceof Request ? input.headers : void 0));
+  headers.set("Cache-Control", "no-cache");
+  headers.set("Pragma", "no-cache");
+  return fetch(input, { ...init, cache: "no-store", headers });
+}
+var FIRST_ADMIN_ID, supabase;
+var init_supabase_client = __esm({
+  "assets/js/admin/supabase-client.js"() {
+    init_dist4();
+    init_content_api();
+    init_content_api();
+    FIRST_ADMIN_ID = "c0115cf4-aa37-4c2b-9b4f-42377119b996";
     supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         persistSession: true,
@@ -21409,23 +21417,32 @@ var init_supabase_client = __esm({
 });
 
 // assets/js/admin/auth.js
-function validateAdmin(user) {
-  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL || user.id !== ADMIN_UUID) {
-    const error = new Error("This account is not authorised for Hedrad content management.");
-    error.name = "AuthError";
-    throw error;
+function authError(message, denied) {
+  const error = new Error(message);
+  error.name = "AuthError";
+  error.denied = denied;
+  return error;
+}
+async function validateAdmin(user) {
+  let allowed = false;
+  if (user) {
+    const result = await supabase.rpc("is_hedrad_admin");
+    if (!result.error) allowed = result.data === true;
+    else if (result.error.code === "PGRST202") allowed = user.id === FIRST_ADMIN_ID;
+    else throw authError("Could not check this account. Check the internet connection and try again.", false);
   }
+  if (!allowed) throw authError("This account is not authorised for Hedrad content management.", true);
 }
 async function initAuth({ onAuthenticated, onUnauthenticated, onRejected }) {
   const result = await supabase.auth.getSession();
   if (result.error) throw result.error;
-  let session = result.data.session;
+  const session = result.data.session;
   if (session) {
     try {
-      validateAdmin(session.user);
+      await validateAdmin(session.user);
       onAuthenticated(session.user);
     } catch (error) {
-      await supabase.auth.signOut();
+      if (error.denied) await supabase.auth.signOut();
       onRejected(error.message);
       onUnauthenticated("unauthorized");
     }
@@ -21435,21 +21452,23 @@ async function initAuth({ onAuthenticated, onUnauthenticated, onRejected }) {
   supabase.auth.onAuthStateChange((event, currentSession) => {
     if (event === "SIGNED_IN" || event === "INITIAL_SESSION") return;
     if (!currentSession) return onUnauthenticated(event === "SIGNED_OUT" ? "signed-out" : "session-missing");
-    try {
-      validateAdmin(currentSession.user);
-      onAuthenticated(currentSession.user);
-    } catch (error) {
-      supabase.auth.signOut();
-      onRejected(error.message);
-      onUnauthenticated("unauthorized");
-    }
+    setTimeout(async () => {
+      try {
+        await validateAdmin(currentSession.user);
+      } catch (error) {
+        if (!error.denied) return;
+        await supabase.auth.signOut();
+        onRejected(error.message);
+        onUnauthenticated("unauthorized");
+      }
+    }, 0);
   });
 }
 async function login(email, password) {
   const result = await supabase.auth.signInWithPassword({ email, password });
   if (result.error) throw result.error;
   try {
-    validateAdmin(result.data.user);
+    await validateAdmin(result.data.user);
     return result.data.user;
   } catch (error) {
     await supabase.auth.signOut();
@@ -21466,11 +21485,40 @@ var init_auth = __esm({
   }
 });
 
+// assets/js/brochure-places.js
+function sectorOf(category) {
+  return category?.startsWith(PREFIX) ? category.slice(PREFIX.length) : "";
+}
+function sectorCategory(sector) {
+  return PREFIX + sector;
+}
+var PREFIX, SECTORS, SITE_BROCHURES;
+var init_brochure_places = __esm({
+  "assets/js/brochure-places.js"() {
+    PREFIX = "sector:";
+    SECTORS = {
+      education: "Education & Schools",
+      healthcare: "Healthcare",
+      defence: "Defence & Security",
+      commercial: "Commercial & Corporate Spaces",
+      residential: "Residential & Housing",
+      architecture: "Architecture & Construction",
+      government: "Government, NGOs & Social Infrastructure"
+    };
+    SITE_BROCHURES = [
+      { id: "5d0c7a10-6b1e-4c52-9a37-0e4f1b2c3d01", title: "EcoWasp Terrace Homes", category: "Homes & Construction", file: "hedrad-terrace-homes-flyer.pdf", cover: "assets/img/flyer-cover.jpg", order: 0 },
+      { id: "5d0c7a10-6b1e-4c52-9a37-0e4f1b2c3d02", title: "Education & Schools brochure", category: sectorCategory("education"), file: "hedrad-education-schools.pdf", order: 101 },
+      { id: "5d0c7a10-6b1e-4c52-9a37-0e4f1b2c3d03", title: "Residential & Housing brochure", category: sectorCategory("residential"), file: "hedrad-terrace-homes-flyer.pdf", order: 102 },
+      { id: "5d0c7a10-6b1e-4c52-9a37-0e4f1b2c3d04", title: "Government, NGOs & Social Infrastructure brochure", category: sectorCategory("government"), file: "hedrad-government-low-cost-buildings.pdf", order: 103 }
+    ];
+  }
+});
+
 // assets/js/admin/content-manager.js
 function escapeHtml(value) {
-  const element = document.createElement("span");
-  element.textContent = value || "";
-  return element.innerHTML;
+  const element2 = document.createElement("span");
+  element2.textContent = value || "";
+  return element2.innerHTML.replace(/"/g, "&quot;");
 }
 function notify(message, error = false) {
   notice.textContent = message;
@@ -21639,9 +21687,11 @@ function rowHtml(row) {
   const link = isPdf ? `<a href="${escapeHtml(publicUrl(BUCKETS[row.content_type === "brochure" ? "brochure" : "technical_report"], row.storage_path))}" target="_blank" rel="noopener">Open PDF</a>` : "";
   const videoSource = isVideo ? inferVideoSource(row.youtube_url) : "";
   const youtube = isVideo ? `<a href="${escapeHtml(row.youtube_url)}" target="_blank" rel="noopener">Open ${videoSource === "drive" ? "Google Drive" : "YouTube"}</a>` : "";
+  const sector = sectorOf(row.category);
+  const category = sector ? `${SECTORS[sector] || sector} button` : row.category;
   const status = row.is_published ? "Published" : "Unpublished";
-  const details = isImage ? `${status} \xB7 ${escapeHtml(row.category || "")}` : isVideo ? `${status} \xB7 ${escapeHtml(row.youtube_url || "")}` : `${status} \xB7 ${isPdf ? "PDF document" : ""}${row.category ? ` \xB7 ${escapeHtml(row.category)}` : ""}`;
-  return `<article class="admin-item" data-id="${row.id}">${thumb}<div class="admin-item-content"><h4>${escapeHtml(row.title)}</h4><p>${escapeHtml(row.description)}</p><p class="admin-item-meta">${details} ${link} ${youtube}</p></div><div class="admin-item-actions"><button type="button" class="admin-icon-button" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(row.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/></svg></button><button type="button" class="admin-toggle-button" data-action="toggle">${row.is_published ? "Unpublish" : "Publish"}</button><button type="button" class="admin-icon-button admin-danger" data-action="delete" title="Delete" aria-label="Delete ${escapeHtml(row.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg></button></div></article>`;
+  const details = isImage ? `${status} \xB7 ${escapeHtml(row.category || "")}` : isVideo ? `${status} \xB7 ${escapeHtml(row.youtube_url || "")}` : `${status} \xB7 ${isPdf ? "PDF document" : ""}${category ? ` \xB7 ${escapeHtml(category)}` : ""}`;
+  return `<article class="admin-item" data-id="${row.id}">${thumb}<div class="admin-item-content"><h4>${escapeHtml(row.title)}</h4><p>${escapeHtml(row.description)}</p><p class="admin-item-meta">${details} ${link} ${youtube}</p></div><div class="admin-item-actions"><button type="button" class="admin-icon-button" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(row.title)}">${EDIT_ICON}</button><button type="button" class="admin-toggle-button" data-action="toggle">${row.is_published ? "Unpublish" : "Publish"}</button><button type="button" class="admin-icon-button admin-danger" data-action="delete" title="Delete" aria-label="Delete ${escapeHtml(row.title)}">${DELETE_ICON}</button></div></article>`;
 }
 function renderList(type) {
   const list = document.getElementById(tabConfig[type].list);
@@ -21653,14 +21703,16 @@ function renderLoadError(type, error) {
   list.innerHTML = `<div class="admin-load-error" role="alert"><p>Could not load records: ${escapeHtml(error.message)}</p><button type="button" class="admin-btn admin-btn-secondary" data-retry-load="${type}">Retry</button></div>`;
   document.getElementById(tabConfig[type].pagination).innerHTML = "";
 }
+function paginationHtml(page2, total2) {
+  const totalPages = Math.max(1, Math.ceil(total2 / PAGE_SIZE));
+  const start = total2 ? (page2 - 1) * PAGE_SIZE + 1 : 0;
+  const end = Math.min(page2 * PAGE_SIZE, total2);
+  const numbers = Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => `<button type="button" data-page="${number}" ${number === page2 ? 'aria-current="page"' : ""}>${number}</button>`).join("");
+  return `<div class="admin-pagination-count">Showing ${start}\u2013${end} of ${total2}</div><div class="admin-pagination-controls"><button type="button" data-page="prev" ${page2 === 1 ? "disabled" : ""}>Previous</button>${numbers}<button type="button" data-page="next" ${page2 === totalPages ? "disabled" : ""}>Next</button></div><div class="admin-pagination-status">Page ${page2} of ${totalPages}</div>`;
+}
 function renderPagination(type) {
   const state = tabState[type];
-  const totalPages = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
-  const container = document.getElementById(tabConfig[type].pagination);
-  const start = state.total ? (state.page - 1) * PAGE_SIZE + 1 : 0;
-  const end = Math.min(state.page * PAGE_SIZE, state.total);
-  const numbers = Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => `<button type="button" data-page="${page}" ${page === state.page ? 'aria-current="page"' : ""}>${page}</button>`).join("");
-  container.innerHTML = `<div class="admin-pagination-count">Showing ${start}\u2013${end} of ${state.total}</div><div class="admin-pagination-controls"><button type="button" data-page="prev" ${state.page === 1 ? "disabled" : ""}>Previous</button>${numbers}<button type="button" data-page="next" ${state.page === totalPages ? "disabled" : ""}>Next</button></div><div class="admin-pagination-status">Page ${state.page} of ${totalPages}</div>`;
+  document.getElementById(tabConfig[type].pagination).innerHTML = paginationHtml(state.page, state.total);
 }
 function resetForm(formId, editIdId, cancelId) {
   const form = document.getElementById(formId);
@@ -21674,6 +21726,7 @@ function resetForm(formId, editIdId, cancelId) {
     document.getElementById("project-published").checked = false;
   }
   if (formId === "brochure-form") {
+    syncBrochurePlace();
     removeBrochureThumbnail = false;
     document.getElementById("brochure-thumbnail-preview").hidden = true;
     document.getElementById("brochure-thumbnail-preview").innerHTML = "";
@@ -21694,9 +21747,9 @@ function showList(type) {
   document.getElementById(config.listView).hidden = false;
   document.getElementById(config.formView).hidden = true;
 }
-function showForm(type, editing = false) {
+function showForm(type, editing2 = false) {
   const config = tabConfig[type];
-  if (!editing) {
+  if (!editing2) {
     resetForm(config.form, config.editId, config.cancel);
     document.getElementById(config.heading).textContent = type === "image" ? "Add Project" : type === "video" ? "Add Video" : type === "brochure" ? "Add Brochure" : "Add Technical Report";
   }
@@ -21724,6 +21777,7 @@ function populateEdit(row) {
     document.getElementById("video-title").value = row.title || "";
     document.getElementById("video-description").value = row.description || "";
     document.getElementById("video-youtube").value = row.youtube_url || "";
+    setOrder("video-order", row);
     setVideoSource(inferVideoSource(row.youtube_url));
     removeVideoThumbnail = false;
     const thumbnailPreview = document.getElementById("video-thumbnail-preview");
@@ -21744,7 +21798,11 @@ function populateEdit(row) {
     document.getElementById("brochure-edit-id").value = row.id;
     document.getElementById("brochure-title").value = row.title || "";
     document.getElementById("brochure-description").value = row.description || "";
-    document.getElementById("brochure-category").value = row.category || "";
+    const sector = sectorOf(row.category);
+    document.getElementById("brochure-place").value = sector;
+    document.getElementById("brochure-category").value = sector ? "" : row.category || "";
+    syncBrochurePlace();
+    setOrder("brochure-order", row);
     document.getElementById("brochure-published").checked = row.is_published;
     removeBrochureThumbnail = false;
     const thumbnailPreview = document.getElementById("brochure-thumbnail-preview");
@@ -21764,6 +21822,7 @@ function populateEdit(row) {
     document.getElementById("technical-report-edit-id").value = row.id;
     document.getElementById("technical-report-title").value = row.title || "";
     document.getElementById("technical-report-description").value = row.description || "";
+    setOrder("technical-report-order", row);
     document.getElementById("technical-report-published").checked = row.is_published;
     document.getElementById("technical-report-cancel").hidden = false;
     document.querySelector("#technical-report-form button[type=submit]").textContent = "Update Report";
@@ -21780,29 +21839,77 @@ async function deleteRow(row) {
   const result = await supabase.from(CONTENT_TABLE).delete().eq("id", row.id);
   if (result.error) throw result.error;
   let cleanupWarning = "";
-  if (row.storage_path) {
+  const files = [
+    [BUCKETS[row.content_type], row.storage_path, "File"],
+    [BUCKETS.brochure_thumbnail, row.thumbnail_path, "Thumbnail"]
+  ];
+  for (const [bucket, path, name] of files) {
+    if (!path) continue;
     try {
-      await removeFile(BUCKETS[row.content_type === "brochure" ? "brochure" : row.content_type === "technical_report" ? "technical_report" : "image"], row.storage_path);
+      await removeFile(bucket, path);
     } catch (error) {
-      cleanupWarning = ` The database row was deleted, but storage cleanup failed: ${error.message}`;
-    }
-    if (row.thumbnail_path && (row.content_type === "brochure" || row.content_type === "video")) {
-      try {
-        await removeFile(BUCKETS.brochure_thumbnail, row.thumbnail_path);
-      } catch (error) {
-        cleanupWarning += ` Thumbnail cleanup failed: ${error.message}`;
-      }
-      if (row.thumbnail_path && (row.content_type === "brochure" || row.content_type === "video") && !row.storage_path) {
-        try {
-          await removeFile(BUCKETS.brochure_thumbnail, row.thumbnail_path);
-        } catch (error) {
-          cleanupWarning += ` Thumbnail cleanup failed: ${error.message}`;
-        }
-      }
+      cleanupWarning += ` ${name} cleanup failed: ${error.message}`;
     }
   }
   await loadTab(row.content_type, true);
   notify(`Deleted ${row.title}.${cleanupWarning}`, Boolean(cleanupWarning));
+}
+function setOrder(id, row) {
+  document.getElementById(id).value = row.display_order ?? "";
+}
+async function readOrder(id, type) {
+  const value = document.getElementById(id).value;
+  if (value !== "") return Number(value);
+  const result = await supabase.from(CONTENT_TABLE).select("display_order").eq("content_type", type).not("display_order", "is", null).order("display_order", { ascending: false }).limit(1);
+  if (result.error) throw result.error;
+  return (result.data[0]?.display_order || 0) + 1;
+}
+function syncBrochurePlace() {
+  const inSector = Boolean(document.getElementById("brochure-place").value);
+  document.getElementById("brochure-category").closest("label").hidden = inSector;
+}
+async function showImportButton() {
+  const result = await supabase.from(CONTENT_TABLE).select("id").in("id", SITE_BROCHURES.map((item) => item.id));
+  document.getElementById("brochure-import").hidden = Boolean(result.error) || result.data.length > 0;
+}
+async function importSiteBrochures(event) {
+  if (busy) return;
+  const button = event.currentTarget;
+  const uploaded = [];
+  const copyFile = async (url, bucket, path, type) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Could not read ${url} (${response.status}).`);
+    await uploadFile(bucket, path, new File([await response.blob()], url.split("/").pop(), { type }), "brochure-import-progress");
+    uploaded.push([bucket, path]);
+    return path;
+  };
+  busy = true;
+  button.disabled = true;
+  notify("Copying the website brochures. Please wait\u2026");
+  try {
+    const rows2 = [];
+    for (const item of SITE_BROCHURES) {
+      const storage_path = await copyFile(`assets/docs/${item.file}`, BUCKETS.brochure, storagePath("brochure", { name: item.file }), PDF_TYPE);
+      const thumbnail_path = item.cover ? await copyFile(item.cover, BUCKETS.brochure_thumbnail, thumbnailStoragePath({ name: item.cover.split("/").pop() }), "image/jpeg") : null;
+      rows2.push({ id: item.id, content_type: "brochure", title: item.title, description: "", category: item.category, storage_path, thumbnail_path, is_published: true, display_order: item.order });
+    }
+    const result = await supabase.from(CONTENT_TABLE).insert(rows2);
+    if (result.error) throw result.error;
+    button.hidden = true;
+    notify("The website brochures can now be edited here.");
+    await loadTab("brochure", true);
+  } catch (error) {
+    const saved = await supabase.from(CONTENT_TABLE).select("id").eq("id", SITE_BROCHURES[0].id);
+    if (!saved.error && !saved.data.length) {
+      for (const [bucket, path] of uploaded) await removeFile(bucket, path).catch(() => {
+      });
+    }
+    notify(error.message, true);
+  } finally {
+    busy = false;
+    button.disabled = false;
+    hideProgress("brochure-import-progress");
+  }
 }
 async function saveProject(event) {
   event.preventDefault();
@@ -21862,9 +21969,9 @@ function storagePathFor(type, file) {
   return storagePath(type, file);
 }
 async function saveVideo(event) {
-  event.preventEvent?.();
   event.preventDefault();
   if (busy) return;
+  const submit = event.currentTarget.querySelector("button[type=submit]");
   const url = document.getElementById("video-youtube").value.trim();
   const source = document.getElementById("video-source").value;
   if (source === "drive" && !validateDrive(url)) return notify("Enter a valid Google Drive sharing URL.", true);
@@ -21877,7 +21984,8 @@ async function saveVideo(event) {
   try {
     validateVideoThumbnail(thumbnailFile);
     busy = true;
-    event.currentTarget.querySelector("button[type=submit]").disabled = true;
+    submit.disabled = true;
+    const displayOrder = await readOrder("video-order", "video");
     if (thumbnailFile) {
       uploadedThumbnailPath = videoThumbnailStoragePath(thumbnailFile);
       await uploadFile(BUCKETS.brochure_thumbnail, uploadedThumbnailPath, thumbnailFile, "video-thumbnail-progress");
@@ -21892,7 +22000,7 @@ async function saveVideo(event) {
       youtube_url: url,
       thumbnail_path: thumbnailPath,
       is_published: document.getElementById("video-published").checked,
-      display_order: editId ? tabRows.video.find((row) => row.id === editId)?.display_order : Math.max(0, ...tabRows.video.map((row) => row.display_order || 0)) + 1
+      display_order: displayOrder
     };
     const result = editId ? await supabase.from(CONTENT_TABLE).update(payload).eq("id", editId) : await supabase.from(CONTENT_TABLE).insert(payload);
     if (result.error) {
@@ -21921,12 +22029,13 @@ async function saveVideo(event) {
     notify(error.message, true);
   } finally {
     busy = false;
-    event.currentTarget.querySelector("button[type=submit]").disabled = false;
+    submit.disabled = false;
   }
 }
 async function savePdf(event, type) {
   event.preventDefault();
   if (busy) return;
+  const submit = event.currentTarget.querySelector("button[type=submit]");
   const prefix = type === "brochure" ? "brochure" : "technical-report";
   const editId = document.getElementById(`${prefix}-edit-id`).value;
   const file = document.getElementById(`${prefix}-file`).files[0];
@@ -21934,7 +22043,7 @@ async function savePdf(event, type) {
     validatePdf(file);
     if (!editId && !file) throw new Error("Select a PDF file.");
     busy = true;
-    event.currentTarget.querySelector("button[type=submit]").disabled = true;
+    submit.disabled = true;
     const oldRow = editId ? tabRows[type].find((row) => row.id === editId) : null;
     let storagePathValue = oldRow?.storage_path || null;
     let uploadedPath = null;
@@ -21942,6 +22051,8 @@ async function savePdf(event, type) {
     let uploadedThumbnailPath = null;
     const thumbnailFile = type === "brochure" ? document.getElementById("brochure-thumbnail").files[0] : null;
     if (type === "brochure") validateThumbnail(thumbnailFile);
+    const displayOrder = await readOrder(`${prefix}-order`, type);
+    const sector = type === "brochure" ? document.getElementById("brochure-place").value : "";
     if (file) {
       uploadedPath = storagePath(type, file);
       await uploadFile(BUCKETS[type], uploadedPath, file, `${prefix}-progress`);
@@ -21958,11 +22069,11 @@ async function savePdf(event, type) {
       content_type: type,
       title: document.getElementById(`${prefix}-title`).value.trim(),
       description: document.getElementById(`${prefix}-description`).value.trim(),
-      category: type === "brochure" ? document.getElementById("brochure-category").value.trim() || null : null,
+      category: sector ? sectorCategory(sector) : type === "brochure" ? document.getElementById("brochure-category").value.trim() || null : null,
       storage_path: storagePathValue,
       thumbnail_path: type === "brochure" ? thumbnailPathValue : void 0,
       is_published: document.getElementById(`${prefix}-published`).checked,
-      display_order: oldRow?.display_order || Math.max(0, ...tabRows[type].map((row) => row.display_order || 0)) + 1
+      display_order: displayOrder
     };
     const result = editId ? await supabase.from(CONTENT_TABLE).update(payload).eq("id", editId) : await supabase.from(CONTENT_TABLE).insert(payload);
     if (result.error) {
@@ -22000,7 +22111,7 @@ async function savePdf(event, type) {
     notify(error.message, true);
   } finally {
     busy = false;
-    event.currentTarget.querySelector("button[type=submit]").disabled = false;
+    submit.disabled = false;
   }
 }
 function bindList(id, type) {
@@ -22029,8 +22140,8 @@ function bindPagination(type) {
     const value = button.dataset.page;
     const state = tabState[type];
     const totalPages = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
-    const page = value === "prev" ? state.page - 1 : value === "next" ? state.page + 1 : Number(value);
-    if (page >= 1 && page <= totalPages) loadTab(type, false, page).catch((error) => notify(error.message, true));
+    const page2 = value === "prev" ? state.page - 1 : value === "next" ? state.page + 1 : Number(value);
+    if (page2 >= 1 && page2 <= totalPages) loadTab(type, false, page2).catch((error) => notify(error.message, true));
   });
 }
 function initContentManager({ notice: noticeElement }) {
@@ -22040,6 +22151,10 @@ function initContentManager({ notice: noticeElement }) {
   document.getElementById("video-form").addEventListener("submit", saveVideo);
   document.getElementById("brochure-form").addEventListener("submit", (event) => savePdf(event, "brochure"));
   document.getElementById("technical-report-form").addEventListener("submit", (event) => savePdf(event, "technical_report"));
+  document.getElementById("brochure-place").addEventListener("change", syncBrochurePlace);
+  document.getElementById("brochure-import").addEventListener("click", importSiteBrochures);
+  showImportButton().catch(() => {
+  });
   document.getElementById("video-source").addEventListener("change", (event) => setVideoSource(event.target.value));
   document.getElementById("video-thumbnail").addEventListener("change", (event) => {
     const file = event.target.files[0];
@@ -22133,10 +22248,11 @@ function initContentManager({ notice: noticeElement }) {
   Promise.all(["image", "video", "brochure", "technical_report"].map((type) => loadTab(type))).catch((error) => notify(`Could not load content: ${error.message}`, true));
   showList("image");
 }
-var IMAGE_TYPES, PDF_TYPE, MAX_IMAGE, MAX_PDF, MAX_THUMBNAIL, tabRows, loadRequestIds, notice, busy, removeBrochureThumbnail, removeVideoThumbnail, PAGE_SIZE, tabState, tabConfig;
+var IMAGE_TYPES, PDF_TYPE, MAX_IMAGE, MAX_PDF, MAX_THUMBNAIL, tabRows, loadRequestIds, notice, busy, removeBrochureThumbnail, removeVideoThumbnail, PAGE_SIZE, tabState, tabConfig, EDIT_ICON, DELETE_ICON;
 var init_content_manager = __esm({
   "assets/js/admin/content-manager.js"() {
     init_supabase_client();
+    init_brochure_places();
     IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
     PDF_TYPE = "application/pdf";
     MAX_IMAGE = 10 * 1024 * 1024;
@@ -22160,6 +22276,176 @@ var init_content_manager = __esm({
       brochure: { list: "brochure-list", pagination: "brochure-pagination", listView: "brochure-list-view", formView: "brochure-form-view", form: "brochure-form", editId: "brochure-edit-id", cancel: "brochure-cancel", heading: "brochure-form-heading", add: "brochure-add-new", back: "brochure-back" },
       technical_report: { list: "technical-report-list", pagination: "technical-report-pagination", listView: "technical-report-list-view", formView: "technical-report-form-view", form: "technical-report-form", editId: "technical-report-edit-id", cancel: "technical-report-cancel", heading: "technical-report-form-heading", add: "technical-report-add-new", back: "technical-report-back" }
     };
+    EDIT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4"/></svg>';
+    DELETE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg>';
+  }
+});
+
+// assets/js/admin/faq-manager.js
+function errorText(error) {
+  return error.code === "PGRST205" || ["42P01", "42501", "42703"].includes(error.code) ? "The FAQ table is not ready yet. Run supabase/setup.sql in the Supabase SQL Editor." : error.message;
+}
+function originText(row) {
+  if (row.source === "website") return "Original website question";
+  const date = new Date(row.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return row.source === "admin" ? `Added by admin on ${date}` : `Asked by a visitor on ${date}`;
+}
+function rowHtml2(row) {
+  const edit = row.answer ? `<button type="button" class="admin-icon-button" data-faq-action="edit" title="Edit" aria-label="Edit ${escapeHtml(row.question)}">${EDIT_ICON}</button>` : '<button type="button" class="admin-toggle-button" data-faq-action="edit">Write Answer</button>';
+  const main = row.status === "published" ? '<button type="button" class="admin-toggle-button" data-faq-action="hide">Remove from Website</button>' : row.answer ? '<button type="button" class="admin-toggle-button" data-faq-action="publish">Add to Website</button>' : "";
+  return `<article class="admin-item admin-faq-item" data-id="${escapeHtml(row.id)}"><div class="admin-item-content"><h4>${escapeHtml(row.question)}</h4>${row.answer ? `<p>${escapeHtml(row.answer)}</p>` : ""}<p class="admin-item-meta">${STATUS_LABELS[row.status]} \xB7 ${originText(row)}</p></div><div class="admin-item-actions">${edit}${main}<button type="button" class="admin-icon-button admin-danger" data-faq-action="delete" title="Delete" aria-label="Delete ${escapeHtml(row.question)}">${DELETE_ICON}</button></div></article>`;
+}
+function render() {
+  element("faq-list").innerHTML = rows.length ? rows.map(rowHtml2).join("") : '<div class="admin-empty">No questions here.</div>';
+  element("faq-pagination").innerHTML = paginationHtml(page, total);
+}
+async function showNewCount() {
+  const result = await supabase.from(TABLE).select("id", { count: "exact" }).eq("status", "pending").limit(1);
+  element("tab-faqs").textContent = result.count ? `FAQs (${result.count} new)` : "FAQs";
+}
+async function loadFaqs({ quiet = false } = {}) {
+  if (quiet && (loading || busy2)) return;
+  const id = ++loadId;
+  const filter = element("faq-filter").value;
+  if (!quiet) {
+    loading = true;
+    shown = "";
+    element("faq-list").innerHTML = '<div class="admin-loading" role="status">Loading\u2026</div>';
+    element("faq-pagination").innerHTML = "";
+  }
+  const from = (page - 1) * PAGE_SIZE;
+  let query = supabase.from(TABLE).select("id,question,answer,status,source,created_at", { count: "exact" });
+  if (filter) query = query.eq("status", filter);
+  const result = await query.order("created_at", { ascending: false }).range(from, from + PAGE_SIZE - 1);
+  if (id !== loadId) return;
+  loading = false;
+  if (result.error) {
+    if (quiet) return;
+    if (page > 1 && result.error.code === "PGRST103") {
+      page -= 1;
+      return loadFaqs();
+    }
+    element("faq-list").innerHTML = `<div class="admin-load-error" role="alert"><p>Could not load the questions: ${escapeHtml(errorText(result.error))}</p><button type="button" class="admin-btn admin-btn-secondary" data-faq-retry>Retry</button></div>`;
+    return;
+  }
+  if (!result.data.length && page > 1) {
+    page -= 1;
+    return loadFaqs();
+  }
+  rows = result.data;
+  total = result.count || 0;
+  const current = JSON.stringify([page, total, rows]);
+  if (current !== shown) render();
+  shown = current;
+  await showNewCount();
+}
+function showFaqList() {
+  editing = null;
+  element("faq-list-view").hidden = false;
+  element("faq-form-view").hidden = true;
+}
+function openForm(row = null) {
+  editing = row;
+  element("faq-form-heading").textContent = !row ? "Add FAQ" : row.answer ? "Edit FAQ" : "Answer Question";
+  element("faq-edit-question").value = row?.question || "";
+  element("faq-edit-answer").value = row?.answer || "";
+  element("faq-list-view").hidden = true;
+  element("faq-form-view").hidden = false;
+  element(row ? "faq-edit-answer" : "faq-edit-question").focus();
+}
+async function run(change, message, showStatus) {
+  if (busy2) return;
+  busy2 = true;
+  document.querySelectorAll("#panel-faqs button").forEach((button) => {
+    button.disabled = true;
+  });
+  try {
+    const result = await change().select("id");
+    if (result.error && showStatus && ["42501", "23514"].includes(result.error.code)) throw new Error("Adding questions is not set up yet. Run supabase/faq-add-by-admin.sql in the Supabase SQL Editor.");
+    if (result.error) throw result.error;
+    if (!result.data.length) throw new Error("Nothing was changed. The question may have been deleted already, or this account is not allowed to change it.");
+    showFaqList();
+    notify(message);
+    if (showStatus) {
+      element("faq-filter").value = showStatus;
+      page = 1;
+    }
+    await loadFaqs();
+  } catch (error) {
+    notify(errorText(error), true);
+  } finally {
+    busy2 = false;
+    document.querySelectorAll("#panel-faqs .admin-list-heading button, #panel-faqs .admin-form button, #panel-faqs .admin-form-heading button, #panel-faqs .admin-item button").forEach((button) => {
+      button.disabled = false;
+    });
+  }
+}
+function save(publish) {
+  const question = element("faq-edit-question").value.trim();
+  const answer = element("faq-edit-answer").value.trim();
+  if (question.length < 3) return notify("Type the question.", true);
+  if (publish && !answer) return notify("Write an answer before adding this question to the website.", true);
+  if (!editing) {
+    const status2 = publish ? "published" : "hidden";
+    return run(() => supabase.from(TABLE).insert({ question, answer: answer || null, status: status2, source: "admin" }), publish ? "The question is now on the website." : "Saved under Hidden. The question is not on the website.", status2);
+  }
+  const status = publish ? "published" : editing.status === "published" ? "hidden" : editing.status;
+  run(update(editing, { question, answer: answer || null, status }), publish ? "The question is now on the website." : "Saved. The question is not on the website.");
+}
+function initFaqManager() {
+  element("faq-filter").addEventListener("change", () => {
+    page = 1;
+    loadFaqs();
+  });
+  element("faq-add-new").addEventListener("click", () => openForm());
+  element("faq-back").addEventListener("click", showFaqList);
+  element("faq-save").addEventListener("click", () => save(false));
+  element("faq-edit-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    save(true);
+  });
+  element("panel-faqs").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-faq-retry")) return loadFaqs();
+    const target = button.dataset.page;
+    if (target) {
+      page = target === "prev" ? page - 1 : target === "next" ? page + 1 : Number(target);
+      return loadFaqs();
+    }
+    const action = button.dataset.faqAction;
+    if (!action) return;
+    const row = rows.find((item) => item.id === button.closest(".admin-item").dataset.id);
+    if (action === "edit") openForm(row);
+    if (action === "publish") run(update(row, { status: "published" }), "The question is now on the website.");
+    if (action === "hide") run(update(row, { status: "hidden" }), "The question was removed from the website. It is still saved here.");
+    if (action === "delete" && confirm(`Delete "${row.question}"?`)) run(() => supabase.from(TABLE).delete().eq("id", row.id), "Question deleted.");
+  });
+  loadFaqs();
+  const checkForNew = () => {
+    if (!document.hidden && !element("admin-app").hidden) loadFaqs({ quiet: true });
+  };
+  document.addEventListener("visibilitychange", checkForNew);
+  addEventListener("focus", checkForNew);
+  setInterval(checkForNew, 3e4);
+}
+var TABLE, STATUS_LABELS, element, rows, page, total, editing, busy2, loadId, loading, shown, update;
+var init_faq_manager = __esm({
+  "assets/js/admin/faq-manager.js"() {
+    init_supabase_client();
+    init_content_manager();
+    TABLE = "faq_questions";
+    STATUS_LABELS = { pending: "New", published: "On website", hidden: "Hidden" };
+    element = (id) => document.getElementById(id);
+    rows = [];
+    page = 1;
+    total = 0;
+    editing = null;
+    busy2 = false;
+    loadId = 0;
+    loading = false;
+    shown = "";
+    update = (row, values) => () => supabase.from(TABLE).update(values).eq("id", row.id);
   }
 });
 
@@ -22168,6 +22454,7 @@ var require_index = __commonJS({
   "assets/js/admin/index.js"() {
     init_auth();
     init_content_manager();
+    init_faq_manager();
     var loginView = document.getElementById("admin-login");
     var appView = document.getElementById("admin-app");
     var loginForm = document.getElementById("login-form");
@@ -22190,6 +22477,7 @@ var require_index = __commonJS({
       if (!managerStarted) {
         managerStarted = true;
         initContentManager({ notice: notice2 });
+        initFaqManager();
       }
     }
     loginForm.addEventListener("submit", async (event) => {
@@ -22225,10 +22513,17 @@ var require_index = __commonJS({
           other.tabIndex = selected ? 0 : -1;
           document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
         });
+        if (tab.id === "tab-faqs") {
+          showFaqList();
+          loadFaqs();
+          return;
+        }
         const type = tab.id === "tab-project-images" ? "image" : tab.id === "tab-videos" ? "video" : tab.id === "tab-brochures" ? "brochure" : "technical_report";
         showListForType(type);
       });
     });
+    var top = document.getElementById("admin-top");
+    new ResizeObserver(() => appView.style.setProperty("--admin-top", `${top.offsetHeight}px`)).observe(top);
     initAuth({
       onAuthenticated: showApp,
       onUnauthenticated: showLogin,

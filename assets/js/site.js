@@ -1,3 +1,10 @@
+// Refreshing the Home page starts at the top. Links to a section and the Back button keep their place.
+if (document.body.classList.contains('p-index') && !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.scrollRestoration = 'manual';
+  scrollTo({ top: 0, behavior: 'instant' });
+  addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
+}
+
 // Mobile menu
 const menu = document.querySelector('.menu'), nav = document.getElementById('nav');
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));

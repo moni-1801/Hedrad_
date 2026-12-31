@@ -1,5 +1,6 @@
 import { initAuth, login, logout } from './auth.js';
 import { initContentManager, showListForType } from './content-manager.js';
+import { initFaqManager, loadFaqs, showFaqList } from './faq-manager.js';
 
 const loginView = document.getElementById('admin-login');
 const appView = document.getElementById('admin-app');
@@ -25,6 +26,7 @@ function showApp() {
   if (!managerStarted) {
     managerStarted = true;
     initContentManager({ notice });
+    initFaqManager();
   }
 }
 
@@ -63,10 +65,19 @@ document.querySelectorAll('.admin-tabs [role=tab]').forEach(tab => {
       other.tabIndex = selected ? 0 : -1;
       document.getElementById(other.getAttribute('aria-controls')).hidden = !selected;
     });
+    if (tab.id === 'tab-faqs') {
+      showFaqList();
+      loadFaqs();
+      return;
+    }
     const type = tab.id === 'tab-project-images' ? 'image' : tab.id === 'tab-videos' ? 'video' : tab.id === 'tab-brochures' ? 'brochure' : 'technical_report';
     showListForType(type);
   });
 });
+
+// The tabs and message stay at the top while scrolling. Each list heading stays just below them.
+const top = document.getElementById('admin-top');
+new ResizeObserver(() => appView.style.setProperty('--admin-top', `${top.offsetHeight}px`)).observe(top);
 
 initAuth({
   onAuthenticated: showApp,
