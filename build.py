@@ -30,6 +30,8 @@ ICONS = {
     "pin": '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
     "mail": '<path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/>',
     "doc": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+    "brief": '<path d="M17 11V3H4v18h9"/><path d="M7 7h7M7 11h6M7 15h3"/><path d="m13.5 18.5 6-6 2 2-6 6-2.7.7z"/>',
+    "truck": '<path d="M7 6h8v11H9.5M7 17H6.5"/><path d="M15 9h4l3 4v4h-1.5M15.5 17H15"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="18.5" cy="17.5" r="1.8"/><path d="M1 9h4M2 12h3M1 15h3"/>',
     "grid": '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
     "sliders": '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
     "drop": '<path d="M12 3S6.5 9.5 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.5 12 3 12 3Z"/>',
@@ -48,6 +50,12 @@ ICONS = {
 
 def icon(name):
     return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def badge(name):
+    """White icon in a honey hexagon with an outer ring, drawn as one vector on whole pixels (64 x 56) so it stays sharp."""
+    return (f'<svg class="ico hex-ico" viewBox="0 0 64 56" aria-hidden="true"><path class="hex-ring" d="M16.5 1h31L63 28 47.5 55h-31L1 28z"/>'
+            f'<path class="hex-fill" d="M20 7h24l12 21-12 21H20L8 28z"/><g transform="translate(20 16)">{ICONS[name]}</g></svg>')
 
 
 def img(name, alt, cls="", eager=False):
@@ -89,7 +97,7 @@ def header(active):
     for k, v in NAV:
         a = f'<a href="{k}.html"{cur if k == active else ""}>{v}</a>'
         if k == "solutions":
-            parts.append(f'<div class="nav-dd"><div class="nav-dd-row">{a}<button type="button" class="dd-toggle" aria-expanded="false" aria-controls="solutions-menu" aria-label="Toggle Solutions submenu">&#9662;</button></div><div class="dd-menu" id="solutions-menu" role="menu">{dd}</div></div>')
+            parts.append(f'<div class="nav-dd"><div class="nav-dd-row">{a}<button type="button" class="dd-toggle" aria-expanded="false" aria-controls="solutions-menu" aria-label="Toggle Solutions submenu"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="m2 4.5 5 5 5-5"/></svg></button></div><div class="dd-menu" id="solutions-menu" role="menu">{dd}</div></div>')
         else:
             parts.append(a)
     links = "".join(parts)
@@ -214,7 +222,7 @@ def home():
     values = [("leaf", "Lightweight by Design", "A honeycomb structure that delivers strength with less material, making it a practical choice across applications"),
               ("layers", "Designed for Assembly", "Panel components that can be prepared, joined and finished efficiently for building, interior and product use"),
               ("cubes", "Configured for Your Application", "A flexible panel platform with selectable outer layers and detailing to suit buildings, interiors, packaging or portable products")]
-    vals = "".join(f'<div class="value">{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in values)
+    vals = "".join(f'<div class="value">{badge(i)}<div><h3>{t}</h3><p>{d}</p></div></div>' for i, t, d in values)
     apps = [
         ("real-sakleshpur-aframe", "A-Frame Cabin", "A-frame cabin built by Hedrad in Sakleshpur"),
         ("real-cooke-town", "Terrace Extension", "Terrace house built by Hedrad in Cooke Town"),
@@ -243,6 +251,19 @@ def home():
         ("real-sakleshpur-bathroom", "", "Government, NGOs & Social Infrastructure", "Scalable infrastructure for public, relief and CSR initiatives",
          ["Central and State Government housing", "Disaster relief infrastructure", "NGO housing initiatives", "CSR-supported school and sanitation projects"]),
     ]
+    # Sector brochures: put the PDF in assets/docs and add its file name here. Sectors without one get a "Request Brochure" button.
+    sector_brochures = {
+        "Education & Schools": "hedrad-education-schools.pdf",
+        "Residential & Housing": "hedrad-terrace-homes-flyer.pdf",
+        "Government, NGOs & Social Infrastructure": "hedrad-government-low-cost-buildings.pdf",
+    }
+
+    def brochure_button(sector):
+        name = sector.replace("&", "&amp;")
+        if sector in sector_brochures:
+            return f'<a class="sector-brochure" href="assets/docs/{sector_brochures[sector]}" target="_blank" rel="noopener" aria-label="View the {name} brochure (PDF, opens in a new tab)">View Brochure <span aria-hidden="true">&rarr;</span></a>'
+        return f'<a class="sector-brochure sector-brochure-request" href="{enquiry()}" aria-label="Request the {name} brochure">Request Brochure <span aria-hidden="true">&rarr;</span></a>'
+
     sectors_css = """<style>
 .sectors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sectors .sector-card{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px #1e212012}
@@ -255,18 +276,21 @@ def home():
 .sectors .sector-body p{font-size:.88rem;line-height:1.35;color:var(--muted);margin:0}
 .sectors .sector-tags{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px}
 .sectors .sector-tags li{font-size:.82rem;line-height:1.25;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:3px;padding:2px 7px}
+.sectors .sector-brochure{align-self:flex-start;display:inline-flex;gap:6px;margin-top:6px;padding:6px 12px;border:1px solid var(--black);border-radius:4px;background:var(--black);color:#fff;font-size:.84rem;font-weight:600;line-height:1.25;text-decoration:none}
+.sectors .sector-brochure-request{background:transparent;color:var(--black)}
+.sectors .sector-brochure:hover{background:var(--orange);border-color:var(--orange);color:var(--black)}
 @media (max-width:860px){.sectors-grid{grid-template-columns:1fr}.sectors .sector-card:last-child{grid-column:auto;grid-template-columns:136px minmax(0,1fr)}}
 @media (max-width:520px){.sectors .sector-card,.sectors .sector-card:last-child{grid-template-columns:96px minmax(0,1fr)}.sectors .sector-body{padding:9px 11px}}
 </style>"""
     sec_cards = "".join(
-        f'<article class="sector-card"><div class="sector-img">{img(p, t, cls)}</div><div class="sector-body"><h3>{t}</h3><p>{d}</p><ul class="sector-tags">{"".join(f"<li>{x}</li>" for x in xs)}</ul></div></article>'
+        f'<article class="sector-card"><div class="sector-img">{img(p, t, cls)}</div><div class="sector-body"><h3>{t}</h3><p>{d}</p><ul class="sector-tags">{"".join(f"<li>{x}</li>" for x in xs)}</ul>{brochure_button(t)}</div></article>'
         for p, cls, t, d, xs in sectors
     )
-    steps = [("Understand Your Brief", "Tell us about your application, space, context and goals"),
-             ("Assess Suitability", "We review the requirements and recommend an appropriate panel approach"),
-             ("Configure the Solution", "Define the panel configuration, outer layers and key details for your use case"),
-             ("Plan Delivery", "Align on specifications, quantities and next steps for production and supply")]
-    st = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in steps)
+    steps = [("brief", "Understand Your Brief", "Tell us about your application, space, context and goals"),
+             ("layers", "Assess Suitability", "We review the requirements and recommend an appropriate panel approach"),
+             ("box", "Configure the Solution", "Define the panel configuration, outer layers and key details for your use case"),
+             ("truck", "Plan Delivery", "Align on specifications, quantities and next steps for production and supply")]
+    st = "".join(f'<li><span class="step-icon">{icon(i)}</span><h3>{t}</h3><p>{d}</p>{'<span class="step-link" aria-hidden="true"></span>' if n < len(steps) else ""}</li>' for n, (i, t, d) in enumerate(steps, 1))
     main_q = [
         ("Where can the panels be used?", "<p>Primarily homes and warehouses: exterior walls, internal walls, partitions, floors and roofing. They are also used in doors, platforms, fixtures, custom furniture and packaging.</p>"),
         ("Which panel configuration fits my project?", "<p>For walls, partitions and roofs, our reference configuration is a 100 mm panel: an 84 mm Kraft paper honeycomb core between two 8 mm cement boards. Other thicknesses and face materials are available. Share your brief and we will recommend one.</p>"),
@@ -393,7 +417,7 @@ def technology():
     for row_index, row_items in enumerate((testing_items[:4], testing_items[4:7], testing_items[7:])):
         row_class = "testing-row testing-row-centered" if row_index == 1 else "testing-row"
         cards = "".join(
-            f'<article class="testing-item"><span class="testing-item-icon">{icon(icon_name)}</span><div><h3>{title}</h3><p>{description}</p></div></article>'
+            f'<article class="testing-item"><span class="testing-item-icon">{badge(icon_name)}</span><div><h3>{title}</h3><p>{description}</p></div></article>'
             for icon_name, title, description in row_items
         )
         testing_rows.append(f'<div class="{row_class}">{cards}</div>')
@@ -514,7 +538,7 @@ def about():
              ("sliders", "Innovation", "To look at every solution from many perspectives to find the best way"),
              ("leaf", "Environment Friendly", "To keep environmental friendliness at the centre of every function"),
              ("grid", "Nature Science", "To respect solutions that help people coexist with all beings and nature")]
-    et = "".join(f"<div>{icon(i)}<div><h3>{t}</h3><p>{d}</p></div></div>" for i, t, d in ethos)
+    et = "".join(f"<div>{badge(i)}<div><h3>{t}</h3><p>{d}</p></div></div>" for i, t, d in ethos)
     values = [("layers", "Modern"), ("sliders", "Innovation"), ("leaf", "Sustainability"), ("grid", "Integrity")]
     value_band = "".join(f'<li><span class="about-value-icon">{icon(i)}</span><span>{t}</span></li>' for i, t in values)
     return f'''<section class="hero sol-hero about-hero"><div class="hero-text"><h1 class="rule">Ideas Inspired by Nature<br>Designed for Real Life</h1>
@@ -533,9 +557,9 @@ def about():
 <section id="partners" class="tint about-partners"><div class="wrap">
 <div class="partner-heading"><h2 class="rule">Partners</h2>
 <p>We welcome partners who want to take the honeycomb idea from India to the world</p></div>
-<div class="partner-grid"><article class="partner-card"><span class="partner-card-icon">{icon("box")}</span><h3>Corporate Partners</h3><p>Talk to us about industrial construction and packaging needs</p></article>
-<article class="partner-card"><span class="partner-card-icon">{icon("cap")}</span><h3>CSR Partners</h3><p>Bring the Airpad to government school children</p></article>
-<article class="partner-card"><span class="partner-card-icon">{icon("home")}</span><h3>Construction Partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India</p></article></div>
+<div class="partner-grid"><article class="partner-card"><span class="partner-card-icon">{badge("box")}</span><h3>Corporate Partners</h3><p>Talk to us about industrial construction and packaging needs</p></article>
+<article class="partner-card"><span class="partner-card-icon">{badge("cap")}</span><h3>CSR Partners</h3><p>Bring the Airpad to government school children</p></article>
+<article class="partner-card"><span class="partner-card-icon">{badge("home")}</span><h3>Construction Partners</h3><p>We are looking for strategic partners to build with Hedrad technology in other parts of India</p></article></div>
 {btn("Become a Partner", f"mailto:{EMAIL}?subject=Partnership%20enquiry")}</div></section>
 <section id="csr"><div class="wrap split"><div><h2 class="rule">Corporate Social Responsibility</h2>
 <p>Human potential development and sharing opportunity are a key focus at Hedrad, so a product from our own stables became the showcase of our CSR initiative: the Airpad, a foldable writing board that doubles as a portable classroom table.</p>
@@ -548,7 +572,7 @@ def about():
 
 
 PAGES = {
-    "index": ("Hedrad | Honeycomb composite panels", "Kraft paper honeycomb composite panels for buildings, interiors, packaging and education. Made in India.", home, False),
+    "index": ("Hedrad | Honeycomb composite panels", "Kraft paper honeycomb composite panels for buildings, interiors, packaging and education. Made in India.", home, True),
     "solutions": ("Solutions | Hedrad", "Honeycomb panel applications for buildings, interiors, industrial packaging and education.", solutions, True),
     "technology": ("Technology | Hedrad", "How Hedrad's Kraft paper honeycomb panels are made, specified and tested.", technology, True),
     "projects": ("Projects | Hedrad", "Cabins, terrace homes, offices and cold storage built with Hedrad panels.", projects, True),

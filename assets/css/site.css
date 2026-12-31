@@ -495,20 +495,28 @@ details.more>summary{font-size:.9rem;padding:6px 0}
 .enquire .mailform.tech-request-form .btn{min-height:48px;padding:12px 22px;border-radius:6px;font-family:inherit;font-size:.98rem}
 @media (max-width:600px){.enquire .mailform.tech-request-form fieldset{grid-template-columns:minmax(0,1fr);gap:7px}.enquire .mailform.tech-request-form .tech-request-intro{margin-bottom:18px}}
 
-.home-process{padding:32px 0;background:var(--grey)}
-.home-process .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.home-process .steps li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;aspect-ratio:1.15;min-width:0;margin:0;padding:20px 42px;border:1px solid var(--line);background:#fff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.home-process .steps li::before{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:34px;height:34px;margin:0;border-radius:50%;font-size:.9rem}
-.home-process .steps h3{max-width:25ch;margin:72px 0 8px;color:var(--black);font-size:1rem;line-height:1.25;text-align:center}
-.home-process .steps p{max-width:20ch;margin:0;color:var(--muted);font-size:.9rem;line-height:1.4;text-align:center}
-@media (max-width:980px){.home-process .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.home-process .steps li{aspect-ratio:1.35}}
+/* Home: four steps in white hexagons with the same honey outline as the icon badges */
+.home-process{padding:34px 0;background:var(--comb) right -30px top -24px/380px no-repeat var(--white)}
+.home-process .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.home-process .steps li{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;aspect-ratio:1.15;min-width:0;margin:0;padding:20px 30px 0;border:0}
+.home-process .steps li::after{content:"";position:absolute;z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 261' preserveAspectRatio='none'%3E%3Cpath d='M75.5 1h149L298.8 130.5 224.5 260h-149L1.2 130.5z' fill='%23fff' stroke='%23eaa55e' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.home-process .steps li::before{content:counter(s,decimal-leading-zero);position:static;transform:none;flex:none;width:40px;height:35px;margin:0;font-size:.86rem}
+.home-process .step-icon .ico{width:40px;height:40px;margin:6px 0 5px;stroke:var(--orange);stroke-width:1.5}
+.home-process .steps h3{max-width:none;margin:0 0 5px;color:var(--black);font-size:1rem;line-height:1.2;text-align:center}
+.home-process .steps p{max-width:158px;margin:0;color:var(--muted);font-size:.86rem;line-height:1.34;text-align:center;text-wrap:balance}
+.home-process .step-link{position:absolute;top:50%;left:100%;width:22px;height:2px;margin-top:-1px;background:var(--honey)}
+.home-process .step-link::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--honey);transform:translate(-50%,-50%)}
+@media (max-width:1240px){.home-process .steps{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:22px}.home-process .steps li:nth-child(2) .step-link{display:none}}
 @media (max-width:760px){
-  .home-process{padding:26px 0}
-  .home-process .steps{grid-template-columns:minmax(0,1fr);gap:9px}
-  .home-process .steps li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:13px;align-items:center;aspect-ratio:auto;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;clip-path:none}
-  .home-process .steps li::before{position:static;grid-column:1;grid-row:1/3;transform:none;width:32px;height:32px;margin:0;border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-  .home-process .steps h3{grid-column:2;grid-row:1;max-width:none;margin:0 0 4px;text-align:left}
-  .home-process .steps p{grid-column:2;grid-row:2;max-width:none;text-align:left}
+  .home-process{padding:26px 0;background-size:220px}
+  .home-process .steps{grid-template-columns:minmax(0,1fr);gap:10px}
+  .home-process .steps li{display:grid;grid-template-columns:44px minmax(0,1fr) 32px;column-gap:12px;align-items:center;aspect-ratio:auto;padding:14px}
+  .home-process .steps li::after{border:1px solid var(--line);border-radius:7px;background:#fff}
+  .home-process .steps li::before{grid-column:1;grid-row:1/3;width:44px;height:38px}
+  .home-process .step-icon{grid-column:3;grid-row:1/3}.home-process .step-icon .ico{width:32px;height:32px;margin:0}
+  .home-process .steps h3{grid-column:2;grid-row:1;margin:0 0 3px;text-align:left}
+  .home-process .steps p{grid-column:2;grid-row:2;max-width:none;font-size:.9rem;text-align:left}
+  .home-process .step-link{display:none}
 }
 
 .p-solutions .solution{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);padding:36px 0;border-bottom:1px solid var(--line);align-items:stretch}
@@ -556,6 +564,10 @@ details.more>summary{font-size:.9rem;padding:6px 0}
 /* Floating WhatsApp button */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:9;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 4px 14px #0000003d}
 .wa-float:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.wa-float{animation:wa-float 2.6s ease-in-out infinite}
+.wa-float:hover,.wa-float:focus-visible{animation-play-state:paused}
+@keyframes wa-float{0%,100%{transform:translateY(0);box-shadow:0 4px 14px #0000003d}50%{transform:translateY(-12px);box-shadow:0 16px 22px #0000002e}}
+@media (prefers-reduced-motion:reduce){.wa-float{animation:none}}
 @media print{.wa-float{display:none}}
 /* Text wrapping: avoid single words on the last line */
 p,li,figcaption,summary,td,th,legend{text-wrap:pretty}
@@ -590,25 +602,26 @@ html::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active{backgro
 @supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--honey) #e9e9e7}}
 
 /* ===== Hexagon style (Brand Guidelines 2021: imagery, iconography, stationery) ===== */
-:root{--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);--hex-badge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='98.0,50.0 74.0,91.6 26.0,91.6 2.0,50.0 26.0,8.4 74.0,8.4' fill='none' stroke='%23eaa55e' stroke-width='2'/%3E%3Cpolygon points='89.0,50.0 69.5,83.8 30.5,83.8 11.0,50.0 30.5,16.2 69.5,16.2' fill='%23eaa55e'/%3E%3C/svg%3E");--comb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23f5f5f4'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E");--comb-grey:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23ececea'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E");--comb-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23292c2b'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E")}
+:root{--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);--comb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23f5f5f4'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E");--comb-grey:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23ececea'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E");--comb-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 364'%3E%3Cg fill='%23292c2b'%3E%3Cpolygon points='207.0,103.9 178.5,153.3 121.5,153.3 93.0,103.9 121.5,54.6 178.5,54.6'/%3E%3Cpolygon points='297.0,52.0 268.5,101.3 211.5,101.3 183.0,52.0 211.5,2.6 268.5,2.6'/%3E%3Cpolygon points='297.0,155.9 268.5,205.2 211.5,205.2 183.0,155.9 211.5,106.5 268.5,106.5'/%3E%3Cpolygon points='387.0,103.9 358.5,153.3 301.5,153.3 273.0,103.9 301.5,54.6 358.5,54.6'/%3E%3Cpolygon points='387.0,207.8 358.5,257.2 301.5,257.2 273.0,207.8 301.5,158.5 358.5,158.5'/%3E%3Cpolygon points='477.0,52.0 448.5,101.3 391.5,101.3 363.0,52.0 391.5,2.6 448.5,2.6'/%3E%3Cpolygon points='477.0,155.9 448.5,205.2 391.5,205.2 363.0,155.9 391.5,106.5 448.5,106.5'/%3E%3Cpolygon points='477.0,259.8 448.5,309.2 391.5,309.2 363.0,259.8 391.5,210.4 448.5,210.4'/%3E%3C/g%3E%3C/svg%3E")}
 /* Solutions and About: photo with a pointed hexagon edge and a honey outline */
 .sol-hero .hero-art{border-radius:0}
 .sol-hero .hero-art img{clip-path:polygon(15% 0,100% 0,100% 100%,15% 100%,3.5% 50%)}
 .sol-hero .hero-art::before{content:"";position:absolute;inset:0;background:var(--honey);clip-path:polygon(12.2% 0,12.8% 0,1.2% 50%,12.8% 100%,12.2% 100%,.6% 50%)}
-/* White icon in a honey hexagon with an outer ring */
-.home-values-section .values .value .ico{width:60px;height:60px;padding:19px;clip-path:none;border-radius:0;background:var(--hex-badge) center/100% no-repeat;stroke:#fff;stroke-width:2}
-.home-values-section .values .value,.home-values-section .values .value:first-child{grid-template-columns:60px minmax(0,1fr)}
-.about-partners .partner-card-icon{width:60px;height:60px;clip-path:none;background:var(--hex-badge) center/100% no-repeat}
-#ethos .ethos>div{grid-template-columns:46px minmax(0,1fr)}
-#ethos .ethos .ico,.testing-item .ico{width:46px;height:46px;padding:13px;background:var(--hex-badge) center/100% no-repeat;stroke:#fff;stroke-width:2}
+/* White icon in a honey hexagon with an outer ring: one vector at its natural pixel size */
+.home-values-section .values .value .hex-ico,.about-partners .partner-card-icon .hex-ico,#ethos .ethos .hex-ico,.testing-item .hex-ico{width:64px;height:56px;padding:0;clip-path:none;border-radius:0;background:none;stroke:#fff;stroke-width:2}
+.hex-ico .hex-ring{fill:none;stroke:var(--honey)}
+.hex-ico .hex-fill{fill:var(--honey);stroke:none}
+.home-values-section .values .value,.home-values-section .values .value:first-child{grid-template-columns:64px minmax(0,1fr)}
+.about-partners .partner-card-icon{width:64px;height:56px;clip-path:none;background:none}
+#ethos .ethos>div{grid-template-columns:64px minmax(0,1fr)}
 /* Faint honeycomb, as on the letterhead */
 .p-technology main,.p-projects main,.p-enquire main{background:var(--comb) right -30px top -24px/420px no-repeat}
-.home-values-section,.home-process,.about-partners{background:var(--comb-grey) right -30px top -24px/380px no-repeat var(--grey)}
+.home-values-section,.about-partners{background:var(--comb-grey) right -30px top -24px/380px no-repeat var(--grey)}
 .foot.dark{background:var(--comb-dark) right -30px top -24px/340px no-repeat var(--black)}
 /* The honeycomb photo sits in a hexagon */
 #story .split>img{width:min(100%,440px);max-height:none;aspect-ratio:1.155;border-radius:0;clip-path:var(--hex);object-position:56% center;justify-self:center}
 @media (max-width:760px){
-  .p-technology main,.p-projects main,.p-enquire main,.home-values-section,.home-process,.about-partners,.foot.dark{background-size:220px}
+  .p-technology main,.p-projects main,.p-enquire main,.home-values-section,.about-partners,.foot.dark{background-size:220px}
 }
 /* The one enquiry form: a small type choice beside the heading switches the fields */
 .enquiry-fields{display:contents}
@@ -618,3 +631,9 @@ html::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active{backgro
 .enquire .mailform.enquiry-form fieldset{grid-column:1/-1;margin:0}
 .enquire .mailform.enquiry-form .check:has(input:checked){border-color:var(--black);background:#fdf5ea}
 @media (max-width:760px){.enquire .mailform.enquiry-form .enquiry-type{width:100%}}
+/* Solutions dropdown arrow: orange arrow in a soft honey circle */
+.nav-dd-row{gap:8px}
+.dd-toggle{display:grid;place-items:center;flex:none;width:26px;height:26px;padding:0;border-radius:50%;background:#fdf1e1;color:var(--orange);transition:transform .15s,background .15s,color .15s}
+.dd-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dd-toggle:hover,.nav-dd.open .dd-toggle,.nav-dd:hover .dd-toggle{background:var(--honey);color:var(--black)}
+@media (max-width:980px){.dd-toggle{width:36px;height:36px;padding:0}.dd-toggle svg{width:18px;height:18px}}
