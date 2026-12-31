@@ -1,4 +1,5 @@
 import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
+import { tagline } from './tagline.js';
 
 const grid = document.getElementById('brochure-resource-grid');
 
@@ -29,7 +30,7 @@ function createBrochureCard(row) {
   title.textContent = row.title || 'Hedrad brochure';
   const description = document.createElement('p');
   description.className = 'resource-description';
-  description.textContent = row.description || '';
+  description.textContent = tagline(row.description);
   const link = document.createElement('a');
   link.className = 'resource-action';
   link.href = publicUrl(BUCKETS.brochure, row.storage_path);

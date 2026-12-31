@@ -1,4 +1,5 @@
 import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
+import { tagline } from './tagline.js';
 
 const gallery = document.getElementById('built-projects-gallery');
 
@@ -31,7 +32,7 @@ async function loadPublishedProjects() {
     const location = document.createElement('i');
     location.textContent = parsed.location || 'Hedrad project';
     detail.append(location);
-    if (parsed.description) detail.append(document.createTextNode(` · ${parsed.description}`));
+    if (parsed.description) detail.append(document.createTextNode(` · ${tagline(parsed.description)}`));
     figure.append(image, title, detail);
     gallery.append(figure);
   });

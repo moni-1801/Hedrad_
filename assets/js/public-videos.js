@@ -1,4 +1,5 @@
 import { supabase, CONTENT_TABLE, BUCKETS, publicUrl, noCacheFetch } from './admin/supabase-client.js';
+import { tagline } from './tagline.js';
 
 const gallery = document.getElementById('project-video-gallery');
 
@@ -61,7 +62,7 @@ function createVideoCard(row) {
   const title = document.createElement('h3');
   title.textContent = row.title || 'Hedrad video';
   const description = document.createElement('p');
-  description.textContent = row.description || '';
+  description.textContent = tagline(row.description);
   caption.append(title, description);
   figure.append(media, caption);
   const openVideo = event => {

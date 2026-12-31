@@ -21406,10 +21406,21 @@ var init_supabase_client = __esm({
   }
 });
 
+// assets/js/tagline.js
+function tagline(text) {
+  const value = (text || "").trim();
+  return /[.?!]\s+\S/.test(value) ? value : value.replace(/\.$/, "");
+}
+var init_tagline = __esm({
+  "assets/js/tagline.js"() {
+  }
+});
+
 // assets/js/public-technical-reports.js
 var require_public_technical_reports = __commonJS({
   "assets/js/public-technical-reports.js"() {
     init_supabase_client();
+    init_tagline();
     var grid = document.getElementById("technical-report-grid");
     function createReportCard(row) {
       const article = document.createElement("article");
@@ -21427,10 +21438,7 @@ var require_public_technical_reports = __commonJS({
       const title = document.createElement("h3");
       title.textContent = row.title || "Hedrad technical report";
       const description = document.createElement("p");
-      description.textContent = row.description || "";
-      const format = document.createElement("span");
-      format.className = "technical-report-format";
-      format.textContent = "PDF";
+      description.textContent = tagline(row.description);
       const actions = document.createElement("div");
       actions.className = "technical-report-actions";
       const url = publicUrl(BUCKETS.technical_report, row.storage_path);
@@ -21438,7 +21446,8 @@ var require_public_technical_reports = __commonJS({
       download.className = "resource-action";
       download.href = url;
       download.download = "";
-      download.textContent = "Download PDF ";
+      download.textContent = "Download ";
+      download.setAttribute("aria-label", `Download ${row.title || "Hedrad technical report"} (PDF)`);
       const arrow = document.createElement("span");
       arrow.setAttribute("aria-hidden", "true");
       arrow.textContent = "\u2193";
@@ -21448,11 +21457,13 @@ var require_public_technical_reports = __commonJS({
       view.href = url;
       view.target = "_blank";
       view.rel = "noopener";
-      view.textContent = "View PDF";
+      view.textContent = "View";
+      view.setAttribute("aria-label", `View ${row.title || "Hedrad technical report"} (PDF)`);
+      view.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="margin-left:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>');
       actions.append(download, view);
       content.append(category, title);
       if (row.description) content.append(description);
-      content.append(format, actions);
+      content.append(actions);
       article.append(icon, content);
       return article;
     }

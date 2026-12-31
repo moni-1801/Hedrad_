@@ -21406,10 +21406,21 @@ var init_supabase_client = __esm({
   }
 });
 
+// assets/js/tagline.js
+function tagline(text) {
+  const value = (text || "").trim();
+  return /[.?!]\s+\S/.test(value) ? value : value.replace(/\.$/, "");
+}
+var init_tagline = __esm({
+  "assets/js/tagline.js"() {
+  }
+});
+
 // assets/js/public-brochures.js
 var require_public_brochures = __commonJS({
   "assets/js/public-brochures.js"() {
     init_supabase_client();
+    init_tagline();
     var grid = document.getElementById("brochure-resource-grid");
     function createBrochureCard(row) {
       const article = document.createElement("article");
@@ -21436,7 +21447,7 @@ var require_public_brochures = __commonJS({
       title.textContent = row.title || "Hedrad brochure";
       const description = document.createElement("p");
       description.className = "resource-description";
-      description.textContent = row.description || "";
+      description.textContent = tagline(row.description);
       const link = document.createElement("a");
       link.className = "resource-action";
       link.href = publicUrl(BUCKETS.brochure, row.storage_path);

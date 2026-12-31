@@ -21406,10 +21406,21 @@ var init_supabase_client = __esm({
   }
 });
 
+// assets/js/tagline.js
+function tagline(text) {
+  const value = (text || "").trim();
+  return /[.?!]\s+\S/.test(value) ? value : value.replace(/\.$/, "");
+}
+var init_tagline = __esm({
+  "assets/js/tagline.js"() {
+  }
+});
+
 // assets/js/public-projects.js
 var require_public_projects = __commonJS({
   "assets/js/public-projects.js"() {
     init_supabase_client();
+    init_tagline();
     var gallery = document.getElementById("built-projects-gallery");
     function parseDescription(value) {
       const text = value || "";
@@ -21436,7 +21447,7 @@ var require_public_projects = __commonJS({
         const location2 = document.createElement("i");
         location2.textContent = parsed.location || "Hedrad project";
         detail.append(location2);
-        if (parsed.description) detail.append(document.createTextNode(` \xB7 ${parsed.description}`));
+        if (parsed.description) detail.append(document.createTextNode(` \xB7 ${tagline(parsed.description)}`));
         figure.append(image, title, detail);
         gallery.append(figure);
       });

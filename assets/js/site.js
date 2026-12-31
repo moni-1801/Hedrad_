@@ -22,6 +22,23 @@ document.querySelectorAll('.mailform').forEach(form => form.addEventListener('su
   location.href = `mailto:connect@hedrad.in?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
 }));
 
+// One enquiry form: show the fields for the chosen type. Links can open it with ?type=technical or ?application=<solution id>.
+document.querySelectorAll('.enquiry-form').forEach(form => {
+  const type = form.querySelector('.enquiry-type select'), params = new URLSearchParams(location.search);
+  const update = () => {
+    form.dataset.subject = type.selectedOptions[0].dataset.subject;
+    form.querySelectorAll('.enquiry-fields').forEach(group => {
+      group.hidden = group.dataset.type !== type.value;
+      group.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = group.hidden; });
+    });
+  };
+  if (params.get('type') === 'technical') type.value = 'Technical';
+  const chosen = [...form.querySelectorAll('option[data-id]')].find(option => option.dataset.id === params.get('application'));
+  if (chosen) chosen.selected = true;
+  type.addEventListener('change', update);
+  update();
+});
+
 // Technology tabs
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function select(id) {

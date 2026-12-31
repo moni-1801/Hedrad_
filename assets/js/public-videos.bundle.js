@@ -21406,10 +21406,21 @@ var init_supabase_client = __esm({
   }
 });
 
+// assets/js/tagline.js
+function tagline(text) {
+  const value = (text || "").trim();
+  return /[.?!]\s+\S/.test(value) ? value : value.replace(/\.$/, "");
+}
+var init_tagline = __esm({
+  "assets/js/tagline.js"() {
+  }
+});
+
 // assets/js/public-videos.js
 var require_public_videos = __commonJS({
   "assets/js/public-videos.js"() {
     init_supabase_client();
+    init_tagline();
     var gallery = document.getElementById("project-video-gallery");
     function extractDriveId(value) {
       try {
@@ -21469,7 +21480,7 @@ var require_public_videos = __commonJS({
       const title = document.createElement("h3");
       title.textContent = row.title || "Hedrad video";
       const description = document.createElement("p");
-      description.textContent = row.description || "";
+      description.textContent = tagline(row.description);
       caption.append(title, description);
       figure.append(media, caption);
       const openVideo = (event) => {
